@@ -1,0 +1,13 @@
+{
+  "name": "armature-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Armature — a scaffold for sites that need to look expensive. Zero-dependency design kit: tokens, components, motion, templates.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "python3 -m http.server 4173",
+    "start": "python3 -m http.server 4173"
+  },
+  "keywords": ["design-system", "css", "tokens", "landing-page", "scaffold", "zero-dependency"],
+  "author": "Alex Bouchard"
+}

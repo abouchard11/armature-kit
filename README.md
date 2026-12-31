@@ -1,0 +1,73 @@
+# Armature
+
+**A scaffold for sites that need to look expensive.** Tokens, components and motion — cherry-picked from the best sites on the web and packed into four CSS files and one small script. Zero dependencies, zero build step, any stack.
+
+```
+armature/
+├── index.html          the showcase — everything in the kit, live
+├── template.html       "Meridian" — a full SaaS landing built only with the kit
+├── docs.html           the documentation, styled with the kit
+├── src/
+│   ├── css/
+│   │   ├── tokens.css      design tokens: type, space, colour, themes, 5 accents
+│   │   ├── base.css        reset, elements, type utilities, layout primitives
+│   │   ├── components.css  nav, hero, buttons, cards, bento, pricing, FAQ, …
+│   │   └── effects.css     aurora, grid, grain, reveal, split-text, marquee
+│   └── js/
+│       └── armature.js     ~1 file, opt-in behaviours via data attributes
+├── DESIGN.md           the design system of record
+├── CREDITS.md          where every pattern came from
+└── CONTRACT.md         the build contract this v1.0 was implemented from
+```
+
+## Run it
+
+```bash
+# from this folder
+python3 -m http.server 4173
+# → http://localhost:4173
+```
+
+No install. No npm. The fonts come from Google Fonts (Inter Tight, Instrument Serif, JetBrains Mono) with system fallbacks.
+
+## Use it in a site
+
+Copy `src/` next to your HTML, then paste the head block:
+
+```html
+<html lang="en" data-theme="dark" data-accent="iris">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);var a=localStorage.getItem('armature-accent');if(a)d.setAttribute('data-accent',a);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/effects.css">
+  <script src="src/js/armature.js" defer></script>
+</head>
+```
+
+Then build pages from `base.css` utilities (`.container`, `.section`, `.display`, `.headline`, `.lead`, `.eyebrow`, `.stack`, `.grid`…) and components (`.btn`, `.card`, `.bento`, `.site-nav`, `.hero`, `.price-card`, `.faq`, `.cta-band`, `.window`…). Full reference: `docs.html`. Design rationale: `DESIGN.md`.
+
+## The 30-second tour
+
+- **Two themes** — warm paper (`data-theme="light"`) and obsidian (`data-theme="dark"`), toggled by `[data-theme-toggle]`, persisted, no flash.
+- **Five accents** — iris, ember, citrus, tide, moss — switched by `[data-accent-btn="…"]`, persisted. Every component reads the same tokens.
+- **Type** — Inter Tight (structural), Instrument Serif (one italic flourish per headline), JetBrains Mono (labels, numbers, code).
+- **Motion** — reveal on scroll, word-split hero, count-up stats, spotlight cards, marquee, tabs, accordion, pricing toggle, copy buttons, scroll progress — all opt-in via `data-*`, all reduced-motion aware.
+- **Pages** — the showcase, a complete fictional landing page, and a documentation page — three proofs in one kit.
+
+## Principles
+
+1. One accent, violently held.
+2. Type is the design.
+3. Hairlines and inset highlights, not drop shadows.
+4. Two surfaces, no mid-greys.
+5. Motion with manners.
+
+## Licence
+
+MIT. Patterns were informed by the sites credited in `CREDITS.md`; all code here is original.

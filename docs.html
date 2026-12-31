@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="iris">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Armature — Documentation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="How to use Armature: themes, accents, tokens, typography, components, motion and the landing-page blueprint. Four stylesheets, one script, zero dependencies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);var a=localStorage.getItem('armature-accent');if(a)d.setAttribute('data-accent',a);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/effects.css">
+  <script src="src/js/armature.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+  <header class="site-nav" data-nav>
+    <div class="container">
+      <div class="nav">
+        <a class="nav__brand" href="index.html">
+          <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+            <circle cx="12" cy="12" r="4" fill="var(--accent)" stroke="none"></circle>
+          </svg>
+          Armature
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a class="nav__link" href="index.html">Showcase</a>
+          <a class="nav__link" href="template.html">Template</a>
+          <a class="nav__link" href="docs.html" aria-current="page">Docs</a>
+        </nav>
+        <div class="nav__actions">
+          <div class="swatches hide-sm" role="group" aria-label="Accent colour">
+            <button class="swatch" type="button" data-accent="iris" data-accent-btn="iris" aria-label="Iris accent" aria-pressed="true"></button>
+            <button class="swatch" type="button" data-accent="ember" data-accent-btn="ember" aria-label="Ember accent" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-accent="citrus" data-accent-btn="citrus" aria-label="Citrus accent" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-accent="tide" data-accent-btn="tide" aria-label="Tide accent" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-accent="moss" data-accent-btn="moss" aria-label="Moss accent" aria-pressed="false"></button>
+          </div>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          </button>
+          <button class="btn btn--primary btn--sm" type="button" data-copy="cp -r armature/src your-site/">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            <span data-copy-label>Copy install</span>
+          </button>
+          <button class="nav__toggle icon-btn" type="button" data-nav-toggle aria-controls="nav-panel" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="nav__panel" id="nav-panel" data-nav-panel>
+      <a class="nav__link" href="index.html">Showcase</a>
+      <a class="nav__link" href="template.html">Template</a>
+      <a class="nav__link" href="docs.html" aria-current="page">Docs</a>
+    </div>
+  </header>
+
+  <main class="container docs">
+    <nav class="docs__nav" aria-label="On this page">
+      <p class="footer__label">On this page</p>
+      <a href="#overview" aria-current="true">Overview</a>
+      <a href="#themes">Themes &amp; accents</a>
+      <a href="#tokens">Tokens</a>
+      <a href="#type">Typography</a>
+      <a href="#components">Components</a>
+      <a href="#motion">Motion</a>
+      <a href="#layout">Layout blueprint</a>
+      <a href="#credits">Credits</a>
+    </nav>
+
+    <div class="docs__content">
+
+      <!-- 1 · Overview -->
+      <section class="docs__section" id="overview">
+        <p class="eyebrow">Documentation</p>
+        <h1 class="headline">The scaffold under the <em>site</em>.</h1>
+        <p class="lead">Armature is four stylesheets and one small script — tokens, base, components, effects. Link them, set two attributes on the root element, and a page starts from a designed floor instead of a browser default.</p>
+
+        <div class="cols-2">
+          <article class="card card--flat">
+            <div class="card__icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"></circle></svg>
+            </div>
+            <h3 class="card__title">One accent, violently held</h3>
+            <p class="card__text">A single accent per page, under five percent of pixels. It is the button in light theme, the glow and highlight in dark. Nothing else.</p>
+          </article>
+          <article class="card card--flat">
+            <div class="card__icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7V5h14v2M12 5v14M9 19h6"></path></svg>
+            </div>
+            <h3 class="card__title">Type is the design</h3>
+            <p class="card__text">Display type is huge and tightly tracked. Body copy is small and calm at 15px. Mono labels at 12px give the editorial contrast, and one serif italic word signs each headline.</p>
+          </article>
+          <article class="card card--flat">
+            <div class="card__icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="6" width="16" height="12" rx="2"></rect><path d="M4 12h16"></path></svg>
+            </div>
+            <h3 class="card__title">Hairlines, not shadows</h3>
+            <p class="card__text">Depth comes from 1px rings, an inset top highlight on dark glass, and one wide soft shadow per elevation step. No grey blur to fake the lift.</p>
+          </article>
+          <article class="card card--flat">
+            <div class="card__icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M4 14h16M8 18h3"></path></svg>
+            </div>
+            <h3 class="card__title">Two surfaces, no mid-greys</h3>
+            <p class="card__text">Warm paper and obsidian, each with a single elevated surface and one hairline. No grey-on-grey, no third neutral that starts to look like mud.</p>
+          </article>
+          <article class="card card--flat" style="grid-column: 1 / -1">
+            <div class="card__icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h5l2-6 4 12 2-6h5"></path></svg>
+            </div>
+            <h3 class="card__title">Motion with manners</h3>
+            <p class="card__text">220 to 750ms, one easing family, one property family per element. Every effect is opt-in through a data attribute and all of it is off under reduced motion.</p>
+          </article>
+        </div>
+
+        <h3 class="title">Quick start</h3>
+        <p class="body">Copy the <code>src/</code> folder, link the four stylesheets in order, add the deferred script, and set the default pair on <code>&lt;html&gt;</code>. The test page should be live before the coffee cools.</p>
+        <div class="code">
+          <div class="code__bar">
+            <span class="mono">your-site/</span>
+            <button class="icon-btn code__copy" type="button" data-copy="" data-copy-target="#quickstart-code" aria-label="Copy quick start">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            </button>
+          </div>
+          <pre id="quickstart-code"><code>your-site/
+├── index.html
+├── src/
+│   ├── css/   tokens.css  base.css  components.css  effects.css
+│   └── js/    armature.js
+└── assets/    your own
+
+&lt;!doctype html&gt;
+&lt;html lang="en" data-theme="light" data-accent="iris"&gt;
+  &lt;head&gt;
+    &lt;link rel="stylesheet" href="src/css/tokens.css"&gt;
+    &lt;link rel="stylesheet" href="src/css/base.css"&gt;
+    &lt;link rel="stylesheet" href="src/css/components.css"&gt;
+    &lt;link rel="stylesheet" href="src/css/effects.css"&gt;
+    &lt;script src="src/js/armature.js" defer&gt;&lt;/script&gt;
+    &lt;script&gt;
+      try {
+        var d = document.documentElement;
+        d.dataset.theme = localStorage.getItem('armature-theme') || d.dataset.theme;
+        d.dataset.accent = localStorage.getItem('armature-accent') || d.dataset.accent;
+        d.classList.add('js');
+      } catch (e) { d.classList.add('js'); }
+    &lt;/script&gt;
+  &lt;/head&gt;</code></pre>
+        </div>
+        <p class="callout"><strong>No build step.</strong> Everything is plain CSS and one single-file script. No build, no npm, no runtime — drop it into static HTML, Astro, or anything that serves files.</p>
+      </section>
+
+      <!-- 2 · Themes & accents -->
+      <section class="docs__section" id="themes">
+        <p class="eyebrow">01 — Themes</p>
+        <h2 class="headline">Themes &amp; accents.</h2>
+        <p class="lead">Two themes, five accents, both set as attributes on the root element. The inline head script restores whichever pair the visitor chose last.</p>
+        <p class="body">Theme is <code>data-theme</code> — <code>light</code> or <code>dark</code>. Accent is <code>data-accent</code> — <code>iris</code>, <code>ember</code>, <code>citrus</code>, <code>tide</code> or <code>moss</code>. Every component reads the resulting tokens, so one attribute flips the page. A swatch carries its own <code>data-accent</code>, which is why it shows the right colour before anyone clicks it.</p>
+
+        <div class="stage">
+          <div class="swatches" role="group" aria-label="Accent colour">
+            <button class="swatch" type="button" data-accent="iris" data-accent-btn="iris" aria-label="Iris accent" aria-pressed="true"></button>
+            <button class="swatch" type="button" data-accent="ember" data-accent-btn="ember" aria-label="Ember accent" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-accent="citrus" data-accent-btn="citrus" aria-label="Citrus accent" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-accent="tide" data-accent-btn="tide" aria-label="Tide accent" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-accent="moss" data-accent-btn="moss" aria-label="Moss accent" aria-pressed="false"></button>
+          </div>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          </button>
+          <span class="caption">Live controls — the choice is saved to <code>localStorage</code>.</span>
+        </div>
+
+        <div class="code">
+          <div class="code__bar">
+            <span class="mono">index.html</span>
+            <button class="icon-btn code__copy" type="button" data-copy="" data-copy-target="#theme-code" aria-label="Copy theme setup">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            </button>
+          </div>
+          <pre id="theme-code"><code>&lt;html lang="en" data-theme="light" data-accent="iris"&gt;
+  &lt;!-- localStorage keys written by the script:
+       'armature-theme'  →  "light" | "dark"
+       'armature-accent' →  "iris" | "ember" | "citrus" | "tide" | "moss" --&gt;
+  &lt;script&gt;
+    try {
+      var d = document.documentElement;
+      var t = localStorage.getItem('armature-theme');
+      var a = localStorage.getItem('armature-accent');
+      if (t) d.setAttribute('data-theme', t);
+      if (a) d.setAttribute('data-accent', a);
+      d.classList.add('js');
+    } catch (e) { document.documentElement.classList.add('js'); }
+  &lt;/script&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <h3 class="title">Accent palettes</h3>
+        <p class="body">Each accent defines four raw values. The rest — <code>--accent-text</code>, <code>--accent-soft</code>, <code>--accent-line</code>, <code>--accent-hi</code> — is derived per theme with <code>color-mix</code>; never hard-code a tint.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Accent</th><th>Solid</th><th>Ink</th><th>Text on light</th><th>On dark</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="cluster"><span class="swatch" data-accent="iris" aria-hidden="true"></span><span class="mono">iris</span></span></td><td class="mono">#5B66D6</td><td class="mono">#FFFFFF</td><td class="mono">#4C56C8</td><td class="mono">#8E97FF</td></tr>
+              <tr><td><span class="cluster"><span class="swatch" data-accent="ember" aria-hidden="true"></span><span class="mono">ember</span></span></td><td class="mono">#FF5A1F</td><td class="mono">#FFFFFF</td><td class="mono">#C74210</td><td class="mono">#FF7D4D</td></tr>
+              <tr><td><span class="cluster"><span class="swatch" data-accent="citrus" aria-hidden="true"></span><span class="mono">citrus</span></span></td><td class="mono">#D9F24B</td><td class="mono">#131408</td><td class="mono">#5E6B00</td><td class="mono">#E4F222</td></tr>
+              <tr><td><span class="cluster"><span class="swatch" data-accent="tide" aria-hidden="true"></span><span class="mono">tide</span></span></td><td class="mono">#1E9BEF</td><td class="mono">#FFFFFF</td><td class="mono">#0A6FB5</td><td class="mono">#5AC3FF</td></tr>
+              <tr><td><span class="cluster"><span class="swatch" data-accent="moss" aria-hidden="true"></span><span class="mono">moss</span></span></td><td class="mono">#249257</td><td class="mono">#FFFFFF</td><td class="mono">#186B40</td><td class="mono">#5CE39A</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="callout"><strong>The Linear move.</strong> In light theme the primary button is the accent with <code>--accent-ink</code>. In dark theme it is paper on obsidian, and the accent moves into text, glows and highlights.</p>
+      </section>
+
+      <!-- 3 · Tokens -->
+      <section class="docs__section" id="tokens">
+        <p class="eyebrow">02 — Tokens</p>
+        <h2 class="headline">Tokens.</h2>
+        <p class="lead">Semantic names, two values each. Swap a token and every component that reads it follows — which is every component.</p>
+
+        <h3 class="title">Semantic colour</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Variable</th><th>Light</th><th>Dark</th><th>Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">--bg</td><td class="mono">#F4F2EC</td><td class="mono">#0A0A0B</td><td>Page canvas — warm paper, obsidian</td></tr>
+              <tr><td class="mono">--bg-elev</td><td class="mono">#FBFAF6</td><td class="mono">#121214</td><td>Raised cards, inputs, nav panel</td></tr>
+              <tr><td class="mono">--surface-2</td><td class="mono">#EAE7DE</td><td class="mono">#1A1A1D</td><td>Code blocks, wells, inset chips</td></tr>
+              <tr><td class="mono">--ink</td><td class="mono">#14130F</td><td class="mono">#F5F4F0</td><td>Headlines and primary text</td></tr>
+              <tr><td class="mono">--ink-2</td><td class="mono">#45433C</td><td class="mono">#B7B5AD</td><td>Body copy, descriptions</td></tr>
+              <tr><td class="mono">--ink-3</td><td class="mono">#6F6C62</td><td class="mono">#7E7C74</td><td>Captions, labels, meta</td></tr>
+              <tr><td class="mono">--line</td><td class="mono">rgba(20,19,15,.12)</td><td class="mono">rgba(255,255,255,.10)</td><td>Hairlines, dividers, rings</td></tr>
+              <tr><td class="mono">--line-2</td><td class="mono">rgba(20,19,15,.24)</td><td class="mono">rgba(255,255,255,.22)</td><td>Emphasised borders, table heads</td></tr>
+              <tr><td class="mono">--overlay</td><td class="mono">rgba(20,19,15,.045)</td><td class="mono">rgba(255,255,255,.055)</td><td>Hover washes</td></tr>
+              <tr><td class="mono">--accent</td><td class="mono">#5B66D6</td><td class="mono">#5B66D6</td><td>The accent, solid (iris shown)</td></tr>
+              <tr><td class="mono">--accent-text</td><td class="mono">#4C56C8</td><td class="mono">#8E97FF</td><td>Accent-coloured text per theme</td></tr>
+              <tr><td class="mono">--accent-soft</td><td class="mono">11% tint</td><td class="mono">14% tint</td><td>Callouts, icon chips, focus halo</td></tr>
+              <tr><td class="mono">--accent-line</td><td class="mono">34% tint</td><td class="mono">38% tint</td><td>Accent hairlines, glows</td></tr>
+              <tr><td class="mono">--accent-ink</td><td class="mono">#FFFFFF</td><td class="mono">#FFFFFF</td><td>Text on an accent fill</td></tr>
+              <tr><td class="mono">--shadow-sm</td><td class="mono">ring + 1px drop</td><td class="mono">ring + inset highlight</td><td>Cards at rest</td></tr>
+              <tr><td class="mono">--shadow-md</td><td class="mono">ring + 14px ambient</td><td class="mono">ring + inset + 18px ambient</td><td>Hover, dropdowns</td></tr>
+              <tr><td class="mono">--shadow-lg</td><td class="mono">ring + 32px ambient</td><td class="mono">ring + inset + 40px ambient</td><td>Windows, featured cards</td></tr>
+              <tr><td class="mono">--nav-bg</td><td class="mono">rgba(244,242,236,.74)</td><td class="mono">rgba(10,10,11,.70)</td><td>Scrolled glass nav</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="title">Radius</h3>
+        <p class="body">Pick an extreme for a brand — sharp or soft — and stay there. Buttons, badges and toggles are always full.</p>
+        <div class="stage">
+          <div class="stack">
+            <div style="width:4.5rem;height:4.5rem;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:var(--radius-sm)"></div>
+            <p class="caption mono">--radius-sm · 6px</p>
+          </div>
+          <div class="stack">
+            <div style="width:4.5rem;height:4.5rem;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:var(--radius-lg)"></div>
+            <p class="caption mono">--radius-lg · 14px</p>
+          </div>
+          <div class="stack">
+            <div style="width:4.5rem;height:4.5rem;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:var(--radius-2xl)"></div>
+            <p class="caption mono">--radius-2xl · 28px</p>
+          </div>
+          <div class="stack">
+            <div style="width:4.5rem;height:4.5rem;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:var(--radius-full)"></div>
+            <p class="caption mono">--radius-full · 999px</p>
+          </div>
+        </div>
+
+        <h3 class="title">Shadow</h3>
+        <p class="body">Each step adds one wide, low-opacity ambient shadow. The ring and the inset highlight come with it, in both themes.</p>
+        <div class="stage">
+          <div class="card" style="box-shadow:var(--shadow-sm);padding:1rem 1.25rem">
+            <p class="caption mono">--shadow-sm</p>
+            <p class="small">Cards at rest</p>
+          </div>
+          <div class="card" style="box-shadow:var(--shadow-md);padding:1rem 1.25rem">
+            <p class="caption mono">--shadow-md</p>
+            <p class="small">Hover, dropdowns</p>
+          </div>
+          <div class="card" style="box-shadow:var(--shadow-lg);padding:1rem 1.25rem">
+            <p class="caption mono">--shadow-lg</p>
+            <p class="small">Windows, featured cards</p>
+          </div>
+        </div>
+
+        <h3 class="title">Space &amp; motion</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Token</th><th>Value</th><th>Token</th><th>Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">--sp-1</td><td class="mono">.25rem</td><td class="mono">--ease-out</td><td class="mono">cubic-bezier(0.22, 1, 0.36, 1)</td></tr>
+              <tr><td class="mono">--sp-2</td><td class="mono">.5rem</td><td class="mono">--ease-in-out</td><td class="mono">cubic-bezier(0.65, 0, 0.35, 1)</td></tr>
+              <tr><td class="mono">--sp-3</td><td class="mono">.75rem</td><td class="mono">--ease-spring</td><td class="mono">cubic-bezier(0.34, 1.56, 0.64, 1)</td></tr>
+              <tr><td class="mono">--sp-4</td><td class="mono">1rem</td><td class="mono">--dur-1</td><td class="mono">120ms · press, hover</td></tr>
+              <tr><td class="mono">--sp-5</td><td class="mono">1.25rem</td><td class="mono">--dur-2</td><td class="mono">220ms · colour, shadow</td></tr>
+              <tr><td class="mono">--sp-6</td><td class="mono">1.5rem</td><td class="mono">--dur-3</td><td class="mono">360ms · cards, panels</td></tr>
+              <tr><td class="mono">--sp-8</td><td class="mono">2rem</td><td class="mono">--dur-4</td><td class="mono">640ms · view transition</td></tr>
+              <tr><td class="mono">--sp-10</td><td class="mono">2.5rem</td><td class="mono">--dur-5</td><td class="mono">1000ms · reveals, splits</td></tr>
+              <tr><td class="mono">--sp-12</td><td class="mono">3rem</td><td class="mono">--section-y</td><td class="mono">clamp(4.5rem, 9vw, 8rem)</td></tr>
+              <tr><td class="mono">--sp-16</td><td class="mono">4rem</td><td class="mono">--gutter</td><td class="mono">clamp(1.25rem, 4vw, 2.5rem)</td></tr>
+              <tr><td class="mono">--sp-20</td><td class="mono">5rem</td><td class="mono">--container</td><td class="mono">72rem · wide 82 · narrow 46</td></tr>
+              <tr><td class="mono">--sp-24</td><td class="mono">6rem</td><td class="mono">--nav-h</td><td class="mono">4rem · condensed 3.25rem</td></tr>
+              <tr><td class="mono">--sp-32</td><td class="mono">8rem</td><td class="mono">--radius-btn</td><td class="mono">var(--radius-full)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4 · Typography -->
+      <section class="docs__section" id="type">
+        <p class="eyebrow">03 — Typography</p>
+        <h2 class="headline">Typography.</h2>
+        <p class="lead">Inter Tight for everything structural, Instrument Serif for one italic accent word in a headline, JetBrains Mono for labels and numbers.</p>
+
+        <div class="stack">
+          <div>
+            <p class="caption mono">.display · clamp(3.1rem, 8vw, 7.5rem) · 600 · −0.04em</p>
+            <p class="display">Aa</p>
+          </div>
+          <div>
+            <p class="caption mono">.headline · clamp(2.25rem, 4.2vw, 3.25rem) · 600</p>
+            <p class="headline">Sections that <em>land</em>.</p>
+          </div>
+          <div>
+            <p class="caption mono">.title · 1.625rem · 600</p>
+            <p class="title">Card title, 26px</p>
+          </div>
+          <div>
+            <p class="caption mono">.lead · clamp(1.0625rem, 1.4vw, 1.25rem) · max 36rem</p>
+            <p class="lead">A lead paragraph carries the argument for the section beneath it.</p>
+          </div>
+          <div>
+            <p class="caption mono">.body · 0.9375rem · 1.55 · ink-2</p>
+            <p class="body">Body copy sits at 15px and stays out of the way. Links, lists and emphasis work inside it without decorating themselves.</p>
+          </div>
+          <div>
+            <p class="caption mono">.caption · 0.8125rem · ink-3</p>
+            <p class="caption">Caption — the quietest voice in the kit.</p>
+          </div>
+          <div>
+            <p class="caption mono">.eyebrow · 0.75rem mono · uppercase · 0.09em</p>
+            <p class="eyebrow">Mono eyebrow</p>
+          </div>
+          <div>
+            <p class="caption mono">.mono · JetBrains Mono · 0.9em</p>
+            <p class="mono">--accent-text: #4C56C8 · 0123456789</p>
+          </div>
+        </div>
+
+        <p class="callout"><strong>Serif flourish.</strong> An <code>&lt;em&gt;</code> inside <code>.display</code>, <code>.headline</code>, <code>.statement</code> or <code>.quote__text</code> switches to Instrument Serif italic automatically. It is not emphasis — it is the signature. One per headline.</p>
+
+        <div class="code">
+          <div class="code__bar">
+            <span class="mono">fonts — one link</span>
+            <button class="icon-btn code__copy" type="button" data-copy="" data-copy-target="#fonts-code" aria-label="Copy font link">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            </button>
+          </div>
+          <pre id="fonts-code"><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 5 · Components -->
+      <section class="docs__section" id="components">
+        <p class="eyebrow">04 — Components</p>
+        <h2 class="headline">Components.</h2>
+        <p class="lead">Every family in the shelf, its class prefix, and what it is for. Each one reads only tokens, so themes and accents apply without a single override.</p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Class</th><th>What it is</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">.btn · --primary --secondary --ghost --sm --lg --block --icon · .btn-group</td><td>Pill button. One primary per block; press scales to 0.975.</td></tr>
+              <tr><td class="mono">.icon-btn</td><td>40px square hairline icon button for toggles, nav and copy.</td></tr>
+              <tr><td class="mono">.badge · --accent · .badge__dot · --pulse</td><td>Mono uppercase status pill, optional accent dot or pulse ring.</td></tr>
+              <tr><td class="mono">.card · --pad-lg --flat --invert --spotlight · .card__icon __title __text __meta</td><td>Surface with hairline ring. Spotlight tracks the pointer into a wash and a border arc.</td></tr>
+              <tr><td class="mono">.bento · .bento__item · --wide --full --tall</td><td>12-column feature grid; tiles must sum to twelve.</td></tr>
+              <tr><td class="mono">.site-nav [data-nav] · .nav · __brand __mark __links __link __actions __toggle __panel</td><td>Sticky nav. Condenses and turns to glass after 8px of scroll; collapses at 860px.</td></tr>
+              <tr><td class="mono">.hero · --center · .hero__badge __title __lead __actions __meta __visual</td><td>Split hero — copy and product visual. Centre only for statement heroes.</td></tr>
+              <tr><td class="mono">.logos · .logos__item · .marquee · --slow --reverse</td><td>Static logo cluster or marqueed strip with edge fade and pause on hover.</td></tr>
+              <tr><td class="mono">.split · --flip --sticky · .split__content __media</td><td>Two-column deep dive; alternate sides, sticky media on desktop.</td></tr>
+              <tr><td class="mono">.stats · .stat__value __label</td><td>Tabular statistic band, with optional count-up.</td></tr>
+              <tr><td class="mono">.quote · .quote__text __author · .avatar</td><td>Pull quote with attribution; never italic.</td></tr>
+              <tr><td class="mono">.pricing · __toggle __opt __grid · .price-card --featured · .price__amount __per</td><td>Pricing table with billing toggle and an inverted featured card.</td></tr>
+              <tr><td class="mono">.faq · .faq__item __q __icon __a</td><td>Native &lt;details&gt; accordion; the plus rotates into a minus.</td></tr>
+              <tr><td class="mono">.tabs · .tabs__list __btn __panel</td><td>ARIA tab set with arrow, Home and End keys.</td></tr>
+              <tr><td class="mono">.form · --inline · .field .field-row .label .input .hint</td><td>Pill inputs with an accent focus ring and a 4px soft halo.</td></tr>
+              <tr><td class="mono">.cta-band · --invert · .cta-band__lead</td><td>28px-radius call-to-action band; invert flips the surface.</td></tr>
+              <tr><td class="mono">.window · .window__bar __dots __url __body</td><td>CSS browser frame for product mocks.</td></tr>
+              <tr><td class="mono">.stage · --column --plain</td><td>Demo surface for the gallery and this page.</td></tr>
+              <tr><td class="mono">.code · __bar __copy · .callout · .table · .table-wrap</td><td>Mono code block with copy button, note box and data tables.</td></tr>
+              <tr><td class="mono">.docs · .docs__nav __content __section</td><td>15rem sticky sidebar plus a 48rem documentation column.</td></tr>
+              <tr><td class="mono">.swatches · .swatch</td><td>Accent picker; each swatch carries its own <code>data-accent</code> for colour.</td></tr>
+              <tr><td class="mono">.scroll-progress</td><td>2px accent progress bar pinned to the top of the viewport.</td></tr>
+              <tr><td class="mono">.bg-grid · .bg-aurora · .grain · .glow</td><td>Decorative layers at z 0, behind content at z 1.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="title">Buttons</h3>
+        <div class="code">
+          <div class="code__bar">
+            <span class="mono">button.html</span>
+            <button class="icon-btn code__copy" type="button" data-copy="" data-copy-target="#button-code" aria-label="Copy button example">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            </button>
+          </div>
+          <pre id="button-code"><code>&lt;div class="btn-group"&gt;
+  &lt;a class="btn btn--primary btn--lg" href="#start"&gt;Start free&lt;/a&gt;
+  &lt;a class="btn btn--secondary btn--lg" href="#demo"&gt;Book a demo&lt;/a&gt;
+  &lt;button class="btn btn--ghost" type="button"&gt;Read the docs&lt;/button&gt;
+  &lt;button class="btn btn--primary btn--sm" type="button"
+          data-copy="cp -r armature/src your-site/"&gt;
+    &lt;span data-copy-label&gt;Copy install&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <h3 class="title">Card + spotlight</h3>
+        <div class="code">
+          <div class="code__bar">
+            <span class="mono">card.html</span>
+            <button class="icon-btn code__copy" type="button" data-copy="" data-copy-target="#card-code" aria-label="Copy card example">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            </button>
+          </div>
+          <pre id="card-code"><code>&lt;div class="cols-3" data-stagger&gt;
+  &lt;article class="card card--spotlight" data-spotlight data-reveal&gt;
+    &lt;div class="card__icon"&gt;
+      &lt;svg class="icon" viewBox="0 0 24 24" aria-hidden="true"&gt;…&lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;h3 class="card__title"&gt;Hairline borders&lt;/h3&gt;
+    &lt;p class="card__text"&gt;Depth from a 1px ring, not a grey blur.&lt;/p&gt;
+    &lt;p class="card__meta mono"&gt;01 — surfaces&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+
+        <h3 class="title">Hero with split</h3>
+        <div class="code">
+          <div class="code__bar">
+            <span class="mono">hero.html</span>
+            <button class="icon-btn code__copy" type="button" data-copy="" data-copy-target="#hero-code" aria-label="Copy hero example">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            </button>
+          </div>
+          <pre id="hero-code"><code>&lt;section class="hero"&gt;
+  &lt;div class="bg-aurora" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;div class="container hero__inner"&gt;
+    &lt;div class="hero__copy"&gt;
+      &lt;span class="badge badge--accent"&gt;
+        &lt;span class="badge__dot badge__dot--pulse"&gt;&lt;/span&gt;v1.0 · zero dependencies
+      &lt;/span&gt;
+      &lt;h1 class="display" data-split&gt;A scaffold that looks &lt;em&gt;expensive&lt;/em&gt;.&lt;/h1&gt;
+      &lt;p class="hero__lead lead"&gt;Tokens, components and motion in one stylesheet set.&lt;/p&gt;
+      &lt;div class="hero__actions"&gt;
+        &lt;a class="btn btn--primary btn--lg" href="#inside"&gt;Explore the kit&lt;/a&gt;
+        &lt;a class="btn btn--secondary btn--lg" href="template.html"&gt;See it as a site&lt;/a&gt;
+      &lt;/div&gt;
+      &lt;p class="hero__meta"&gt;&lt;span&gt;5 accents&lt;/span&gt;&lt;span&gt;light + dark&lt;/span&gt;&lt;span&gt;MIT&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="hero__visual"&gt;
+      &lt;div class="window"&gt;…product mock…&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 6 · Motion -->
+      <section class="docs__section" id="motion">
+        <p class="eyebrow">05 — Motion</p>
+        <h2 class="headline">Motion &amp; behaviour.</h2>
+        <p class="lead">One deferred script, no dependencies. Everything is opt-in through data attributes.</p>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Attribute</th><th>Behaviour</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">data-nav</td><td>Scroll listener, rAF-throttled: toggles <code>.is-scrolled</code> once <code>scrollY</code> passes 8px.</td></tr>
+              <tr><td class="mono">data-nav-toggle</td><td>Click toggles <code>.is-open</code> on the <code>[data-nav-panel]</code> named in <code>aria-controls</code>, flips <code>aria-expanded</code>, closes on link click, Escape, and resize to 861px or wider.</td></tr>
+              <tr><td class="mono">data-theme-toggle</td><td>Flips <code>data-theme</code> light ↔ dark on <code>&lt;html&gt;</code>, saves <code>armature-theme</code>, keeps <code>aria-pressed</code> in sync. Uses <code>startViewTransition</code> when available.</td></tr>
+              <tr><td class="mono">data-accent-btn="iris"</td><td>Sets <code>data-accent</code> on <code>&lt;html&gt;</code>, saves <code>armature-accent</code>, and moves <code>aria-pressed</code> / <code>.is-active</code> to the chosen swatch.</td></tr>
+              <tr><td class="mono">data-reveal</td><td>An IntersectionObserver adds <code>.is-visible</code> once, then lets go. Values: default (rise + blur), <code>fade</code>, <code>scale</code>, <code>left</code>, <code>none</code>.</td></tr>
+              <tr><td class="mono">data-stagger</td><td>Numbers its <code>[data-reveal]</code> descendants with <code>--i</code> in DOM order, so each one steps in 70ms after the last.</td></tr>
+              <tr><td class="mono">data-split</td><td>Splits a heading into word spans that rise from 108% in 55ms steps, preserving <code>em</code>, <code>strong</code>, <code>a</code> and <code>br</code>.</td></tr>
+              <tr><td class="mono">data-count</td><td>Counts from zero to the number already in the HTML over 1.4s on first intersection. Modifiers: <code>data-decimals</code>, <code>data-prefix</code>, <code>data-suffix</code>.</td></tr>
+              <tr><td class="mono">data-spotlight</td><td>Fine pointers only: tracks the cursor into <code>--mx</code> and <code>--my</code> for the wash and border arc on <code>.card--spotlight</code>.</td></tr>
+              <tr><td class="mono">data-tabs</td><td>Click, arrow keys, Home and End move focus and activate a tab, syncing <code>.is-active</code>, <code>aria-selected</code>, <code>tabindex</code> and panel <code>hidden</code>.</td></tr>
+              <tr><td class="mono">data-accordion="single"</td><td>Keeps one <code>details.faq__item</code> open at a time inside the container.</td></tr>
+              <tr><td class="mono">data-pricing</td><td><code>[data-billing-btn]</code> switches every <code>[data-price-monthly]</code> element between its monthly and annual values.</td></tr>
+              <tr><td class="mono">data-copy</td><td>Copies <code>data-copy</code>, or the text of <code>data-copy-target</code> when empty. Adds <code>.is-copied</code> for 1.6s; a <code>[data-copy-label]</code> child swaps to “Copied”.</td></tr>
+              <tr><td class="mono">data-scroll-progress</td><td>Writes the scroll percentage into <code>--progress</code> for <code>.scroll-progress</code>.</td></tr>
+              <tr><td class="mono">data-year</td><td>Writes the current year into the element — for footers that outlive you.</td></tr>
+              <tr><td class="mono">data-magnetic</td><td>Fine pointers, no reduced motion: drifts the element up to 5px toward the cursor and resets on leave.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="callout"><strong>Reduced motion.</strong> Under <code>prefers-reduced-motion: reduce</code> every transition and animation drops to 0.01ms, reveals and splits render in their final state, the marquee stops, and count-ups print their final number. Nothing hides behind motion.</p>
+
+        <h3 class="title">Reveal + stagger</h3>
+        <div class="code">
+          <div class="code__bar">
+            <span class="mono">reveal.html</span>
+            <button class="icon-btn code__copy" type="button" data-copy="" data-copy-target="#reveal-code" aria-label="Copy reveal example">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            </button>
+          </div>
+          <pre id="reveal-code"><code>&lt;div class="cols-3" data-stagger&gt;
+  &lt;article class="card" data-reveal&gt;
+    &lt;h3 class="card__title"&gt;Copy, paste, ship&lt;/h3&gt;
+    &lt;p class="card__text"&gt;No build step, no npm.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class="card" data-reveal&gt;…&lt;/article&gt;
+  &lt;article class="card" data-reveal&gt;…&lt;/article&gt;
+&lt;/div&gt;
+
+&lt;!-- variants: default | fade | scale | left | none --&gt;
+&lt;section class="section" data-reveal="fade"&gt;…&lt;/section&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- 7 · Layout blueprint -->
+      <section class="docs__section" id="layout">
+        <p class="eyebrow">06 — Layout</p>
+        <h2 class="headline">Landing page blueprint.</h2>
+        <p class="lead">The section order the flagship sites converged on. Use it as a checklist.</p>
+
+        <ol class="stack">
+          <li class="card card--flat">
+            <p class="caption mono">01</p>
+            <h3 class="card__title">Nav</h3>
+            <p class="card__text">Sticky, transparent at rest, glass and condensed after a scroll. Brand mark, three to five links, one primary CTA.</p>
+          </li>
+          <li class="card card--flat">
+            <p class="caption mono">02</p>
+            <h3 class="card__title">Hero</h3>
+            <p class="card__text">Badge, display headline with exactly one serif word, lead, two CTAs, and a product visual built in CSS.</p>
+          </li>
+          <li class="card card--flat">
+            <p class="caption mono">03</p>
+            <h3 class="card__title">Logo strip</h3>
+            <p class="card__text">Static cluster up to eight names, or a marquee with the track duplicated and edge-faded.</p>
+          </li>
+          <li class="card card--flat">
+            <p class="caption mono">04</p>
+            <h3 class="card__title">Thesis + stats</h3>
+            <p class="card__text">A statement at display scale, then three or four numbers that prove it. Count-up optional.</p>
+          </li>
+          <li class="card card--flat">
+            <p class="caption mono">05</p>
+            <h3 class="card__title">Bento features</h3>
+            <p class="card__text">Six to eight cells tiling twelve columns, each one icon, title and two lines. Spotlight on the hovers.</p>
+          </li>
+          <li class="card card--flat">
+            <p class="caption mono">06</p>
+            <h3 class="card__title">Deep-dive splits ×2</h3>
+            <p class="card__text">Copy and product window side by side, alternating sides, sticky media, a short check-list each.</p>
+          </li>
+          <li class="card card--flat">
+            <p class="caption mono">07</p>
+            <h3 class="card__title">Social proof</h3>
+            <p class="card__text">One real quote with an avatar and attribution. One is enough if it is true.</p>
+          </li>
+          <li class="card card--flat">
+            <p class="caption mono">08</p>
+            <h3 class="card__title">Pricing</h3>
+            <p class="card__text">Billing toggle, three cards, the featured one inverted. Answer objections, not feature counts.</p>
+          </li>
+          <li class="card card--flat">
+            <p class="caption mono">09</p>
+            <h3 class="card__title">FAQ</h3>
+            <p class="card__text">Native details, single-open, four to six questions. Buying questions first, not polite ones.</p>
+          </li>
+          <li class="card card--flat">
+            <p class="caption mono">10</p>
+            <h3 class="card__title">CTA band</h3>
+            <p class="card__text">Inverted surface, one headline, one primary button. The last ask, repeated with confidence.</p>
+          </li>
+          <li class="card card--flat">
+            <p class="caption mono">11</p>
+            <h3 class="card__title">Mega footer</h3>
+            <p class="card__text">Mono column labels, link lists, a copyright line and the oversized wordmark at 8% opacity.</p>
+          </li>
+        </ol>
+
+        <ul class="check-list">
+          <li>Align the hero copy left unless the product is the joke. Centre only when there is no visual to sit beside it.</li>
+          <li>One accent per page. It is the button, the glow and the selection — never a decorative second colour.</li>
+          <li>Repeat the primary CTA four to six times: nav, hero, after the bento, after pricing, and in the CTA band.</li>
+        </ul>
+      </section>
+
+      <!-- 8 · Credits -->
+      <section class="docs__section" id="credits">
+        <p class="eyebrow">07 — Credits</p>
+        <h2 class="headline">Credits.</h2>
+        <p class="lead">Patterns traced to the sites and repos that proved them.</p>
+
+        <h3 class="title">Sites</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Source</th><th>What it proved</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">Linear</td><td>Hairline grid backdrop, inset top highlights, mono micro-labels, glass nav that condenses</td></tr>
+              <tr><td class="mono">Stripe</td><td>Indigo on white, mesh gradient in the upper third, editorial footer columns</td></tr>
+              <tr><td class="mono">Resend</td><td>Serif display with mono captions, 96px hero, oversized footer wordmark</td></tr>
+              <tr><td class="mono">Raycast</td><td>Dark gradient accent, layered spotlight glow, 20px card radius</td></tr>
+              <tr><td class="mono">Anthropic</td><td>Warm paper, serif headings, mono eyebrows</td></tr>
+              <tr><td class="mono">Ramp</td><td>Acid-lime accent on white, confident headline scale, stats band</td></tr>
+              <tr><td class="mono">Wise</td><td>Lime on forest green, inverted cards, pill buttons</td></tr>
+              <tr><td class="mono">Vercel</td><td>Mono utility labels, pure black and white endpoints, hairline rings</td></tr>
+              <tr><td class="mono">Notion</td><td>Pill CTAs, soft neutral surfaces</td></tr>
+              <tr><td class="mono">Framer</td><td>Bold black canvas, gradient type accent</td></tr>
+              <tr><td class="mono">Cursor</td><td>Warm paper with square geometry</td></tr>
+              <tr><td class="mono">basement.studio</td><td>Orange on black, zero radius, 98px display type</td></tr>
+              <tr><td class="mono">Unseen Studio</td><td>Blush paper, high-contrast display serif</td></tr>
+              <tr><td class="mono">Obys Agency</td><td>Editorial numbering, Swiss red-on-white restraint</td></tr>
+              <tr><td class="mono">Instrument</td><td>Agency work-list rhythm</td></tr>
+              <tr><td class="mono">Teenage Engineering</td><td>Hardware-catalogue mono utility, colour-scarce accents</td></tr>
+              <tr><td class="mono">Nothing</td><td>Dot-matrix restraint, a single yellow accent</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="title">Repos</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Repo</th><th>Contributed</th><th>Licence</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">shadcn-ui/ui</td><td>Semantic token naming</td><td class="mono">MIT</td></tr>
+              <tr><td class="mono">argyleink/open-props</td><td>Easing and duration token structure</td><td class="mono">MIT</td></tr>
+              <tr><td class="mono">radix-ui/themes</td><td>12-step colour-scale discipline</td><td class="mono">MIT</td></tr>
+              <tr><td class="mono">magicuidesign/magicui</td><td>Blur-fade reveal, number ticker, spotlight</td><td class="mono">MIT</td></tr>
+              <tr><td class="mono">ibelick/motion-primitives</td><td>Word reveal, spotlight, scroll progress</td><td class="mono">MIT</td></tr>
+              <tr><td class="mono">codse/animata</td><td>Pure-CSS marquee keyframes</td><td class="mono">MIT</td></tr>
+              <tr><td class="mono">VoltAgent/awesome-design-md</td><td>The DESIGN.md format</td><td class="mono">MIT</td></tr>
+              <tr><td class="mono">daisyui</td><td><code>data-theme</code> switching pattern</td><td class="mono">MIT</td></tr>
+              <tr><td class="mono">pico</td><td>Styling native details accordions without JS</td><td class="mono">MIT</td></tr>
+              <tr><td class="mono">modern-normalize</td><td>Reset baseline</td><td class="mono">MIT</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="small">Fonts: Inter Tight, Instrument Serif and JetBrains Mono, all SIL Open Font License 1.1 via Google Fonts. Full notes: <a href="CREDITS.md">CREDITS.md</a> · MIT.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="nav__brand" href="index.html">
+            <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+              <circle cx="12" cy="12" r="4" fill="var(--accent)" stroke="none"></circle>
+            </svg>
+            Armature
+          </a>
+          <p class="footer__about">A scaffold for sites that need to look expensive. Zero dependencies. MIT licensed.</p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__label">Kit</p>
+          <a href="index.html#inside">Inside</a>
+          <a href="index.html#components">Components</a>
+          <a href="index.html#tokens">Tokens</a>
+          <a href="index.html#patterns">Patterns</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__label">Pages</p>
+          <a href="index.html">Showcase</a>
+          <a href="template.html">Landing template</a>
+          <a href="docs.html">Documentation</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__label">Sources</p>
+          <a href="CREDITS.md">Credits</a>
+          <a href="DESIGN.md">Design system</a>
+          <a href="LICENSE">Licence</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Armature</span>
+        <span class="mono">Built with Armature, obviously.</span>
+      </div>
+    </div>
+    <div class="footer__wordmark" aria-hidden="true">ARMATURE</div>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>
