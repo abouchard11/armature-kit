@@ -1809,6 +1809,11 @@ select.input {
     padding-bottom: var(--sp-2);
   }
 
+  .docs__nav .footer__label {
+    flex-basis: 100%;
+    margin-bottom: 0.35rem;
+  }
+
   .docs__nav a {
     border-left: 0;
     border-bottom: 2px solid transparent;
@@ -1967,5 +1972,64 @@ select.input {
 
   .docs__content {
     gap: var(--sp-6);
+  }
+}
+
+/* ≤560 — touch targets and phone refinements (min 36–40px pills, bigger swatches, trimmed mocks). */
+@media (max-width: 560px) {
+  .nav .btn {
+    min-height: 2.5rem;
+    padding-block: 0.7em;
+  }
+
+  .site-nav .icon-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .nav__brand {
+    padding-block: 0.45em;
+  }
+
+  .swatch {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .tabs__btn,
+  .pricing__opt {
+    min-height: 2.25rem;
+  }
+
+  .footer__col {
+    gap: 0.2em;
+  }
+
+  .footer__col a {
+    padding-block: 0.4em;
+  }
+
+  .code .icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .docs__nav a {
+    min-height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mock-extra {
+    display: none;
+  }
+
+  .window--dash .window__body {
+    grid-template-columns: minmax(0, 1fr) !important;
+    min-height: 0 !important;
+  }
+
+  .window--dash .dash-side {
+    display: none !important;
   }
 }
