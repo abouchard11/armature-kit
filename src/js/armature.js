@@ -823,6 +823,64 @@
     });
   }
 
+  // Template previews have no backend. Keep controls disabled until the
+  // local handlers are ready. method="dialog" also prevents network submits.
+  function initPreviews() {
+    qsa('[data-preview-form]').forEach(function (form) {
+      var status = form.nextElementSibling;
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        form.reset();
+        status.textContent = 'Demo complete. Fields cleared. Nothing was sent.';
+      });
+      form.addEventListener('input', function () { status.textContent = ''; });
+      qsa('[disabled]', form).forEach(function (field) { field.disabled = false; });
+    });
+
+    var cart = document.querySelector('[data-preview-cart]');
+    var open = document.querySelector('[data-cart-open]');
+    if (!cart || !open || !cart.showModal) return;
+    var clear = cart.querySelector('[data-cart-clear]');
+    var lines = cart.querySelector('[data-cart-lines]');
+    var items = new Map();
+
+    function render() {
+      var count = 0;
+      var total = 0;
+      lines.textContent = '';
+      items.forEach(function (qty, button) {
+        var amount = qty * Number(button.dataset.cartAdd);
+        var line = document.createElement('li');
+        line.textContent = qty + ' × ' + button.dataset.item + ' — $' + amount;
+        lines.appendChild(line);
+        count += qty;
+        total += amount;
+      });
+      cart.querySelector('[data-cart-total]').textContent = count ? 'Subtotal $' + total : 'Your cart is empty.';
+      clear.disabled = !count;
+      open.querySelector('span').textContent = count;
+      open.setAttribute('aria-label', 'Preview cart, ' + count + (count === 1 ? ' item' : ' items'));
+    }
+
+    open.addEventListener('click', function () { cart.showModal(); });
+    open.disabled = false;
+    cart.querySelector('[data-cart-close]').addEventListener('click', function () { cart.close(); });
+    clear.addEventListener('click', function () {
+      items.clear();
+      render();
+      cart.querySelector('[data-cart-close]').focus();
+    });
+    qsa('[data-cart-add]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        items.set(button, (items.get(button) || 0) + 1);
+        render();
+        cart.showModal();
+      });
+      button.disabled = false;
+    });
+    render();
+  }
+
   /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
@@ -846,6 +904,7 @@
     initDrawer();
     initQty();
     initToast();
+    initPreviews();
   }
 
   window.armature = {
