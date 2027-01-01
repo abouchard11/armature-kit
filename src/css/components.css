@@ -202,6 +202,12 @@
   white-space: nowrap;
 }
 
+.hero__badge {
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+}
+
 .badge--accent {
   background: var(--accent-soft);
   color: var(--accent-text);
