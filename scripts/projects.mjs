@@ -25,6 +25,15 @@ function project(name) {
     .replace(/href="(?:\.\.\/index|index|docs|kit|templates\/index)\.html"/g,
       match => match.replace(/href="(\.\.\/)?/,'href="https://armature.midnightdev.dev/'))
     .replace(/href="(essay|founder)\.html(?:#[^"]*)?"/g,'href="#" data-replace-link="$1"');
+  const extras = {};
+  if (!starter) {
+    const data = JSON.stringify({html, notes: notes[name]}).replaceAll('<', '\\u003c');
+    const workspace = readFileSync('scripts/workbench.html','utf8')
+      .replace('/*SOURCE*/', () => data);
+    assert.equal(JSON.parse(workspace.match(/^const original = (.+);$/m)[1]).html, html, name);
+    assert.equal(workspace.split('</script>').length, 2, name);
+    extras['WORKSPACE.html'] = strToU8(workspace);
+  }
   const lines = html.split('\n');
   const review = [];
   for (let i=0; i<lines.length; i++) {
@@ -51,7 +60,7 @@ function project(name) {
     '', 'More help at https://armature.midnightdev.dev/docs.html', ''
   ].join('\n');
   assert(!html.includes('../') && !html.includes('preview.js'),name);
-  return {...Object.fromEntries(core.map(path=>[path,readFileSync(path)])),
+  return {...extras, ...Object.fromEntries(core.map(path=>[path,readFileSync(path)])),
     'index.html':strToU8(html),'LAUNCH.txt':strToU8(checklist)};
 }
 
@@ -67,7 +76,8 @@ export function addProjects(files) {
     'ARMATURE  /  TEMPLATE PACK',
     '', '1. Open templates/index.html to compare all six designs.',
     '2. Copy one folder from projects/ for each client. Each folder stands on its own.',
-    '3. Open LAUNCH.txt inside that folder before editing index.html.',
+    '3. Open WORKSPACE.html to customize the original, review edits and export a client handoff.',
+    '   Read LAUNCH.txt before publishing. Keep WORKSPACE.html and handoff.txt private.',
     '4. Use docs.html for the components and tokens/armature.tokens.json for Tokens Studio.',
     '', 'The examples contain placeholder links and fictional claims. Forms and cart are demos.',
     'Connect your services before publishing. Do not upload the full archive to your website.',
