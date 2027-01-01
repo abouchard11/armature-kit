@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VESSEL — The No. 4 Carafe</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="The No. 4 Carafe: hand-thrown stoneware, fired twice and glazed once in Lisbon. 1.2 litres, ash glaze, numbered series.">
+  <link rel="canonical" href="https://armature.midnightdev.dev/templates/product.html">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="VESSEL — The No. 4 Carafe">
+  <meta property="og:description" content="Hand-thrown stoneware, fired twice and glazed once. 1.2 litres, ash glaze, numbered series.">
+  <meta property="og:url" content="https://armature.midnightdev.dev/templates/product.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);var a=localStorage.getItem('armature-accent');if(a)d.setAttribute('data-accent',a);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <link rel="stylesheet" href="../src/css/tokens.css">
+  <link rel="stylesheet" href="../src/css/base.css">
+  <link rel="stylesheet" href="../src/css/components.css">
+  <link rel="stylesheet" href="../src/css/effects.css">
+  <script src="../src/js/armature.js" defer></script>
+  <style>
+    /* VESSEL — product gallery and inline illustration (page-scoped) */
+    .vsl-gallery { display: flex; flex-direction: column; gap: var(--sp-3); }
+    .vsl-frame {
+      position: relative; display: grid; place-items: center; overflow: hidden;
+      aspect-ratio: 4 / 5; padding: clamp(1.25rem, 4vw, 2.5rem);
+      border-radius: var(--radius-2xl);
+      background: radial-gradient(95% 70% at 50% 8%, var(--accent-soft), transparent 62%), var(--surface-2);
+      box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
+    }
+    .vsl-frame svg { display: block; width: 100%; max-width: 21rem; height: auto; }
+    .vsl-tag { position: absolute; top: var(--sp-4); left: var(--sp-4); }
+    .vsl-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+    .vsl-thumb {
+      position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, var(--bg-elev), var(--surface-2));
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .vsl-thumb::before, .vsl-thumb::after { content: ""; position: absolute; }
+    .vsl-thumb--a::before { inset: 18% 28% 20%; border-radius: 46% 46% 34% 34% / 26% 26% 58% 58%; background: var(--ink); opacity: .82; }
+    .vsl-thumb--a::after { inset: 0; background: radial-gradient(74% 58% at 50% 12%, var(--accent-soft), transparent 72%); }
+    .vsl-thumb--b::before { inset: 22%; border-radius: var(--radius-full); background: var(--accent); opacity: .42; }
+    .vsl-thumb--b::after { inset: 36%; border-radius: var(--radius-full); background: var(--bg-elev); box-shadow: inset 0 0 0 1px var(--line-2); }
+    .vsl-thumb--c::before { left: 22%; right: 22%; bottom: 20%; height: 44%; border-radius: 8% 8% 50% 50% / 10% 10% 92% 92%; background: var(--ink); opacity: .78; }
+    .vsl-thumb--c::after { left: 22%; right: 22%; bottom: 34%; height: 5px; border-radius: var(--radius-full); background: var(--accent); opacity: .7; }
+    .vsl-swatch {
+      position: relative; height: 104px; overflow: hidden; margin-bottom: var(--sp-5);
+      border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--bg-elev), var(--surface-2));
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .vsl-swatch::before { content: ""; position: absolute; inset: 0; background: radial-gradient(85% 85% at 50% 105%, var(--accent-soft), transparent 70%); }
+    .vsl-swatch::after { content: ""; position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); background: var(--ink); opacity: .82; }
+    .vsl-swatch--tumbler::after { width: 34%; height: 56%; border-radius: 14% 14% 26% 26% / 10% 10% 30% 30%; }
+    .vsl-swatch--pitcher::after { width: 40%; height: 68%; border-radius: 16% 16% 34% 34% / 10% 10% 28% 28%; }
+    .vsl-swatch--bowl::after { width: 62%; height: 30%; bottom: 20%; border-radius: 8% 8% 50% 50% / 12% 12% 90% 90%; }
+    .vsl-signup { width: 100%; justify-content: center; }
+    @media (max-width: 560px) { .vsl-signup .field { flex: 0 0 auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+  <!-- Nav -->
+  <header class="site-nav" data-nav>
+    <div class="container">
+      <div class="nav">
+        <a class="nav__brand" href="#top" aria-label="VESSEL, back to top">
+          <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 3h6v3.2c0 1 .5 1.8 1.3 2.4 1.9 1.4 3.2 3.6 3.2 6.1 0 4-3.3 6.3-7.5 6.3S4.5 18.7 4.5 14.7c0-2.5 1.3-4.7 3.2-6.1C8.5 8 9 7.2 9 6.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M8.6 14.6c2.4 1 6.4 1 8.8 0" fill="none" stroke="var(--accent-hi)" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span>VESSEL</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a class="nav__link" href="#story">Story</a>
+          <a class="nav__link" href="#details">Details</a>
+          <a class="nav__link" href="#">Journal</a>
+        </nav>
+        <div class="nav__actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          </button>
+          <button class="icon-btn" type="button" aria-label="Cart, 0 items" style="position:relative;">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.8 8h12.4l1 12H4.8z"/><path d="M9 8V6.2a3 3 0 0 1 6 0V8"/></svg>
+            <span class="mono" aria-hidden="true" style="position:absolute; top:1px; right:1px; min-width:16px; height:16px; padding:0 4px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; line-height:1; border-radius:var(--radius-full); background:var(--accent); color:var(--accent-ink);">0</span>
+          </button>
+          <button class="nav__toggle icon-btn" type="button" data-nav-toggle aria-controls="nav-panel" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="nav__panel" id="nav-panel" data-nav-panel>
+      <a class="nav__link" href="#story">Story</a>
+      <a class="nav__link" href="#details">Details</a>
+      <a class="nav__link" href="#">Journal</a>
+      <a class="nav__link" href="#reviews">Reviews (214)</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Product hero -->
+    <section class="section section--top" id="top">
+      <div class="container">
+        <div class="split">
+          <div class="split__media">
+            <div class="vsl-gallery">
+              <div class="vsl-frame">
+                <span class="badge badge--accent vsl-tag"><span class="badge__dot"></span>No. 04 / 120</span>
+                <svg viewBox="0 0 320 400" role="img" aria-label="The No. 4 Carafe: a hand-thrown stoneware jug with an ash-glaze band and a looped handle">
+                  <defs>
+                    <clipPath id="vsl-body-clip">
+                      <path d="M124 76C113 94 113 118 124 138C98 162 74 200 74 250C74 306 108 346 160 346C212 346 246 306 246 250C246 200 222 162 196 138C207 118 207 94 196 76Z"/>
+                    </clipPath>
+                  </defs>
+                  <ellipse cx="160" cy="356" rx="98" ry="10" fill="var(--ink)" opacity=".08"/>
+                  <ellipse cx="160" cy="212" rx="118" ry="136" fill="var(--accent-soft)"/>
+                  <path d="M208 164C254 168 274 202 267 240C261 274 240 292 212 298" fill="none" stroke="var(--ink)" stroke-width="12" stroke-linecap="round"/>
+                  <path d="M124 76C113 94 113 118 124 138C98 162 74 200 74 250C74 306 108 346 160 346C212 346 246 306 246 250C246 200 222 162 196 138C207 118 207 94 196 76Z" fill="var(--ink)"/>
+                  <g clip-path="url(#vsl-body-clip)">
+                    <path d="M60 272C96 254 130 282 160 266C190 250 224 266 260 250V360H60Z" fill="var(--accent)" opacity=".42"/>
+                    <path d="M60 316C98 300 128 320 160 310C192 300 226 312 260 300V360H60Z" fill="var(--accent)" opacity=".28"/>
+                    <ellipse cx="106" cy="228" rx="9" ry="62" fill="var(--bg-elev)" opacity=".22" transform="rotate(-6 106 228)"/>
+                    <path d="M84 206C120 218 200 218 236 206" fill="none" stroke="var(--bg-elev)" stroke-width="1.5" opacity=".16"/>
+                    <path d="M80 232C118 246 202 246 240 232" fill="none" stroke="var(--bg-elev)" stroke-width="1.5" opacity=".13"/>
+                    <path d="M80 260C118 274 202 274 240 260" fill="none" stroke="var(--bg-elev)" stroke-width="1.5" opacity=".11"/>
+                    <circle cx="132" cy="296" r="2" fill="var(--bg-elev)" opacity=".3"/>
+                    <circle cx="176" cy="312" r="1.6" fill="var(--bg-elev)" opacity=".24"/>
+                    <circle cx="204" cy="288" r="1.4" fill="var(--bg-elev)" opacity=".2"/>
+                  </g>
+                  <ellipse cx="160" cy="76" rx="37" ry="10" fill="var(--ink)"/>
+                  <ellipse cx="160" cy="75" rx="26" ry="5.6" fill="var(--surface-2)" opacity=".6"/>
+                  <path d="M126 80C142 90 178 90 194 80" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+                </svg>
+              </div>
+              <div class="vsl-thumbs" aria-hidden="true">
+                <div class="vsl-thumb vsl-thumb--a"></div>
+                <div class="vsl-thumb vsl-thumb--b"></div>
+                <div class="vsl-thumb vsl-thumb--c"></div>
+              </div>
+              <p class="caption" style="margin:0;">Ash glaze on stoneware. Shown at 1.2 L; each piece varies slightly.</p>
+            </div>
+          </div>
+
+          <div class="split__content">
+            <p class="eyebrow">Stoneware · numbered series</p>
+            <h1 class="display" style="font-size:clamp(2.5rem, 5.4vw, 4.25rem);">The No. 4 Carafe.</h1>
+            <div class="cluster" style="gap:var(--sp-4);">
+              <p class="price"><span class="price__currency">$</span><span class="price__amount">92</span></p>
+              <p class="mono" style="margin:0; color:var(--ink-3); font-size:var(--text-xs);">In stock — ships in 3–5 days</p>
+            </div>
+            <p class="lead">Thrown by hand in small batches, fired twice, glazed once. The carafe we kept needing and could not find.</p>
+            <div class="btn-group">
+              <button class="btn btn--primary btn--lg" type="button">Add to cart<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <a class="btn btn--secondary btn--lg" href="#reviews">Reviews (214)</a>
+            </div>
+            <ul class="check-list">
+              <li>Free shipping over $80</li>
+              <li>Carbon-neutral delivery</li>
+              <li>30-day returns</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 — Story -->
+    <section class="section section--line" id="story" style="scroll-margin-top:calc(var(--nav-h) + 1rem);">
+      <div class="container">
+        <div class="split">
+          <div class="split__content" data-reveal>
+            <p class="eyebrow">01 — The making</p>
+            <h2 class="headline">Fired twice. <em>Glazed</em> once.</h2>
+            <p class="body">Every carafe is thrown on the wheel in our Lisbon studio, dried for a week, then fired to 1000°C. The ash glaze goes on by hand a day later, and a second firing at 1240°C binds it to the clay body.</p>
+            <p class="body">What comes out is a surface that shifts with the light and a lip that pours without a drip. No two are identical, and we would not want them to be.</p>
+            <ul class="check-list">
+              <li>Stoneware, 1240°C</li>
+              <li>Hand-applied ash glaze</li>
+              <li>Each piece is unique — slight variation expected</li>
+            </ul>
+          </div>
+          <div class="split__media" data-reveal="scale">
+            <div class="window">
+              <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__url">vessel.studio / kiln log</span>
+              </div>
+              <div class="window__body" style="padding:var(--sp-5); display:flex; flex-direction:column; gap:var(--sp-6);">
+                <div style="display:flex; flex-direction:column; gap:var(--sp-4);">
+                  <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap;">
+                    <span class="mono" style="font-size:11px; color:var(--ink-3);">Kiln log — Lisbon studio</span>
+                    <span class="badge badge--accent"><span class="badge__dot"></span>Batch 041</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap;">
+                      <span class="mono" style="font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2);">Bisque</span>
+                      <span class="mono tabular" style="font-size:11px; color:var(--ink-3);">1000°C · 9 h</span>
+                    </div>
+                    <div style="height:6px; border-radius:var(--radius-full); background:var(--surface-2); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden;"><span style="display:block; width:32%; height:100%; background:var(--accent);"></span></div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap;">
+                      <span class="mono" style="font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2);">Ash glaze</span>
+                      <span class="mono tabular" style="font-size:11px; color:var(--ink-3);">1240°C · 14 h</span>
+                    </div>
+                    <div style="height:6px; border-radius:var(--radius-full); background:var(--surface-2); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden;"><span style="display:block; width:74%; height:100%; background:var(--accent);"></span></div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap;">
+                      <span class="mono" style="font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2);">Slow cool</span>
+                      <span class="mono tabular" style="font-size:11px; color:var(--ink-3);">14 h</span>
+                    </div>
+                    <div style="height:6px; border-radius:var(--radius-full); background:var(--surface-2); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden;"><span style="display:block; width:100%; height:100%; background:var(--ink-2);"></span></div>
+                  </div>
+                </div>
+                <figure class="quote">
+                  <blockquote class="quote__text" style="font-size:clamp(1.15rem, 1.9vw, 1.4rem);">The carafe is the piece I use every day. It had to pour cleanly, sit well in the hand, and still look right after ten years on a table.</blockquote>
+                  <figcaption class="quote__author">
+                    <span class="avatar" aria-hidden="true">MH</span>
+                    <span><strong>M. Halvorsen</strong>Maker, Lisbon</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — Details -->
+    <section class="section section--line" id="details" style="scroll-margin-top:calc(var(--nav-h) + 1rem);">
+      <div class="container container--narrow">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">02 — Details</p>
+          <h2 class="headline">Specifications.</h2>
+          <p class="lead">Measured from a finished piece. Hand-thrown ware varies by a few millimetres in every direction.</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Attribute</th>
+                <th scope="col">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Capacity</td><td>1.2 L</td></tr>
+              <tr><td>Materials</td><td>Stoneware, ash glaze</td></tr>
+              <tr><td>Dimensions</td><td>23 cm tall × 11 cm diameter</td></tr>
+              <tr><td>Weight</td><td>980 g</td></tr>
+              <tr><td>Care</td><td>Dishwasher safe, hand wash recommended</td></tr>
+              <tr><td>Made in</td><td>Lisbon, Portugal</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="callout" style="margin-top:var(--sp-6);">Each carafe ships with a care card and its batch number stamped on the base. If a piece arrives damaged, send a photo and we replace it in the next firing.</p>
+      </div>
+    </section>
+
+    <!-- 03 — Reviews -->
+    <section class="section section--line" id="reviews" style="scroll-margin-top:calc(var(--nav-h) + 1rem);">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">03 — Reviews</p>
+          <h2 class="headline">Loved in <em>daily use</em>.</h2>
+          <p class="lead">214 reviews from people who bought a carafe and kept it on the table. Four point eight out of five, averaged.</p>
+        </div>
+        <div class="cols-3" data-reveal data-stagger>
+          <figure class="card quote" data-reveal>
+            <blockquote class="quote__text" style="font-size:clamp(1.05rem, 1.4vw, 1.25rem);">Pours without a drip and feels right in the hand. It has not left our table since March.</blockquote>
+            <figcaption class="quote__author">
+              <span class="avatar" aria-hidden="true">IR</span>
+              <span><strong>Ines Rocha</strong>Lisbon · verified buyer</span>
+            </figcaption>
+          </figure>
+          <figure class="card quote" data-reveal>
+            <blockquote class="quote__text" style="font-size:clamp(1.05rem, 1.4vw, 1.25rem);">The glaze is different on every piece, which is the point. Mine arrived with a note from the maker.</blockquote>
+            <figcaption class="quote__author">
+              <span class="avatar" aria-hidden="true">DO</span>
+              <span><strong>Daniel Osei</strong>Rotterdam · verified buyer</span>
+            </figcaption>
+          </figure>
+          <figure class="card quote" data-reveal>
+            <blockquote class="quote__text" style="font-size:clamp(1.05rem, 1.4vw, 1.25rem);">Bought one as a gift and kept it. Ordered the tumbler set the same week.</blockquote>
+            <figcaption class="quote__author">
+              <span class="avatar" aria-hidden="true">HL</span>
+              <span><strong>Hana Lindqvist</strong>Malmö · verified buyer</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--line" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="headline">Questions, answered.</h2>
+          <p class="lead">Three things worth knowing before a carafe goes in a box.</p>
+        </div>
+        <div class="faq" data-accordion="single" data-reveal>
+          <details class="faq__item" open>
+            <summary class="faq__q">Is it dishwasher safe?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Yes. The glaze is fired to 1240°C, so it takes a hot cycle without dulling. Hand washing is kinder to the surface and keeps the ash finish brighter for longer; either way, skip the drying cycle.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q">Is each piece identical?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>No. Every carafe is thrown by hand and glazed in the same batch, so the height, the waist and the glaze pattern shift from one to the next. Dimensions are held within a few millimetres; the surface is left to the kiln.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q">How is it packed for shipping?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Wrapped in paper, nested in a moulded pulp cradle, and double-boxed with no loose plastic. Orders leave the studio on Tuesdays and Fridays, and every parcel is insured to the full value of the piece.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete the set -->
+    <section class="section section--line" id="shop">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">Complete the set</p>
+          <h2 class="headline">More from the <em>studio</em>.</h2>
+          <p class="lead">Same clay, same ash glaze, thrown in the same batches. They stack, pour and sit together.</p>
+        </div>
+        <div class="cols-3" data-reveal data-stagger>
+          <article class="card card--spotlight" data-spotlight data-reveal>
+            <div class="vsl-swatch vsl-swatch--tumbler" aria-hidden="true"></div>
+            <h3 class="card__title">The No. 2 Tumbler</h3>
+            <p class="card__text">280 ml. Sold in pairs — the size we reach for most mornings.</p>
+            <div class="cluster" style="justify-content:space-between; gap:var(--sp-3); margin-top:var(--sp-5);">
+              <span class="mono" style="font-size:var(--text-sm); color:var(--ink-3);">280 ml <span style="color:var(--ink);">· $32</span></span>
+              <a class="btn btn--ghost btn--sm" href="#">View<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+          <article class="card card--spotlight" data-spotlight data-reveal>
+            <div class="vsl-swatch vsl-swatch--pitcher" aria-hidden="true"></div>
+            <h3 class="card__title">The No. 7 Pitcher</h3>
+            <p class="card__text">1.8 L. For the table when the carafe is not quite enough.</p>
+            <div class="cluster" style="justify-content:space-between; gap:var(--sp-3); margin-top:var(--sp-5);">
+              <span class="mono" style="font-size:var(--text-sm); color:var(--ink-3);">1.8 L <span style="color:var(--ink);">· $146</span></span>
+              <a class="btn btn--ghost btn--sm" href="#">View<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+          <article class="card card--spotlight" data-spotlight data-reveal>
+            <div class="vsl-swatch vsl-swatch--bowl" aria-hidden="true"></div>
+            <h3 class="card__title">The No. 1 Bowl</h3>
+            <p class="card__text">18 cm across. Shallow enough for fruit, deep enough for soup.</p>
+            <div class="cluster" style="justify-content:space-between; gap:var(--sp-3); margin-top:var(--sp-5);">
+              <span class="mono" style="font-size:var(--text-sm); color:var(--ink-3);">18 cm <span style="color:var(--ink);">· $48</span></span>
+              <a class="btn btn--ghost btn--sm" href="#">View<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-band cta-band--invert" data-reveal="scale">
+          <p class="eyebrow">Studio letter</p>
+          <h2 class="headline">Get 10% off your <em>first piece</em>.</h2>
+          <p class="lead cta-band__lead">One letter a month: new glazes, kiln openings, and the seconds sale before it goes public.</p>
+          <form class="form form--inline vsl-signup" action="#" method="post">
+            <div class="field">
+              <label class="sr-only" for="vsl-newsletter-email">Email address</label>
+              <input class="input" id="vsl-newsletter-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <button class="btn btn--primary" type="submit">Join the list</button>
+          </form>
+          <p class="caption" style="margin:0; color:color-mix(in srgb, var(--bg) 62%, transparent);">One email a month at most. Unsubscribe any time.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="nav__brand" href="#top" aria-label="VESSEL, back to top">
+            <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 3h6v3.2c0 1 .5 1.8 1.3 2.4 1.9 1.4 3.2 3.6 3.2 6.1 0 4-3.3 6.3-7.5 6.3S4.5 18.7 4.5 14.7c0-2.5 1.3-4.7 3.2-6.1C8.5 8 9 7.2 9 6.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M8.6 14.6c2.4 1 6.4 1 8.8 0" fill="none" stroke="var(--accent-hi)" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span>VESSEL</span>
+          </a>
+          <p class="footer__about">Stoneware for the table, thrown by hand in Lisbon in numbered batches. Fired twice, glazed once, made to be used every day.</p>
+          <div class="socials">
+            <a class="icon-btn" href="#" aria-label="VESSEL on Instagram">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="icon-btn" href="#" aria-label="VESSEL on Pinterest">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 19l2.2-8"/><path d="M9.4 12.2c0-2 1.6-3.6 3.6-3.6 1.9 0 3.2 1.2 3.2 3.1 0 2.1-1.2 3.7-2.9 3.7-.9 0-1.6-.7-1.4-1.6"/></svg>
+            </a>
+            <a class="icon-btn" href="#" aria-label="Email VESSEL">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <p class="footer__label">Shop</p>
+          <a href="#">Carafes</a>
+          <a href="#">Tumblers</a>
+          <a href="#">Pitchers</a>
+          <a href="#">Gift sets</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__label">Studio</p>
+          <a href="#story">Story</a>
+          <a href="#">Journal</a>
+          <a href="#">Stockists</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> VESSEL Studio, Lisbon</span>
+        <span class="mono">A product page built with Armature — <a href="../index.html">see the kit</a></span>
+      </div>
+    </div>
+    <div class="footer__wordmark" aria-hidden="true" style="font-size:clamp(5.25rem, 23.5vw, 20rem);">VESSEL</div>
+  </footer>
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

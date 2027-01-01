@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="ember">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldhouse — brand and product studio</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Fieldhouse is an independent brand and product studio of fourteen people. Positioning, identity, product design, design systems and motion — from first workshop to launch.">
+  <link rel="canonical" href="https://armature.midnightdev.dev/templates/studio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fieldhouse — brand and product studio">
+  <meta property="og:description" content="Brand, product, systems and motion. An independent studio in Rotterdam and New York. A portfolio template built with Armature.">
+  <meta property="og:url" content="https://armature.midnightdev.dev/templates/studio.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);var a=localStorage.getItem('armature-accent');if(a)d.setAttribute('data-accent',a);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <link rel="stylesheet" href="../src/css/tokens.css">
+  <link rel="stylesheet" href="../src/css/base.css">
+  <link rel="stylesheet" href="../src/css/components.css">
+  <link rel="stylesheet" href="../src/css/effects.css">
+  <script src="../src/js/armature.js" defer></script>
+  <style>
+    /* Fieldhouse — page-level additions: work index rows + hero composition tiles */
+    .fh-work { border-top: 1px solid var(--line); }
+    .fh-work__row { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto 1.5rem; align-items: center; gap: var(--sp-4); padding: clamp(1.35rem, 2.6vw, 2.1rem) 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+    .fh-work__idx { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-3); }
+    .fh-work__title { font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 550; letter-spacing: var(--tracking-tight); line-height: 1.08; transition: color var(--dur-2) var(--ease-out); }
+    .fh-work__meta { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-5); }
+    .fh-work__cat, .fh-work__year { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+    .fh-work__cat { min-width: 10rem; text-align: right; }
+    .fh-work__arrow { color: var(--ink-3); transition: transform var(--dur-3) var(--ease-out), color var(--dur-2) var(--ease-out); }
+    .fh-work__row:hover .fh-work__title,
+    .fh-work__row:focus-visible .fh-work__title,
+    .fh-work__row:hover .fh-work__arrow { color: var(--accent-text); }
+    .fh-work__row:hover .fh-work__arrow,
+    .fh-work__row:focus-visible .fh-work__arrow { transform: translateX(5px); }
+    @media (max-width: 760px) {
+      .fh-work__row { grid-template-columns: 2.1rem minmax(0, 1fr) 1.25rem; row-gap: var(--sp-2); align-items: start; }
+      .fh-work__idx { grid-row: 1 / span 2; padding-top: .3em; }
+      .fh-work__title { grid-column: 2; }
+      .fh-work__meta { grid-column: 2; grid-row: 2; justify-content: flex-start; }
+      .fh-work__cat { display: none; }
+      .fh-work__arrow { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+    }
+
+    .fh-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+    .fh-tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: var(--sp-4); min-height: clamp(8.5rem, 14vw, 12.5rem); padding: var(--sp-4); border-radius: var(--radius-md); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+    .fh-tile__label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); line-height: 1.4; }
+    .fh-tile--ember { background: linear-gradient(155deg, var(--accent), color-mix(in srgb, var(--accent-600) 80%, var(--ink))); color: var(--accent-ink); box-shadow: none; }
+    .fh-tile--ember .fh-tile__label { color: color-mix(in srgb, var(--accent-ink) 80%, transparent); }
+    .fh-tile--ink { background: var(--ink); color: var(--bg); box-shadow: none; }
+    .fh-tile--ink .fh-tile__label { color: color-mix(in srgb, var(--bg) 62%, transparent); }
+    .fh-tile__art { display: block; width: 100%; height: auto; }
+    .fh-tile__glyph { font-family: var(--font-serif); font-style: italic; font-size: clamp(2.5rem, 4.5vw, 3.25rem); line-height: .78; letter-spacing: -.02em; }
+    .fh-chips { display: flex; gap: 6px; }
+    .fh-chips i { flex: 1; height: 2.1rem; border-radius: var(--radius-xs); background: var(--accent); }
+    .fh-chips i:nth-child(2) { background: var(--ink); }
+    .fh-chips i:nth-child(3) { background: var(--bg-elev); box-shadow: inset 0 0 0 1px var(--line-2); }
+    .fh-chips i:nth-child(4) { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+  <!-- ============================================================
+       Nav
+       ============================================================ -->
+  <header class="site-nav" data-nav>
+    <div class="container">
+      <div class="nav">
+        <a class="nav__brand" href="#top" aria-label="Fieldhouse, home">
+          <svg class="nav__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 20V8l8-4 8 4v12" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M9.25 20v-5.5h5.5V20" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" opacity=".45"/>
+            <circle cx="12" cy="9.25" r="1.6" fill="var(--accent-hi)"/>
+          </svg>
+          Fieldhouse
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a class="nav__link" href="#work">Work</a>
+          <a class="nav__link" href="#studio">Studio</a>
+          <a class="nav__link" href="#services">Services</a>
+        </nav>
+        <div class="nav__actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          </button>
+          <a class="btn btn--primary btn--sm hide-sm" href="#contact">Start a project</a>
+          <button class="nav__toggle icon-btn" type="button" data-nav-toggle aria-controls="studio-nav-panel" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="nav__panel" id="studio-nav-panel" data-nav-panel>
+      <a class="nav__link" href="#work">Work</a>
+      <a class="nav__link" href="#studio">Studio</a>
+      <a class="nav__link" href="#services">Services</a>
+      <div class="btn-group" style="margin-top:var(--sp-4);">
+        <a class="btn btn--primary btn--block" href="#contact">Start a project</a>
+        <a class="btn btn--secondary btn--block" href="#work">See the work</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================================================
+         Hero
+         ============================================================ -->
+    <section class="hero">
+      <div class="bg-aurora" aria-hidden="true"></div>
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero__inner">
+          <div class="hero__copy">
+            <span class="badge badge--accent hero__badge"><span class="badge__dot badge__dot--pulse"></span>Independent studio · Brand, product, motion</span>
+            <h1 class="display hero__title" data-split>We build brands that ship like <em>products</em>.</h1>
+            <p class="lead hero__lead">Fieldhouse is a brand and product studio of fourteen people. We take a company from positioning and identity through to the site, the design system and the launch film.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary btn--lg" href="#contact">Start a project<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--secondary btn--lg" href="#work">See the work</a>
+            </div>
+            <p class="hero__meta"><span>Est. 2019</span><span>·</span><span>14 people</span><span>·</span><span>Rotterdam &amp; New York</span></p>
+          </div>
+
+          <div class="hero__visual">
+            <div class="window float">
+              <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__url">fieldhouse.studio / index</span>
+              </div>
+              <div class="window__body fh-tiles" aria-hidden="true">
+                <div class="fh-tile fh-tile--ember">
+                  <span class="fh-tile__label">01 — Halyard</span>
+                  <svg class="fh-tile__art" viewBox="0 0 160 50" fill="none">
+                    <path d="M2 44c20-30 40-30 60 0s40 30 60 0 26-16 36-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M2 32c20-30 40-30 60 0s40 30 60 0 26-16 36-10" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+                  </svg>
+                </div>
+                <div class="fh-tile">
+                  <span class="fh-tile__label">02 — Tessellate</span>
+                  <span class="fh-tile__glyph">Aa</span>
+                </div>
+                <div class="fh-tile">
+                  <span class="fh-tile__label">03 — Northwind</span>
+                  <span class="fh-chips"><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="fh-tile fh-tile--ink">
+                  <span class="fh-tile__label">04 — Lumen</span>
+                  <svg class="fh-tile__art" viewBox="0 0 64 64" fill="none" style="width:62px;">
+                    <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="32" cy="32" r="11" fill="currentColor"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Client logos
+         ============================================================ -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="logos" data-reveal="fade">
+          <p class="logos__label">Selected clients — 2019 to today</p>
+          <div class="cluster" style="justify-content:center; gap:var(--sp-4) var(--sp-10);">
+            <span class="logos__item">Halyard</span>
+            <span class="logos__item">Northwind</span>
+            <span class="logos__item">Tessellate</span>
+            <span class="logos__item">Fieldnote</span>
+            <span class="logos__item">Quarry</span>
+            <span class="logos__item">Aster</span>
+            <span class="logos__item">Lumen</span>
+            <span class="logos__item">June &amp; Co.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Selected work
+         ============================================================ -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">01 — Selected work</p>
+          <h2 class="headline">Work that had to <em>perform</em>.</h2>
+          <p class="lead">Five projects from the last three years. Each started with a business problem and ended with something live, measured and still in use.</p>
+        </div>
+
+        <div class="fh-work" data-reveal data-stagger>
+          <a class="fh-work__row" href="#" data-reveal>
+            <span class="fh-work__idx">01</span>
+            <span class="fh-work__title">Halyard — brand &amp; site</span>
+            <span class="fh-work__meta"><span class="fh-work__cat">Identity · Web</span><span class="fh-work__year">2025</span></span>
+            <svg class="icon icon--arrow fh-work__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="fh-work__row" href="#" data-reveal>
+            <span class="fh-work__idx">02</span>
+            <span class="fh-work__title">Tessellate — design system</span>
+            <span class="fh-work__meta"><span class="fh-work__cat">Systems · Tooling</span><span class="fh-work__year">2025</span></span>
+            <svg class="icon icon--arrow fh-work__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="fh-work__row" href="#" data-reveal>
+            <span class="fh-work__idx">03</span>
+            <span class="fh-work__title">Northwind — product launch</span>
+            <span class="fh-work__meta"><span class="fh-work__cat">Product · Motion</span><span class="fh-work__year">2024</span></span>
+            <svg class="icon icon--arrow fh-work__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="fh-work__row" href="#" data-reveal>
+            <span class="fh-work__idx">04</span>
+            <span class="fh-work__title">Lumen — identity</span>
+            <span class="fh-work__meta"><span class="fh-work__cat">Identity · Art direction</span><span class="fh-work__year">2024</span></span>
+            <svg class="icon icon--arrow fh-work__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="fh-work__row" href="#" data-reveal>
+            <span class="fh-work__idx">05</span>
+            <span class="fh-work__title">June &amp; Co. — packaging</span>
+            <span class="fh-work__meta"><span class="fh-work__cat">Packaging · Retail</span><span class="fh-work__year">2023</span></span>
+            <svg class="icon icon--arrow fh-work__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Services
+         ============================================================ -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">02 — Services</p>
+          <h2 class="headline">Four ways we plug in.</h2>
+          <p class="lead">Take the whole arc from strategy to launch, or bring us in where your team is stretched. The people who start the work are the people who finish it.</p>
+        </div>
+
+        <div class="cols-4" data-stagger>
+          <article class="card card--spotlight" data-spotlight data-reveal>
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12 4 7.5M12 12v9"/></svg></span>
+            <h3 class="card__title">Brand identity</h3>
+            <p class="card__text">Positioning, naming, voice and a visual identity your team can run without us. You get the files, the rules and the reasoning behind every choice.</p>
+          </article>
+          <article class="card card--spotlight" data-spotlight data-reveal>
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M6.5 6.5h.01M9.5 6.5h.01"/></svg></span>
+            <h3 class="card__title">Product &amp; web design</h3>
+            <p class="card__text">Marketing sites, product surfaces and the launch pages around them — designed and built to the same standard, from one set of files.</p>
+          </article>
+          <article class="card card--spotlight" data-spotlight data-reveal>
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/></svg></span>
+            <h3 class="card__title">Design systems</h3>
+            <p class="card__text">Tokens, components and documentation that outlast a redesign. Built with your engineers, in your stack, tested against real pages.</p>
+          </article>
+          <article class="card card--spotlight" data-spotlight data-reveal>
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2.5l2.5-6 4 12 3-9 2 3h4"/><circle cx="21" cy="12" r=".6"/></svg></span>
+            <h3 class="card__title">Motion &amp; art direction</h3>
+            <p class="card__text">Launch films, product motion and image direction. The moving part of the brand, made by the designers who made the rest of it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Studio
+         ============================================================ -->
+    <section class="section" id="studio">
+      <div class="container">
+        <div class="split">
+          <div class="split__content" data-reveal>
+            <p class="eyebrow">03 — Studio</p>
+            <h2 class="headline">A small team that works like a <em>product team</em>.</h2>
+            <p class="lead">Strategy, design and engineering sit at the same table on one timeline. Fewer handovers, decisions made in the room, and work that reaches production without losing its edges.</p>
+            <ul class="check-list">
+              <li>One senior team from first workshop to launch — no junior handover.</li>
+              <li>Weekly builds you can open in a browser, not decks about what might be built.</li>
+              <li>An engineer in the room from week one, so the design ships as drawn.</li>
+              <li>A written system at handover: tokens, components, rules and the reasons behind them.</li>
+            </ul>
+            <a class="btn btn--secondary" href="#">Read our approach</a>
+          </div>
+
+          <div class="split__media" data-reveal="scale">
+            <div class="window">
+              <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__url">fieldhouse.studio / how-we-work</span>
+              </div>
+              <div class="window__body" style="display:flex; flex-direction:column; gap:var(--sp-5); padding:var(--sp-5);">
+                <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap; gap:8px;">
+                  <span class="mono" style="font-size:11px; color:var(--ink-3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Halyard — brand &amp; site</span>
+                  <span class="badge badge--accent"><span class="badge__dot badge__dot--pulse"></span>Week 4 of 6</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                  <div>
+                    <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap; gap:8px; margin-bottom:6px;">
+                      <span style="font-size:var(--text-sm); font-weight:600;">Positioning &amp; audit</span>
+                      <span class="mono" style="font-size:11px; color:var(--ink-3);">01</span>
+                    </div>
+                    <div style="height:6px; border-radius:var(--radius-full); background:var(--surface-2); overflow:hidden;"><span style="display:block; width:100%; height:100%; background:var(--accent);"></span></div>
+                  </div>
+                  <div>
+                    <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap; gap:8px; margin-bottom:6px;">
+                      <span style="font-size:var(--text-sm); font-weight:600;">Identity &amp; site build</span>
+                      <span class="mono" style="font-size:11px; color:var(--ink-3);">02</span>
+                    </div>
+                    <div style="height:6px; border-radius:var(--radius-full); background:var(--surface-2); overflow:hidden;"><span style="display:block; width:64%; height:100%; background:var(--accent);"></span></div>
+                  </div>
+                  <div>
+                    <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap; gap:8px; margin-bottom:6px;">
+                      <span style="font-size:var(--text-sm); font-weight:600;">System &amp; handover</span>
+                      <span class="mono" style="font-size:11px; color:var(--ink-3);">03</span>
+                    </div>
+                    <div style="height:6px; border-radius:var(--radius-full); background:var(--surface-2); overflow:hidden;"><span style="display:block; width:22%; height:100%; background:var(--accent);"></span></div>
+                  </div>
+                </div>
+                <div class="cluster" style="padding-top:var(--sp-4); border-top:1px solid var(--line);">
+                  <span class="avatar">MH</span>
+                  <span class="avatar">JO</span>
+                  <span class="avatar">RK</span>
+                  <span class="avatar">SV</span>
+                  <span class="caption" style="margin-left:var(--sp-2);">Four people on your project, start to finish.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats" style="margin-top:clamp(3rem,6vw,5rem);" data-reveal data-stagger>
+          <div class="stat">
+            <p class="stat__value" data-count="14">14</p>
+            <p class="stat__label">People across Rotterdam and New York</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value" data-count="42">42</p>
+            <p class="stat__label">Brands launched since 2019</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value" data-count="7">7</p>
+            <p class="stat__label">Years working as one team</p>
+          </div>
+          <div class="stat">
+            <p class="stat__value" data-count="9">9</p>
+            <p class="stat__label">Design systems running in production</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Quote
+         ============================================================ -->
+    <section class="section section--tight">
+      <div class="container">
+        <figure class="quote" data-reveal>
+          <blockquote class="quote__text">They ran our rebrand like a product team: weekly builds, decisions on the table, <em>nothing</em> left to interpretation. Four months after launch the identity is still holding every surface we put it on.</blockquote>
+          <figcaption class="quote__author">
+            <span class="avatar" aria-hidden="true">MH</span>
+            <span><strong>Marta Halvorsen</strong> Head of Brand, Halyard</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CTA band
+         ============================================================ -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band cta-band--invert" data-reveal="scale">
+          <div class="bg-grid" aria-hidden="true"></div>
+          <p class="eyebrow">Start here</p>
+          <h2 class="headline">Have a project that needs to <em>land</em>?</h2>
+          <p class="lead cta-band__lead">Tell us what you are launching and when. We will reply with a first read on scope, a rough shape for the work, and the team who would run it.</p>
+          <div class="hero__actions" style="justify-content:center;">
+            <a class="btn btn--primary btn--lg" href="mailto:hello@fieldhouse.studio">Start a project<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--secondary btn--lg" href="#">Book a 20-min intro</a>
+          </div>
+          <p class="eyebrow" style="text-transform:none; letter-spacing:.02em;">Usually reply within one business day</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       Footer
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="nav__brand" href="#top" aria-label="Fieldhouse, home">
+            <svg class="nav__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 20V8l8-4 8 4v12" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M9.25 20v-5.5h5.5V20" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" opacity=".45"/>
+              <circle cx="12" cy="9.25" r="1.6" fill="var(--accent-hi)"/>
+            </svg>
+            Fieldhouse
+          </a>
+          <p class="footer__about">A brand and product studio of fourteen people. Identity, product, systems and motion — from first workshop to launch.</p>
+          <div class="socials">
+            <a class="icon-btn" href="#" aria-label="Fieldhouse on LinkedIn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7.5 10.5V17M7.5 7.25v.01M11.5 17v-3.6a2.4 2.4 0 0 1 4.8 0V17"/></svg>
+            </a>
+            <a class="icon-btn" href="#" aria-label="Fieldhouse on X">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l6.5 8.5L4 20h2.2l5.3-6.3L16 20h4l-6.8-8.9L19.4 4h-2.2l-4.8 5.7L8 4z"/></svg>
+            </a>
+            <a class="icon-btn" href="mailto:hello@fieldhouse.studio" aria-label="Email Fieldhouse">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+            </a>
+          </div>
+        </div>
+        <nav class="footer__col" aria-label="Work">
+          <p class="footer__label">Work</p>
+          <a href="#work">Work</a>
+          <a href="#studio">Studio</a>
+          <a href="#services">Services</a>
+        </nav>
+        <nav class="footer__col" aria-label="Studio">
+          <p class="footer__label">Studio</p>
+          <a href="#studio">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Journal</a>
+        </nav>
+        <nav class="footer__col" aria-label="Contact">
+          <p class="footer__label">Contact</p>
+          <a href="mailto:hello@fieldhouse.studio">hello@fieldhouse.studio</a>
+          <a href="#">Rotterdam</a>
+          <a href="#">New York</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-year>2026</span> Fieldhouse Studio</span>
+        <span class="mono">Independent since 2019 — Rotterdam &amp; New York</span>
+      </div>
+    </div>
+    <div class="footer__wordmark" aria-hidden="true">FIELDHOUSE</div>
+  </footer>
+
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

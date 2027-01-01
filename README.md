@@ -7,6 +7,16 @@ armature/
 ├── index.html          the showcase — everything in the kit, live
 ├── template.html       "Meridian" — a full SaaS landing built only with the kit
 ├── docs.html           the documentation, styled with the kit
+├── pack.html           the Template Pack sales page ($99 — Stripe payment link)
+├── templates/          the six pack templates + gallery (templates/index.html)
+│   ├── index.html        gallery of all six
+│   ├── studio.html       Fieldhouse — studio portfolio (dark · ember)
+│   ├── waitlist.html     Sable — waitlist / early access (dark · tide)
+│   ├── founder.html      Mara Voss — personal / founder site (light · iris)
+│   ├── local.html        Kingsway Roofing — local service landing (light · moss)
+│   ├── product.html      VESSEL — product detail page (light · ember)
+│   └── essay.html        Fieldnotes — long-form essay (light · iris)
+├── tokens/             armature.tokens.json — Tokens Studio sheet built from tokens.css
 ├── src/
 │   ├── css/
 │   │   ├── tokens.css      design tokens: type, space, colour, themes, 5 accents
@@ -17,8 +27,13 @@ armature/
 │       └── armature.js     ~1 file, opt-in behaviours via data attributes
 ├── DESIGN.md           the design system of record
 ├── CREDITS.md          where every pattern came from
+├── GTM.md              how the kit gets marketed, sold and supported
 └── CONTRACT.md         the build contract this v1.0 was implemented from
 ```
+
+## Template pack
+
+The six templates in `templates/` are a $99 one-time pack — sales page at `pack.html`, gallery at `templates/index.html`, checkout by Stripe. Each template is a single HTML file linking the same four stylesheets; build them with `node tokens/build-tokens.mjs` for the token sheet. Licence: use on unlimited personal and client sites; do not resell the pack itself.
 
 ## Run it
 

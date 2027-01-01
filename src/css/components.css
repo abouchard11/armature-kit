@@ -2585,6 +2585,10 @@ select.input {
   .window--dash .dash-side {
     display: none !important;
   }
+
+  .form--inline .field {
+    flex: 0 0 auto;
+  }
 }
 
 /* ≤560 — new components: stack compare, trim charts, bigger touch chips. */

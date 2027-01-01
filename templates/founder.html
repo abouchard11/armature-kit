@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="iris">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mara Voss — product engineer and operator</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Mara Voss is a product engineer and fractional operator. Twelve years turning half-built products into things people pay for, one day a week at a time.">
+  <link rel="canonical" href="https://armature.midnightdev.dev/templates/founder.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mara Voss — product engineer and operator">
+  <meta property="og:description" content="Twelve years turning half-built products into things people pay for. One day a week, or a full quarter. A personal site built entirely with Armature.">
+  <meta property="og:url" content="https://armature.midnightdev.dev/templates/founder.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);var a=localStorage.getItem('armature-accent');if(a)d.setAttribute('data-accent',a);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <link rel="stylesheet" href="../src/css/tokens.css">
+  <link rel="stylesheet" href="../src/css/base.css">
+  <link rel="stylesheet" href="../src/css/components.css">
+  <link rel="stylesheet" href="../src/css/effects.css">
+  <script src="../src/js/armature.js" defer></script>
+  <style>
+    /* Project cards: pin the role line to the bottom of each card. */
+    .proj { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .proj .card__meta { margin-top: auto; padding-top: var(--sp-4); }
+
+    /* Essay rows: hairline list, quiet hover. */
+    .essays { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .essays li { border-bottom: 1px solid var(--line); }
+    .essay {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--sp-2) var(--sp-6);
+      align-items: baseline;
+      padding: var(--sp-5) var(--sp-2);
+      text-decoration: none;
+      color: inherit;
+      transition: background var(--dur-2) var(--ease-out);
+    }
+    .essay:hover { background: var(--overlay); }
+    .essay__title {
+      font-size: clamp(1.0625rem, 1.7vw, 1.3125rem);
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--ink);
+      transition: color var(--dur-2) var(--ease-out);
+    }
+    .essay:hover .essay__title { color: var(--accent-text); }
+    .essay__date {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+      white-space: nowrap;
+      transition: color var(--dur-2) var(--ease-out);
+    }
+    .essay:hover .essay__date { color: var(--ink-2); }
+    .essay__sum {
+      grid-column: 1 / -1;
+      color: var(--ink-2);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+    @media (max-width: 560px) {
+      .essay { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+<!-- ============================================================
+     Nav
+     ============================================================ -->
+<header class="site-nav" data-nav>
+  <div class="container">
+    <div class="nav">
+      <a class="nav__brand" href="#top" aria-label="Mara Voss, home">
+        <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.75"/>
+          <circle cx="12" cy="12" r="3" fill="var(--accent-hi)"/>
+        </svg>
+        Mara Voss
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="#writing">Writing</a>
+        <a class="nav__link" href="#work">Work</a>
+        <a class="nav__link" href="#about">About</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        </button>
+        <a class="btn btn--primary btn--sm" href="#contact">Book a call</a>
+        <button class="nav__toggle icon-btn" type="button" data-nav-toggle aria-controls="nav-panel" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="nav__panel" id="nav-panel" data-nav-panel>
+    <a class="nav__link" href="#writing">Writing</a>
+    <a class="nav__link" href="#work">Work</a>
+    <a class="nav__link" href="#about">About</a>
+    <div class="btn-group" style="margin-top:var(--sp-4)">
+      <a class="btn btn--primary btn--block" href="#contact">Book a call</a>
+      <a class="btn btn--ghost btn--block" href="#writing">Read the writing</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================
+       Hero
+       ============================================================ -->
+  <section class="hero">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero__inner" style="grid-template-columns:minmax(0,1fr); max-width:56rem;">
+        <div class="hero__copy">
+          <p class="eyebrow">Product engineer · Fractional operator</p>
+          <h1 class="display hero__title" data-split>I fix products that should be <em>working</em>.</h1>
+          <p class="lead hero__lead">Twelve years turning half-built products into things people pay for. I work with founders directly — usually one day a week, sometimes full-time for a quarter.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#contact">Book a 30-min intro<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--secondary btn--lg" href="#writing">Read the writing</a>
+          </div>
+          <p class="hero__meta"><span>Remote</span><span>·</span><span>London hours</span><span>·</span><span>Taking two projects for Q1</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Stats
+       ============================================================ -->
+  <section class="section section--tight section--top">
+    <div class="container">
+      <div class="stats" data-stagger>
+        <div class="stat" data-reveal>
+          <p class="stat__value" data-count="12">12</p>
+          <p class="stat__label">Years shipping products</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__value" data-count="6">6</p>
+          <p class="stat__label">Products taken to revenue</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__value" data-count="2">2</p>
+          <p class="stat__label">Days to reply, at most</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__value" data-count="40" data-suffix="k">40k</p>
+          <p class="stat__label">Newsletter readers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       01 — Now
+       ============================================================ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="split">
+        <div class="split__content">
+          <p class="eyebrow">01 — Now</p>
+          <h2 class="headline">What I am doing <em>right now</em>.</h2>
+          <p class="body">I split my year between two or three products. Most of the time that means one day a week inside a small team: pairing with the engineers, rewriting the onboarding, and sitting in the customer calls nobody else wants to sit in.</p>
+          <p class="body">Before this I shipped checkout, billing and mobile for companies between eight and two hundred people. I still write the code. I just care more now about whether the thing gets used.</p>
+          <p class="eyebrow" style="margin-top:var(--sp-2)">What I help with</p>
+          <ul class="check-list">
+            <li>Getting a half-built product to a launch people can pay for</li>
+            <li>Untangling checkout, onboarding and billing flows</li>
+            <li>Hiring and running a product team that ships every week</li>
+          </ul>
+        </div>
+        <div class="split__media" data-reveal>
+          <div class="window float">
+            <div class="window__bar">
+              <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window__url">maravoss.example / now</span>
+            </div>
+            <div class="window__body" style="padding:var(--sp-6);">
+              <div class="stack">
+                <div class="cluster" style="justify-content:space-between;">
+                  <p class="eyebrow" style="margin:0;">Currently</p>
+                  <span class="badge badge--accent"><span class="badge__dot badge__dot--pulse"></span>Q1 open</span>
+                </div>
+                <div>
+                  <hr class="rule">
+                  <div class="cluster" style="justify-content:space-between; gap:var(--sp-4); padding-block:var(--sp-2);">
+                    <span class="mono caption">Studio hours</span>
+                    <span class="mono dim">Mon–Thu, 09:00–17:00</span>
+                  </div>
+                  <hr class="rule">
+                  <div class="cluster" style="justify-content:space-between; gap:var(--sp-4); padding-block:var(--sp-2);">
+                    <span class="mono caption">Projects open</span>
+                    <span class="mono dim">Two · Q1</span>
+                  </div>
+                  <hr class="rule">
+                  <div class="cluster" style="justify-content:space-between; gap:var(--sp-4); padding-block:var(--sp-2);">
+                    <span class="mono caption">Building</span>
+                    <span class="mono dim">Tessellate, Fieldnote</span>
+                  </div>
+                  <hr class="rule">
+                  <div class="cluster" style="justify-content:space-between; gap:var(--sp-4); padding-block:var(--sp-2);">
+                    <span class="mono caption">Reply time</span>
+                    <span class="mono dim">Two working days</span>
+                  </div>
+                  <hr class="rule">
+                </div>
+                <p class="caption">Based in London. Async by default, one call a week per project.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       02 — Selected work
+       ============================================================ -->
+  <section class="section section--line" id="work">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">02 — Selected work</p>
+        <h2 class="headline">A few things that <em>shipped</em>.</h2>
+        <p class="lead">Three projects, three different kinds of stuck. The rest is under NDA until someone signs something.</p>
+      </div>
+      <div class="cols-3" data-stagger>
+        <article class="card card--spotlight proj" data-spotlight data-reveal>
+          <p class="eyebrow">2025 · Commerce</p>
+          <h3 class="card__title">Harbor</h3>
+          <p class="card__text">Checkout rebuilt in seven weeks. Conversion is up 18% and payment tickets have halved.</p>
+          <p class="card__meta">Fractional head of product</p>
+        </article>
+        <article class="card card--spotlight proj" data-spotlight data-reveal>
+          <p class="eyebrow">2024 · Design systems</p>
+          <h3 class="card__title">Tessellate</h3>
+          <p class="card__text">One token set and forty components. Screen builds went from nine days to five — 40% faster.</p>
+          <p class="card__meta">Design systems lead</p>
+        </article>
+        <article class="card card--spotlight proj" data-spotlight data-reveal>
+          <p class="eyebrow">2023 · Field software</p>
+          <h3 class="card__title">Fieldnote</h3>
+          <p class="card__text">Took an unfinished field-notes app from zero to 4,000 paying users in eleven months.</p>
+          <p class="card__meta">Interim product lead</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       03 — Writing
+       ============================================================ -->
+  <section class="section" id="writing">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">03 — Writing</p>
+        <h2 class="headline">Notes on building.</h2>
+        <p class="lead">I write when I have something I would repeat in a call. Four essays a year, give or take.</p>
+      </div>
+      <ul class="essays" data-stagger>
+        <li data-reveal="fade">
+          <a class="essay" href="#writing">
+            <span class="essay__title">The cost of a default</span>
+            <span class="essay__date">Nov 2026</span>
+            <span class="essay__sum">Every default in a product is a decision someone stopped revisiting. Most of them are expensive.</span>
+          </a>
+        </li>
+        <li data-reveal="fade">
+          <a class="essay" href="#writing">
+            <span class="essay__title">Ship the boring version first</span>
+            <span class="essay__date">Aug 2026</span>
+            <span class="essay__sum">The first release should be dull on purpose. The interesting problems only turn up once people use it.</span>
+          </a>
+        </li>
+        <li data-reveal="fade">
+          <a class="essay" href="#writing">
+            <span class="essay__title">On saying no to roadmaps</span>
+            <span class="essay__date">May 2026</span>
+            <span class="essay__sum">A roadmap is a promise about a world you have not met yet. I prefer a short list and a weekly check.</span>
+          </a>
+        </li>
+        <li data-reveal="fade">
+          <a class="essay" href="#writing">
+            <span class="essay__title">What a design system is actually for</span>
+            <span class="essay__date">Feb 2026</span>
+            <span class="essay__sum">Not consistency. Speed. Fifty small decisions you should not have to make twice.</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Quote
+       ============================================================ -->
+  <section class="section section--tight">
+    <div class="container">
+      <figure class="quote" data-reveal>
+        <blockquote class="quote__text">Mara joined for one day a week and rewrote how we decide what to build. Six months later we retired the roadmap and <em>shipped twice as often</em>.</blockquote>
+        <figcaption class="quote__author">
+          <span class="avatar" aria-hidden="true">JR</span>
+          <span><strong>Jonah Reyes</strong>Founder, Harbor</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA band
+       ============================================================ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta-band cta-band--invert" data-reveal="scale">
+        <p class="eyebrow">Work together</p>
+        <h2 class="headline">Bring me the thing that is <em>stuck</em>.</h2>
+        <p class="lead cta-band__lead">Send a paragraph about what is stuck and we will spend thirty minutes working out whether a day a week is enough to fix it.</p>
+        <div class="hero__actions" style="justify-content:center;">
+          <a class="btn btn--primary btn--lg" href="mailto:mara@maravoss.example">Book a 30-min intro<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--secondary btn--lg" href="mailto:mara@maravoss.example">Email me</a>
+        </div>
+        <p class="mono caption" style="color:color-mix(in srgb, var(--bg) 62%, transparent);">Replies within two working days</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================================
+     Footer
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__brand" href="#top" aria-label="Mara Voss, home">
+          <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.75"/>
+            <circle cx="12" cy="12" r="3" fill="var(--accent-hi)"/>
+          </svg>
+          <span>Mara Voss</span>
+        </a>
+        <p class="footer__about">Product engineer and fractional operator. Twelve years fixing half-built products — usually one day a week, sometimes a full quarter.</p>
+        <div class="socials">
+          <a class="icon-btn" href="#" aria-label="Mara Voss on X">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l6.5 8.5L4 20h2.2l5.3-6.3L16 20h4l-6.8-8.9L19.4 4h-2.2l-4.8 5.7L8 4z"/></svg>
+          </a>
+          <a class="icon-btn" href="#" aria-label="Mara Voss on GitHub">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2.5-6-3m12 6v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></svg>
+          </a>
+          <a class="icon-btn" href="#" aria-label="Mara Voss on LinkedIn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5v6M7.5 7.2v.1M11.5 16.5v-6M11.5 13.4c0-1.8 1.1-3 2.7-3 1.6 0 2.6 1.1 2.6 3.1v3"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label">Explore</p>
+        <a href="#writing">Writing</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label">Elsewhere</p>
+        <a href="#">Newsletter</a>
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Mara Voss</span>
+      <span class="mono">Site built with Armature — <a href="../index.html">see the kit</a></span>
+    </div>
+  </div>
+  <div class="footer__wordmark" aria-hidden="true">MARA VOSS</div>
+</footer>
+<div class="grain" aria-hidden="true"></div>
+</body>
+</html>
