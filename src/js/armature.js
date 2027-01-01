@@ -176,23 +176,27 @@
   /* ------------------------------------------------------------------------
      [data-accent-btn] — accent picker swatches
      ------------------------------------------------------------------------ */
+  function accentName(btn) {
+    return btn.getAttribute('data-accent-set') || btn.getAttribute('data-accent-btn');
+  }
+
   function syncAccentButtons(accent) {
-    qsa('[data-accent-btn]').forEach(function (btn) {
-      var on = btn.getAttribute('data-accent-btn') === accent;
+    qsa('[data-accent-btn], [data-accent-set]').forEach(function (btn) {
+      var on = accentName(btn) === accent;
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       btn.classList.toggle('is-active', on);
     });
   }
 
   function initAccent() {
-    var btns = qsa('[data-accent-btn]');
+    var btns = qsa('[data-accent-btn], [data-accent-set]');
     if (!btns.length) return;
 
     syncAccentButtons(root.getAttribute('data-accent') || 'iris');
 
     btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var name = btn.getAttribute('data-accent-btn');
+        var name = accentName(btn);
         if (!name) return;
         root.setAttribute('data-accent', name);
         save('armature-accent', name);
@@ -250,6 +254,8 @@
     var doc = el.ownerDocument;
     var index = 0;
 
+    var previous = null;
+
     function wrap(word) {
       var outer = doc.createElement('span');
       outer.className = 'word';
@@ -258,6 +264,7 @@
       inner.style.setProperty('--i', String(index));
       index += 1;
       inner.textContent = word;
+      previous = inner;
       outer.appendChild(inner);
       return outer;
     }
@@ -271,14 +278,21 @@
           var frag = doc.createDocumentFragment();
           text.split(/(\s+)/).forEach(function (part) {
             if (!part) return;
-            if (/^\s+$/.test(part)) frag.appendChild(doc.createTextNode(' '));
-            else frag.appendChild(wrap(part));
+            if (/^\s+$/.test(part)) {
+              previous = null;
+              frag.appendChild(doc.createTextNode(' '));
+            } else if (previous && /^[.,;:!?)]+$/.test(part)) {
+              // Keep punctuation adjacent to a closing inline tag on the same line.
+              previous.appendChild(doc.createTextNode(part));
+            } else {
+              frag.appendChild(wrap(part));
+            }
           });
           node.replaceChild(frag, child);
         } else if (child.nodeType === 1) {
           var tag = child.tagName;
-          if (tag === 'BR') return;
-          if (INLINE_KEEP[tag]) walk(child);
+          if (tag !== "BR" && INLINE_KEEP[tag]) walk(child);
+          else previous = null;
         }
       });
     }

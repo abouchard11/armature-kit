@@ -356,6 +356,15 @@ svg {
   border-top: 1px solid var(--line);
 }
 
+.section + .section:not(.section--line) {
+  padding-top: 0;
+}
+
+.section:has(+ .site-footer),
+main:has(+ .site-footer) > .section:last-child {
+  padding-bottom: 0;
+}
+
 .section > .container {
   position: relative;
   z-index: 1;
