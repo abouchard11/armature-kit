@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="iris">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Armature — sites dashboard</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <style>{{CSS}}</style>
+  <style>
+    html { overflow-x: clip; }
+    body { background: var(--bg); color: var(--ink); }
+    .dash-hero { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
+    .dash-hero .display { font-size: clamp(2.3rem, 6.4vw, 4.6rem); }
+    .dash-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--sp-6); padding-block: var(--sp-6); border-block: 1px solid var(--line); }
+    .dash-stat { display: flex; flex-direction: column; gap: .3em; min-width: 0; }
+    .dash-stat__value { font-family: var(--font-mono); font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 500; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+    .dash-stat__label { font-size: var(--text-sm); color: var(--ink-2); line-height: 1.45; }
+    .dash-stat__meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.1rem; align-items: start; }
+    .dash-site { min-width: 0; display: flex; flex-direction: column; gap: .9rem; padding: clamp(1rem, 3vw, 1.5rem); border-radius: var(--radius-lg); background: var(--card-bg); box-shadow: 0 0 0 1px var(--line), var(--shadow-sm); }
+    .dash-site__head { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; flex-wrap: wrap; }
+    .dash-site__name { margin: 0; font-size: var(--text-xl); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+    .dash-site__role { margin: .25em 0 0; color: var(--ink-2); font-size: var(--text-sm); line-height: 1.45; }
+    .dash-site__urls { display: flex; flex-direction: column; gap: .2em; font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+    .dash-site__urls a { color: var(--ink-2); }
+    .dash-site__urls a:hover { color: var(--ink); }
+    .dash-kv { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: .65rem; padding-top: .7rem; border-top: 1px solid var(--line); font-size: var(--text-sm); line-height: 1.5; }
+    .dash-kv > dt { margin: 0; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding-top: .2em; }
+    .dash-kv > dd { margin: 0; color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; }
+    .dash-kv > dd strong { color: var(--ink); font-weight: 600; }
+    .dash-kv > dd code { font-family: var(--font-mono); font-size: 12px; color: var(--ink); background: var(--surface-2); border-radius: var(--radius-sm); padding: .1em .35em; overflow-wrap: anywhere; }
+    .dash-flag { display: inline-flex; align-items: center; gap: .35em; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .04em; text-transform: uppercase; padding: .18em .6em; border-radius: var(--radius-full); background: var(--surface-2); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); white-space: nowrap; }
+    .dash-flag--on { color: var(--accent-text); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent-line); }
+    .dash-flag--warn { color: var(--ink); }
+    .dash-dot { display: inline-block; width: .45rem; height: .45rem; border-radius: 50%; background: var(--ink-3); flex: none; }
+    .dash-dot--on { background: var(--accent); }
+    .dash-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+    .dash-list li { display: flex; gap: .55rem; align-items: baseline; font-size: var(--text-sm); color: var(--ink-2); line-height: 1.45; }
+    .dash-list li::before { content: ""; width: .32rem; height: .32rem; border-radius: 50%; background: var(--ink-3); flex: none; transform: translateY(-.15em); }
+    .dash-list strong { color: var(--ink); font-weight: 600; }
+    .dash-note { font-size: var(--text-sm); color: var(--ink-3); line-height: 1.55; margin: 0; max-width: 62ch; }
+    .dash-table { min-width: 44rem; }
+    .dash-table td:first-child { color: var(--ink); font-weight: 600; }
+    .dash-table td { font-size: var(--text-sm); }
+    .dash-table code { font-family: var(--font-mono); font-size: 11.5px; white-space: normal; overflow-wrap: anywhere; color: var(--ink-2); }
+    .dash-callout { padding: clamp(1rem, 3vw, 1.6rem); border-radius: var(--radius-lg); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: .6rem; }
+    .dash-callout h3 { margin: 0; font-size: var(--text-lg); font-weight: 600; letter-spacing: -.015em; }
+    .dash-callout p { margin: 0; font-size: var(--text-sm); color: var(--ink-2); line-height: 1.55; max-width: 68ch; }
+    .dash-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 1.1rem; align-items: start; }
+    .dash-tpl { min-width: 0; padding: 1rem 1.1rem; border-radius: var(--radius-lg); background: var(--card-bg); box-shadow: 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: .35rem; }
+    .dash-tpl__name { font-weight: 600; letter-spacing: -.01em; }
+    .dash-tpl__meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+    .dash-tpl__text { font-size: var(--text-sm); color: var(--ink-2); line-height: 1.45; margin: 0; }
+    .dash-foot { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); letter-spacing: .03em; }
+    @media (max-width: 860px) {
+      .dash-split { grid-template-columns: 100%; }
+      .dash-kv { grid-template-columns: 100%; gap: .2rem; }
+    }
+    @media (max-width: 520px) {
+      .dash-grid { grid-template-columns: 100%; }
+      .dash-table { min-width: 38rem; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav" data-nav>
+  <div class="container">
+    <div class="nav">
+      <a class="nav__brand" href="#top" aria-label="Armature dashboard home">
+        <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M8 16.5 12 7.5l4 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="17.5" cy="6.5" r="1.75" fill="var(--accent-hi)"/>
+        </svg>
+        Armature <span class="hide-sm">dashboard</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="#sites">Sites</a>
+        <a class="nav__link" href="#meridian">Meridian</a>
+        <a class="nav__link" href="#backends">Backend</a>
+        <a class="nav__link" href="#sales">Sales</a>
+        <a class="nav__link" href="#drift">Kit drift</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero dash-hero" id="top">
+    <div class="container">
+      <div class="hero__copy">
+        <p class="badge badge--accent"><span class="badge__dot"></span>Internal · control room</p>
+        <h1 class="display" style="margin:0">Every Armature site, <em>one board.</em></h1>
+        <p class="lead" style="max-width:44rem">Which sites run on the kit, whether Meridian is hooked up to them, and where every backend and piece of data lives — so the look stays uniform and the numbers stay in one place.</p>
+        <p class="hero__meta">Snapshot <span id="dash-ts">—</span> · live probes baked at build · refresh: <code>node scripts/dashboard.mjs</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-label="Summary">
+    <div class="container">
+      <div class="dash-strip" id="dash-stats"></div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="sites" aria-labelledby="sites-title">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">02 — Core sites</p>
+        <h2 class="headline" id="sites-title">Five sites under the kit, <em>side by side</em>.</h2>
+        <p class="lead">The four wraps in the brief plus Meridian. Each card says how the site wears Armature, whether Meridian is hooked up, and where its data comes from.</p>
+      </div>
+      <div class="dash-grid" id="dash-sites"></div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="meridian" aria-labelledby="meridian-title">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">03 — Meridian hookup</p>
+        <h2 class="headline" id="meridian-title">Meridian is a product, <em>not yet a layer</em>.</h2>
+        <p class="lead">Meridian (<span class="mono">meridian.midnightdev.dev</span>) is a working product-analytics demo with one real backend (the waitlist). “Hooked up” below means the site loads Meridian's event engine or sends it events; the template column marks sites built from the Meridian landing template.</p>
+      </div>
+      <div class="dash-split" style="margin-bottom:1.2rem">
+        <div class="dash-callout" id="dash-meridian-status"></div>
+        <div class="dash-callout" id="dash-meridian-gap"></div>
+      </div>
+      <div class="table-wrap">
+        <table class="table dash-table" id="dash-meridian-table">
+          <thead><tr><th>Site</th><th>Meridian analytics</th><th>Evidence</th><th>Meridian template</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="backends" aria-labelledby="backends-title">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">04 — Backend data</p>
+        <h2 class="headline" id="backends-title">Where the data <em>actually lives</em>.</h2>
+        <p class="lead">Every store behind every site, what it holds, and the knob to open it. Three of the five have a real backend; Maison Diane and the templates are static.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table dash-table" id="dash-backend-table">
+          <thead><tr><th>Site</th><th>Backend / store</th><th>What's in it</th><th>Open it</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="sales" aria-labelledby="sales-title">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">05 — Armature sales lane</p>
+        <h2 class="headline" id="sales-title">Previews out, <em>pipeline tracked</em>.</h2>
+        <p class="lead">The restyle outbound lane stores its state in flat files in the repo — no CRM. Each lead gets a permanent here.now preview and one draft.</p>
+      </div>
+      <div class="dash-strip" id="dash-sales-stats" style="margin-bottom:1.2rem"></div>
+      <div class="table-wrap">
+        <table class="table dash-table" id="dash-sales-table">
+          <thead><tr><th>Prospect</th><th>Contact</th><th>Preview</th><th>Sent</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="prebuilt" aria-labelledby="prebuilt-title">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">06 — Prebuilt sites</p>
+        <h2 class="headline" id="prebuilt-title">Seven ready-made pages, <em>zero backend</em>.</h2>
+        <p class="lead">The free Meridian starter and the six $99 pack templates. All static, all on the kit, none instrumented with Meridian.</p>
+      </div>
+      <div class="dash-grid" id="dash-prebuilt"></div>
+    </div>
+  </section>
+
+  <section class="section section--line" id="drift" aria-labelledby="drift-title">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">07 — Uniformity</p>
+        <h2 class="headline" id="drift-title">One kit build everywhere — <em>one generation old</em>.</h2>
+        <p class="lead">Every consumer vendors the same five files. They all match each other, but sit on an older kit snapshot than <code>src/</code> at HEAD. Re-sync each consumer when the look must move.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="table dash-table" id="dash-drift-table">
+          <thead><tr><th>Consumer</th><th>Vendored at</th><th>tokens</th><th>base</th><th>components</th><th>effects</th><th>armature.js</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="dash-note" id="dash-drift-note" style="margin-top:1rem"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__bottom" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1.5rem">
+      <span class="dash-foot">Armature sites dashboard · generated by <code>scripts/dashboard.mjs</code> · snapshot stamped above · refresh to update</span>
+      <span class="dash-foot">Built on <a class="accent-text" href="https://armature.midnightdev.dev">Armature</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>{{KIT_JS}}</script>
+<script>
+window.__ARM_DATA__ = {{DATA}};
+(function () {
+  'use strict';
+  var D = window.__ARM_DATA__;
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); };
+
+  $('dash-ts').textContent = D.generatedAt.replace('T', ' ').slice(0, 16) + ' ' + D.tz;
+
+  function renderStats() {
+    $('dash-stats').innerHTML = D.stats.map(function (s) {
+      return '<div class="dash-stat"><span class="dash-stat__value">' + esc(s.value) + '</span>' +
+        '<span class="dash-stat__label">' + esc(s.label) + '</span>' +
+        '<span class="dash-stat__meta">' + esc(s.meta) + '</span></div>';
+    }).join('');
+  }
+
+  function kv(k, v) {
+    return '<div class="dash-kv"><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>';
+  }
+
+  function renderSites() {
+    $('dash-sites').innerHTML = D.sites.map(function (s) {
+      var liveClass = s.live.ok ? 'dash-flag dash-flag--on' : 'dash-flag dash-flag--warn';
+      var mer = s.meridian.hooked
+        ? '<span class="dash-flag dash-flag--on"><span class="dash-dot dash-dot--on"></span>' + esc(s.meridian.label) + '</span>'
+        : '<span class="dash-flag"><span class="dash-dot"></span>' + esc(s.meridian.label) + '</span>';
+      var backendRows = s.backend.map(function (b) {
+        var flag = b.status ? ' <span class="dash-flag' + (b.status.indexOf('paused') === 0 ? ' dash-flag--warn' : '') + '">' + esc(b.status) + '</span>' : '';
+        return '<li><span><strong>' + esc(b.name) + '</strong> — ' + esc(b.detail) + flag + '</span></li>';
+      }).join('');
+      return '<article class="dash-site" data-reveal>' +
+        '<div class="dash-site__head"><div><h3 class="dash-site__name">' + esc(s.name) + '</h3>' +
+        '<p class="dash-site__role">' + esc(s.role) + '</p></div>' +
+        '<span class="' + liveClass + '"><span class="dash-dot' + (s.live.ok ? ' dash-dot--on' : '') + '"></span>' + esc(s.live.label) + '</span></div>' +
+        '<div class="dash-site__urls"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url.replace(/^https:\/\//, '')) + ' ↗</a>' +
+        '<span>' + esc(s.repo) + '</span><span>Vercel · ' + esc(s.vercel) + ' · ' + esc(s.theme) + '</span></div>' +
+        '<dl style="margin:0;display:flex;flex-direction:column;gap:.7rem">' +
+        kv('Armature', esc(s.armature)) +
+        kv('Meridian', mer + ' <span style="display:block;margin-top:.35em">' + esc(s.meridian.note) + '</span>' +
+          '<span style="display:block;margin-top:.35em;color:var(--ink-3)">Template: ' + esc(s.meridian.template) + '</span>') +
+        kv('Backend', '<ul class="dash-list" style="margin-top:.1em">' + backendRows + '</ul>') +
+        '</dl></article>';
+    }).join('');
+  }
+
+  function renderMeridian() {
+    var m = D.meridian;
+    $('dash-meridian-status').innerHTML =
+      '<h3>What Meridian is today</h3>' +
+      '<p>' + esc(m.what) + '</p>' +
+      '<ul class="dash-list">' + m.facts.map(function (f) { return '<li><span>' + f + '</span></li>'; }).join('') + '</ul>';
+    $('dash-meridian-gap').innerHTML =
+      '<h3>The gap</h3>' +
+      '<p>' + esc(m.gap) + '</p>' +
+      '<ul class="dash-list">' + m.next.map(function (f) { return '<li><span>' + f + '</span></li>'; }).join('') + '</ul>';
+    $('dash-meridian-table').querySelector('tbody').innerHTML = D.sites.map(function (s) {
+      var badge = s.meridian.hooked
+        ? '<span class="dash-flag dash-flag--on"><span class="dash-dot dash-dot--on"></span>' + esc(s.meridian.label) + '</span>'
+        : '<span class="dash-flag"><span class="dash-dot"></span>' + esc(s.meridian.label) + '</span>';
+      return '<tr><td>' + esc(s.name) + '</td><td>' + badge + '</td><td>' + esc(s.meridian.evidence) + '</td><td>' + esc(s.meridian.template) + '</td></tr>';
+    }).join('');
+  }
+
+  function renderBackends() {
+    $('dash-backend-table').querySelector('tbody').innerHTML = D.backends.map(function (b) {
+      return '<tr><td>' + esc(b.site) + '</td><td><code>' + esc(b.store) + '</code></td><td>' + esc(b.holds) + '</td><td>' + b.open + '</td></tr>';
+    }).join('');
+  }
+
+  function renderSales() {
+    $('dash-sales-stats').innerHTML = D.sales.stats.map(function (s) {
+      return '<div class="dash-stat"><span class="dash-stat__value">' + esc(s.value) + '</span>' +
+        '<span class="dash-stat__label">' + esc(s.label) + '</span>' +
+        '<span class="dash-stat__meta">' + esc(s.meta) + '</span></div>';
+    }).join('');
+    $('dash-sales-table').querySelector('tbody').innerHTML = D.sales.rows.map(function (r) {
+      var sent = r.sent
+        ? '<span class="dash-flag dash-flag--on">sent ' + esc(r.sent) + '</span>'
+        : '<span class="dash-flag">draft</span>';
+      return '<tr><td>' + esc(r.name) + '<br><span class="dash-tpl__meta">' + esc(r.slug) + '</span></td>' +
+        '<td><code>' + esc(r.to) + '</code></td>' +
+        '<td><a href="' + esc(r.preview) + '" target="_blank" rel="noopener">' + esc(r.preview.replace(/^https:\/\//, '')) + ' ↗</a></td>' +
+        '<td>' + sent + '</td></tr>';
+    }).join('');
+  }
+
+  function renderPrebuilt() {
+    $('dash-prebuilt').innerHTML = D.prebuilt.map(function (t) {
+      return '<div class="dash-tpl"><span class="dash-tpl__name">' + esc(t.name) + '</span>' +
+        '<span class="dash-tpl__meta">' + esc(t.theme + ' · ' + t.accent) + ' · ' + esc(t.kind) + '</span>' +
+        '<p class="dash-tpl__text">' + esc(t.text) + '</p>' +
+        '<span><span class="dash-flag">Meridian · not hooked</span></span></div>';
+    }).join('');
+  }
+
+  function renderDrift() {
+    function cell(v) {
+      return v === 'same'
+        ? '<span class="dash-flag dash-flag--on">same</span>'
+        : '<span class="dash-flag">old</span>';
+    }
+    $('dash-drift-table').querySelector('tbody').innerHTML = D.drift.rows.map(function (r) {
+      return '<tr><td>' + esc(r.name) + '<br><span class="dash-tpl__meta">' + esc(r.path) + '</span></td>' +
+        '<td><code>' + esc(r.ref) + '</code></td>' +
+        '<td>' + cell(r.files.tokens) + '</td><td>' + cell(r.files.base) + '</td><td>' + cell(r.files.components) + '</td><td>' + cell(r.files.effects) + '</td><td>' + cell(r.files.js) + '</td></tr>';
+    }).join('');
+    $('dash-drift-note').textContent = D.drift.note;
+  }
+
+  renderStats(); renderSites(); renderMeridian(); renderBackends(); renderSales(); renderPrebuilt(); renderDrift();
+})();
+</script>
+</body>
+</html>
