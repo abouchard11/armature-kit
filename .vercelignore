@@ -4,11 +4,7 @@
 .firecrawl/
 .vercel/
 sales/
-tokens/
 node_modules/
 CONTRACT.md
 WRAP-BRIEF.md
 GTM.md
-README.md
-package.json
-scripts/

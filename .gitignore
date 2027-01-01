@@ -5,3 +5,6 @@
 .vercel
 node_modules/
 sales/previews/
+
+dist/
+private-pack/

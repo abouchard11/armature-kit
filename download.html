@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="iris">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Download your pack · Armature</title>
+<link rel="stylesheet" href="src/css/tokens.css">
+<link rel="stylesheet" href="src/css/base.css">
+<link rel="stylesheet" href="src/css/components.css">
+</head>
+<body>
+<main class="container section">
+  <div class="stack">
+    <a class="eyebrow" href="/">Armature / Templates</a>
+    <h1 class="headline">Your template pack</h1>
+    <p class="lead">Six templates, the CSS kit, JavaScript, design tokens and documentation.</p>
+    <form action="/api/download" method="post">
+      <input type="hidden" name="session">
+      <button class="btn btn--primary btn--lg" disabled>Download ZIP</button>
+    </form>
+    <p id="status" role="status">Open this page from Stripe after checkout with JavaScript enabled.</p>
+    <p>Need help? Send your receipt to <a href="mailto:alex@midnightdev.dev">alex@midnightdev.dev</a>.</p>
+  </div>
+</main>
+<script>
+  const session = new URLSearchParams(location.hash.slice(1)).get('session');
+  if (session) {
+    document.querySelector('[name=session]').value = session;
+    document.querySelector('button').disabled = false;
+    document.querySelector('#status').textContent = 'Keep this link private. Unzip the folder and open templates/index.html to get started.';
+  }
+</script>
+</body>
+</html>
