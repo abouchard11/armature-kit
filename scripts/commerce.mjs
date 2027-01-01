@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 export function configuration(env = process.env) {
   const live = env.VERCEL_ENV === 'production';
@@ -20,8 +20,16 @@ export async function serve(action,req,res,config = configuration()) {
   res.setHeader('Cache-Control','private, no-store');
   res.setHeader('X-Robots-Tag','noindex, nofollow');
   res.setHeader('Referrer-Policy','no-referrer');
+  if (action === 'checkout') {
+    let ready = false;
+    try {
+      ready = !!config && statSync('private-pack/pack.zip').size > 0 && !!readFileSync('private-pack/revision.txt','utf8');
+    } catch { /* Never start a charge without a release. */ }
+    if (!ready) return deny(res,503,'Purchases are temporarily paused. No charge was made. Please contact alex@midnightdev.dev for help.');
+    if (req.method === 'GET') return deny(res,200,'Checkout configured. Start your purchase on the pack page.');
+  }
   if (req.method !== 'POST') return deny(res,405,'POST required.');
-  if (!config) return deny(res,503,'Checkout is temporarily unavailable. No payment was taken here. For help contact alex@midnightdev.dev.');
+  if (!config) return deny(res,503,'Download verification unavailable. Please contact alex@midnightdev.dev with your receipt.');
   const {live,origin,sessions} = config;
   const unavailable = 'Unable to verify this order right now. Please retry or contact alex@midnightdev.dev with your receipt.';
   try {
