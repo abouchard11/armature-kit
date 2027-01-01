@@ -1,6 +1,7 @@
-.DS_Store
-.firecrawl/
-node_modules/
 *.log
-.vercel
+.DS_Store
 .env*
+.firecrawl/
+.vercel
+node_modules/
+sales/previews/
