@@ -35,7 +35,7 @@ export async function serve(action,req,res,config = configuration()) {
   try {
     if (action === 'checkout') {
       const session = await sessions.create({
-        mode:'payment', payment_method_types:['card'],
+        mode:'payment', allowed_payment_method_types:['card'],
         metadata:{product:'armature-pack-v1'},
         line_items:[{quantity:1,price_data:{currency:'usd',unit_amount:9900,product_data:{name:'Armature Template Pack'}}}],
         success_url:origin+'/download.html#session={CHECKOUT_SESSION_ID}',

@@ -24,6 +24,8 @@ test('hosted checkout uses the fixed price and Stripe session placeholder', asyn
     args=input;return {livemode:false,url:'https://checkout.stripe.com/example'};
   }}});
   assert.equal(res.statusCode,303);
+  assert.deepEqual(args.allowed_payment_method_types,['card']);
+  assert.equal('payment_method_types' in args,false);
   assert.equal(args.line_items[0].price_data.unit_amount,9900);
   assert.equal(args.line_items[0].price_data.currency,'usd');
   assert.equal(args.metadata.product,paid.metadata.product);
