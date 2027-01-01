@@ -1,10 +1,12 @@
 # Armature
 
-**A scaffold for sites that need to look expensive.** Tokens, components and motion — cherry-picked from the best sites on the web and packed into four CSS files and one small script. Zero dependencies, zero build step, any stack.
+**A design kit for sites that need to look expensive.** Tokens, components and motion, plus six finished pages and six templates — packed into four CSS files and one small script. Zero dependencies, zero build step, any stack.
 
 ```
 armature/
-├── index.html          the showcase — everything in the kit, live
+├── index.html          the homepage — what it is, the five rebuilds, why it is different, the offers
+├── rebuilds.html       "Rebuilt in Armature" — five real homepages, before/after, live links
+├── kit.html            the full kit live: every component, token, theme and pattern on one page
 ├── template.html       "Meridian" — a full SaaS landing built only with the kit
 ├── docs.html           the documentation, styled with the kit
 ├── pack.html           the Template Pack sales page ($99 — Stripe payment link)
@@ -16,12 +18,14 @@ armature/
 │   ├── local.html        Kingsway Roofing — local service landing (light · moss)
 │   ├── product.html      VESSEL — product detail page (light · ember)
 │   └── essay.html        Fieldnotes — long-form essay (light · iris)
+├── assets/rebuilds/    before/after screenshots of the five rebuilds
+├── rebuilds/           local mirrors of the five rebuild preview pages
 ├── tokens/             armature.tokens.json — Tokens Studio sheet built from tokens.css
 ├── src/
 │   ├── css/
 │   │   ├── tokens.css      design tokens: type, space, colour, themes, 5 accents
 │   │   ├── base.css        reset, elements, type utilities, layout primitives
-│   │   ├── components.css  nav, hero, buttons, cards, bento, pricing, FAQ, …
+│   │   ├── components.css  nav, hero, buttons, cards, bento, pricing, FAQ, rebuild cards, …
 │   │   └── effects.css     aurora, grid, grain, reveal, split-text, marquee
 │   └── js/
 │       └── armature.js     ~1 file, opt-in behaviours via data attributes

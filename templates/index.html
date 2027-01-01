@@ -51,9 +51,9 @@
         Armature
       </a>
       <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="../rebuilds.html">Rebuilds</a>
         <a class="nav__link" href="index.html" aria-current="page">Templates</a>
-        <a class="nav__link" href="../pack.html">The pack</a>
-        <a class="nav__link" href="../template.html">Landing</a>
+        <a class="nav__link" href="../kit.html">Kit</a>
         <a class="nav__link" href="../docs.html">Docs</a>
       </nav>
       <div class="nav__actions">
@@ -67,9 +67,9 @@
     </div>
   </div>
   <div class="nav__panel" id="nav-panel" data-nav-panel>
+    <a class="nav__link" href="../rebuilds.html">Rebuilds</a>
     <a class="nav__link" href="index.html" aria-current="page">Templates</a>
-    <a class="nav__link" href="../pack.html">The pack</a>
-    <a class="nav__link" href="../template.html">Landing</a>
+    <a class="nav__link" href="../kit.html">Kit</a>
     <a class="nav__link" href="../docs.html">Docs</a>
     <div class="btn-group" style="margin-top:var(--sp-4)">
       <a class="btn btn--primary btn--block" href="../pack.html#pricing">Get the pack — $99</a>
@@ -149,8 +149,40 @@
 
 <footer class="site-footer">
   <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__brand" href="../index.html" aria-label="Armature, home">
+          <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M8 16.5 12 7.5l4 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="6.5" r="1.75" fill="var(--accent-hi)"/>
+          </svg>
+          Armature
+        </a>
+        <p class="footer__about">A design kit for sites that need to look expensive. Four CSS files, no build step. MIT licensed.</p>
+      </div>
+      <nav class="footer__col" aria-label="Pages">
+        <p class="footer__label">Pages</p>
+        <a href="../index.html">Home</a>
+        <a href="../rebuilds.html">Rebuilds</a>
+        <a href="../pack.html">Template pack</a>
+        <a href="../template.html">Landing page</a>
+      </nav>
+      <nav class="footer__col" aria-label="Kit">
+        <p class="footer__label">Kit</p>
+        <a href="../kit.html#inside">Inside</a>
+        <a href="../kit.html#components">Components</a>
+        <a href="../kit.html#tokens">Tokens</a>
+      </nav>
+      <nav class="footer__col" aria-label="Sources">
+        <p class="footer__label">Sources</p>
+        <a href="../CREDITS.md">Credits</a>
+        <a href="../DESIGN.md">Design system</a>
+        <a href="../LICENSE">Licence · MIT</a>
+      </nav>
+    </div>
     <div class="footer__bottom">
-      <span>© <span data-year>2026</span> Armature</span>
+      <span>© <span data-year>2026</span> Armature · built by <a class="accent-text" href="https://midnightdev.dev" rel="noopener">MidnightDev</a></span>
       <span class="mono">Built with Armature, obviously.</span>
     </div>
   </div>

@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="iris">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Armature — inside the kit</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Every Armature component, token, theme and accent live on one page. 40+ parts built from one token set, four CSS files, no build step.">
+  <link rel="canonical" href="https://armature.midnightdev.dev/kit.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Armature — inside the kit">
+  <meta property="og:description" content="Every Armature component, token, theme and accent live on one page.">
+  <meta property="og:url" content="https://armature.midnightdev.dev/kit.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);var a=localStorage.getItem('armature-accent');if(a)d.setAttribute('data-accent',a);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/effects.css">
+  <script src="src/js/armature.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+<header class="site-nav" data-nav>
+  <div class="container">
+    <div class="nav">
+      <a class="nav__brand" href="index.html" aria-label="Armature, home">
+        <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M8 16.5 12 7.5l4 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="17.5" cy="6.5" r="1.75" fill="var(--accent-hi)"/>
+        </svg>
+        Armature
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="rebuilds.html">Rebuilds</a>
+        <a class="nav__link" href="templates/index.html">Templates</a>
+        <a class="nav__link" href="kit.html" aria-current="page">Kit</a>
+        <a class="nav__link" href="docs.html">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="swatches hide-sm" role="group" aria-label="Accent palette">
+          <button class="swatch" type="button" data-accent="iris" data-accent-btn="iris" aria-label="Iris accent" aria-pressed="true"></button>
+          <button class="swatch" type="button" data-accent="ember" data-accent-btn="ember" aria-label="Ember accent" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-accent="citrus" data-accent-btn="citrus" aria-label="Citrus accent" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-accent="tide" data-accent-btn="tide" aria-label="Tide accent" aria-pressed="false"></button>
+          <button class="swatch" type="button" data-accent="moss" data-accent-btn="moss" aria-label="Moss accent" aria-pressed="false"></button>
+        </div>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        </button>
+        <a class="btn btn--secondary btn--sm hide-sm" href="pack.html#pricing">Buy the pack — $99</a>
+        <button class="nav__toggle icon-btn" type="button" data-nav-toggle aria-controls="nav-panel" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="nav__panel" id="nav-panel" data-nav-panel>
+    <a class="nav__link" href="rebuilds.html">Rebuilds</a>
+    <a class="nav__link" href="templates/index.html">Templates</a>
+    <a class="nav__link" href="kit.html" aria-current="page">Kit</a>
+    <a class="nav__link" href="docs.html">Docs</a>
+    <div class="btn-group" style="margin-top:var(--sp-4)">
+      <a class="btn btn--primary btn--block" href="pack.html#pricing">Buy the pack — $99</a>
+      <a class="btn btn--ghost btn--block" href="docs.html#overview">Get the kit — free</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">Inside the kit</p>
+        <h1 class="headline">Every part, live on <em>one page</em>.</h1>
+        <p class="lead">The full component shelf, the token playground and the pattern sources. Flip the theme or the accent while you read — every part below reads the same variables.</p>
+      </div>
+      <div class="logos">
+        <p class="logos__label">Patterns informed by</p>
+        <div class="marquee" data-reveal="fade">
+          <div class="marquee__track">
+            <span class="logos__item">Linear</span>
+            <span class="logos__item">Stripe</span>
+            <span class="logos__item">Resend</span>
+            <span class="logos__item">Raycast</span>
+            <span class="logos__item">Anthropic</span>
+            <span class="logos__item">Ramp</span>
+            <span class="logos__item">Wise</span>
+            <span class="logos__item">Vercel</span>
+            <span class="logos__item">Notion</span>
+            <span class="logos__item">Framer</span>
+            <span class="logos__item">basement.studio</span>
+            <span class="logos__item">Unseen</span>
+            <span class="logos__item">Obys</span>
+            <span class="logos__item">Teenage Engineering</span>
+            <span class="logos__item" aria-hidden="true">Linear</span>
+            <span class="logos__item" aria-hidden="true">Stripe</span>
+            <span class="logos__item" aria-hidden="true">Resend</span>
+            <span class="logos__item" aria-hidden="true">Raycast</span>
+            <span class="logos__item" aria-hidden="true">Anthropic</span>
+            <span class="logos__item" aria-hidden="true">Ramp</span>
+            <span class="logos__item" aria-hidden="true">Wise</span>
+            <span class="logos__item" aria-hidden="true">Vercel</span>
+            <span class="logos__item" aria-hidden="true">Notion</span>
+            <span class="logos__item" aria-hidden="true">Framer</span>
+            <span class="logos__item" aria-hidden="true">basement.studio</span>
+            <span class="logos__item" aria-hidden="true">Unseen</span>
+            <span class="logos__item" aria-hidden="true">Obys</span>
+            <span class="logos__item" aria-hidden="true">Teenage Engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       01 — Inside the kit
+       ============================================================ -->
+  <section class="section" id="inside">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">01 — Inside the kit</p>
+        <h2 class="headline">Everything a landing page needs. <em>Nothing</em> it doesn't.</h2>
+        <p class="lead">The kit is small on purpose. Every file earns its place, and everything is named after the job it does.</p>
+      </div>
+      <div class="bento" data-stagger>
+        <article class="card card--spotlight bento__item bento__item--wide" data-spotlight data-reveal>
+          <div class="card__icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
+          </div>
+          <h3 class="card__title">Foundations</h3>
+          <p class="card__text">Warm paper for light, obsidian for dark, and a hairline system that holds both together. Every colour, space, radius and shadow is a variable you can overwrite.</p>
+          <p class="card__meta">tokens.css · base.css</p>
+        </article>
+        <article class="card card--spotlight bento__item bento__item--wide" data-spotlight data-reveal>
+          <div class="card__icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5Z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg>
+          </div>
+          <h3 class="card__title">Forty-plus components</h3>
+          <p class="card__text">From the sticky nav to the pricing table, every part shares one token set. A restyle is a find-and-replace on variables, not a tour through ten files.</p>
+          <p class="card__meta">components.css</p>
+        </article>
+        <article class="card bento__item" data-reveal>
+          <div class="card__icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 12l7.8 4.5M12 12l7.8-4.5"/></svg>
+          </div>
+          <h3 class="card__title">Five accents, two themes</h3>
+          <p class="card__text">Iris, ember, citrus, tide or moss. Any of them flips the whole page in one click.</p>
+          <div class="swatches" style="margin-top:var(--sp-4)" aria-hidden="true">
+            <span class="swatch" data-accent="iris"></span>
+            <span class="swatch" data-accent="ember"></span>
+            <span class="swatch" data-accent="citrus"></span>
+            <span class="swatch" data-accent="tide"></span>
+            <span class="swatch" data-accent="moss"></span>
+          </div>
+          <p class="card__meta">data-accent · data-theme</p>
+        </article>
+        <article class="card bento__item" data-reveal>
+          <div class="card__icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h7M4 6h10M5 18h9"/><path d="M15 8l6 4-6 4V8Z"/></svg>
+          </div>
+          <h3 class="card__title">Motion with manners</h3>
+          <p class="card__text">Reveal, stagger, split text, marquee and counters. Each one opt-in, each one quiet, and all of it off under reduced motion.</p>
+          <p class="card__meta">effects.css · armature.js</p>
+        </article>
+        <article class="card bento__item" data-reveal>
+          <div class="card__icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="12" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg>
+          </div>
+          <h3 class="card__title">Six pages included</h3>
+          <p class="card__text">Six finished templates in the pack — studio, waitlist, founder, local, product and essay — plus this showcase and the docs as reference.</p>
+          <p class="card__meta">templates/ · template.html</p>
+        </article>
+        <article class="card card--spotlight bento__item bento__item--wide" data-spotlight data-reveal>
+          <div class="card__icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg>
+          </div>
+          <h3 class="card__title">Copy, paste, ship</h3>
+          <p class="card__text">Drop four files beside your HTML, paste the head block, and serve the folder. No build step, no package manager, no config to keep in sync.</p>
+          <p class="card__meta">4 files · 1 script</p>
+        </article>
+        <article class="card card--spotlight bento__item bento__item--wide" data-spotlight data-reveal>
+          <div class="card__icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M4 9h16M12 9v5l-3 6M12 14l3 6"/></svg>
+          </div>
+          <h3 class="card__title">Accessible defaults</h3>
+          <p class="card__text">Focus rings on every control, aria state on every toggle, and a reduced-motion block that turns the whole effects file down to zero.</p>
+          <p class="card__meta">focus-visible · aria-pressed · prefers-reduced-motion</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       02 — Component gallery
+       ============================================================ -->
+  <section class="section section--line" id="components">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">02 — Components</p>
+        <h2 class="headline">The parts bin.</h2>
+        <p class="lead">Every part below is live on this page and built from the same tokens. Flip the theme or the accent while you read. Nothing here needs a reload.</p>
+      </div>
+
+      <div class="stack stack--lg">
+
+        <!-- Buttons + badges -->
+        <div class="cols-2">
+          <div class="stack" data-reveal>
+            <h3 class="title">Buttons</h3>
+            <p class="caption">Primary, secondary and ghost, in three sizes. Disabled is the same class plus one attribute.</p>
+            <div class="stage">
+              <div class="btn-group">
+                <button class="btn btn--primary" type="button">Get started</button>
+                <button class="btn btn--secondary" type="button">Read the docs</button>
+                <button class="btn btn--ghost" type="button">Changelog
+                  <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn--primary btn--sm" type="button">Small</button>
+                <button class="btn btn--primary btn--lg" type="button">Large</button>
+                <button class="btn btn--secondary" type="button" disabled>Disabled</button>
+                <button class="btn btn--primary btn--icon" type="button" aria-label="Add item">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="stack" data-reveal>
+            <h3 class="title">Badges &amp; dots</h3>
+            <p class="caption">Mono labels for status, with a dot that can pulse. The ring is drawn with a box-shadow, so it needs no image.</p>
+            <div class="stage">
+              <span class="badge">v1.0.0</span>
+              <span class="badge badge--accent"><span class="badge__dot"></span>Stable</span>
+              <span class="badge"><span class="badge__dot badge__dot--pulse"></span>Building</span>
+              <span class="badge">MIT</span>
+              <p class="eyebrow">Section label</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spotlight cards -->
+        <div class="stack">
+          <div class="stack stack--sm">
+            <h3 class="title">Cards</h3>
+            <p class="caption">One hover does two things: a soft accent wash behind the content, and a hairline border that follows the pointer.</p>
+          </div>
+          <div class="cols-3" data-stagger>
+            <article class="card card--spotlight" data-spotlight data-reveal>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12h6"/></svg>
+              </div>
+              <h4 class="card__title">Hairline borders</h4>
+              <p class="card__text">Depth comes from a one-pixel ring in --line. Flat surfaces stay flat until they need to lift.</p>
+            </article>
+            <article class="card card--spotlight" data-spotlight data-reveal>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h8"/></svg>
+              </div>
+              <h4 class="card__title">Inset highlights</h4>
+              <p class="card__text">A single white hairline along the top edge makes dark panels read as physical material.</p>
+            </article>
+            <article class="card card--spotlight" data-spotlight data-reveal>
+              <div class="card__icon">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>
+              </div>
+              <h4 class="card__title">Spotlight hover</h4>
+              <p class="card__text">Two custom properties, --mx and --my, carry the pointer position into the wash and the border.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="stack">
+          <div class="stack stack--sm">
+            <h3 class="title">Tabs</h3>
+            <p class="caption">One panel visible at a time. Arrow keys move between tabs; Home and End jump to either edge.</p>
+          </div>
+          <div class="card card--pad-lg" data-reveal>
+            <div class="tabs" data-tabs>
+              <div class="tabs__list" role="tablist" aria-label="How the kit is put together">
+                <button class="tabs__btn is-active" type="button" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="true" tabindex="0" data-tab="design">Design</button>
+                <button class="tabs__btn" type="button" role="tab" id="tab-motion" aria-controls="panel-motion" aria-selected="false" tabindex="-1" data-tab="motion">Motion</button>
+                <button class="tabs__btn" type="button" role="tab" id="tab-tokens" aria-controls="panel-tokens" aria-selected="false" tabindex="-1" data-tab="tokens">Tokens</button>
+              </div>
+              <div class="tabs__panel" role="tabpanel" id="panel-design" aria-labelledby="tab-design" tabindex="0" data-tab-panel="design">
+                <p class="body">Components read from one variable set. The card below takes its radius, shadow and spacing from the same tokens as every other panel on this page.</p>
+                <div class="code">
+                  <div class="code__bar"><span>card.html</span></div>
+                  <pre><code>&lt;article class="card"&gt;
+  &lt;div class="card__icon"&gt;…&lt;/div&gt;
+  &lt;h3 class="card__title"&gt;Title&lt;/h3&gt;
+  &lt;p class="card__text"&gt;One short paragraph.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+                </div>
+              </div>
+              <div class="tabs__panel" role="tabpanel" id="panel-motion" aria-labelledby="tab-motion" tabindex="0" data-tab-panel="motion" hidden>
+                <p class="body">Reveal is opt-in through data-reveal. Add data-stagger to the parent and each child gets its own delay index, in DOM order.</p>
+                <div class="code">
+                  <div class="code__bar"><span>grid.html</span></div>
+                  <pre><code>&lt;div class="cols-3" data-stagger&gt;
+  &lt;article class="card" data-reveal&gt;…&lt;/article&gt;
+  &lt;article class="card" data-reveal&gt;…&lt;/article&gt;
+  &lt;article class="card" data-reveal&gt;…&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </div>
+              <div class="tabs__panel" role="tabpanel" id="panel-tokens" aria-labelledby="tab-tokens" tabindex="0" data-tab-panel="tokens" hidden>
+                <p class="body">Set the theme and the accent on the html element. The script saves both choices to localStorage, so the next page opens the same way.</p>
+                <div class="code">
+                  <div class="code__bar"><span>index.html</span></div>
+                  <pre><code>&lt;html lang="en" data-theme="dark" data-accent="iris"&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forms -->
+        <div class="stack">
+          <div class="stack stack--sm">
+            <h3 class="title">Forms</h3>
+            <p class="caption">Pill inputs that take their focus ring from the accent. Labels stay visible above the field.</p>
+          </div>
+          <div class="cols-2">
+            <div class="card card--pad-lg" data-reveal>
+              <div class="form" role="group" aria-label="Contact form example">
+                <div class="field-row">
+                  <div class="field">
+                    <label class="label" for="demo-name">Name</label>
+                    <input class="input" id="demo-name" name="name" type="text" placeholder="Ada Lovelace" autocomplete="name">
+                  </div>
+                  <div class="field">
+                    <label class="label" for="demo-email">Email</label>
+                    <input class="input" id="demo-email" name="email" type="email" placeholder="ada@studio.com" autocomplete="email">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="demo-note">What are you building?</label>
+                  <textarea class="input" id="demo-note" name="note" rows="4" placeholder="A landing page that needs to look like it cost something."></textarea>
+                </div>
+                <p class="hint">We reply within two working days.</p>
+                <div class="btn-group">
+                  <button class="btn btn--primary" type="button">Send message</button>
+                </div>
+              </div>
+            </div>
+            <div class="stage stage--column" data-reveal>
+              <p class="eyebrow">Inline form</p>
+              <div class="form form--inline" role="group" aria-label="Newsletter example">
+                <div class="field">
+                  <label class="label" for="demo-news">Email</label>
+                  <input class="input" id="demo-news" type="email" placeholder="you@studio.com" autocomplete="email">
+                </div>
+                <button class="btn btn--primary" type="button">Subscribe</button>
+              </div>
+              <p class="hint">One email a month, sent when there is something worth showing.</p>
+              <hr class="rule">
+              <div class="stack stack--sm">
+                <p class="small">Fields sit at 15 pixels with 0.8em padding and a full-pill radius. The focus ring is the accent at 30 percent, four pixels wide.</p>
+                <p class="caption">Field heights stay on the same line as the button beside them.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordion -->
+        <div class="split">
+          <div class="split__content" data-reveal>
+            <h3 class="title">Accordion</h3>
+            <p class="body">Native details and summary elements. The plus turns into a minus when a row opens, and the script keeps one open at a time inside data-accordion="single".</p>
+            <p class="caption">Tab reaches each summary; Enter and Space toggle it.</p>
+          </div>
+          <div class="faq" data-accordion="single" data-reveal>
+            <details class="faq__item" open>
+              <summary class="faq__q">What is Armature?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__a"><p>A design kit for marketing sites: tokens, a base layer, components and effects in four stylesheets, plus one small script for behaviour. It is meant to be read and edited, not hidden behind a build tool.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q">Does it need a build step?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__a"><p>No. Link the four stylesheets, add the deferred script and serve the folder. There is nothing to install and nothing to compile.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q">How do I change the look?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__a"><p>Set data-theme and data-accent on the html element, or edit the values in tokens.css. Components only read variables, so either change reaches every page.</p></div>
+            </details>
+            <details class="faq__item">
+              <summary class="faq__q">Can I use it with React or Astro?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__a"><p>Yes. The CSS is plain and the script works from data attributes, so it runs beside any framework. Copy the markup into components and keep the class names.</p></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Pricing -->
+        <div class="stack">
+          <div class="stack stack--sm">
+            <h3 class="title">Pricing</h3>
+            <p class="caption">A billing toggle and three cards. The toggle swaps numbers in place, with no page reload. (Sample pricing, shown as a component.)</p>
+          </div>
+          <div class="pricing" data-pricing>
+            <div class="pricing__head">
+              <div class="pricing__toggle" role="group" aria-label="Billing period">
+                <button class="pricing__opt is-active" type="button" data-billing-btn="monthly" aria-pressed="true">Monthly</button>
+                <button class="pricing__opt" type="button" data-billing-btn="annual" aria-pressed="false">Annual · −20%</button>
+              </div>
+            </div>
+            <div class="pricing__grid" data-stagger>
+              <article class="price-card" data-reveal>
+                <p class="price-card__name">Starter</p>
+                <p class="price"><span class="price__currency">$</span><span class="price__amount" data-price-monthly="0" data-price-annual="0">0</span><span class="price__per">/ month</span></p>
+                <p class="price-card__desc">For a personal site, a side project or a weekend prototype.</p>
+                <ul class="check-list">
+                  <li>All four stylesheets</li>
+                  <li>Both themes, five accents</li>
+                  <li>Every component in the kit</li>
+                  <li>MIT licence, commercial use</li>
+                </ul>
+                <div class="price-card__cta"><button class="btn btn--secondary btn--block" type="button">Start free</button></div>
+              </article>
+              <article class="price-card price-card--featured" data-reveal>
+                <span class="price-card__badge badge badge--accent">Most popular</span>
+                <p class="price-card__name">Studio</p>
+                <p class="price"><span class="price__currency">$</span><span class="price__amount" data-price-monthly="19" data-price-annual="15">19</span><span class="price__per">/ month</span></p>
+                <p class="price-card__desc">For studios shipping client sites that need to look expensive on day one.</p>
+                <ul class="check-list">
+                  <li>Everything in Starter</li>
+                  <li>Meridian landing template</li>
+                  <li>Showcase and docs pages</li>
+                  <li>Token sheet for Figma</li>
+                  <li>Email support, one working day</li>
+                </ul>
+                <div class="price-card__cta"><button class="btn btn--secondary btn--block" type="button">Start 14-day trial</button></div>
+              </article>
+              <article class="price-card" data-reveal>
+                <p class="price-card__name">Firm</p>
+                <p class="price"><span class="price__currency">$</span><span class="price__amount" data-price-monthly="49" data-price-annual="39">49</span><span class="price__per">/ seat / month</span></p>
+                <p class="price-card__desc">For product teams that ship several sites a quarter.</p>
+                <ul class="check-list">
+                  <li>Everything in Studio</li>
+                  <li>Up to ten seats</li>
+                  <li>Private component library</li>
+                  <li>Migration review call</li>
+                </ul>
+                <div class="price-card__cta"><button class="btn btn--secondary btn--block" type="button">Talk to sales</button></div>
+              </article>
+            </div>
+            <p class="caption">Prices in USD. Annual billing is charged once a year.</p>
+          </div>
+        </div>
+
+        <!-- Quote -->
+        <figure class="quote" data-reveal>
+          <blockquote class="quote__text">“We rebuilt our marketing site in a weekend. Nothing about it looks like a <em>weekend</em>.”</blockquote>
+          <figcaption class="quote__author">
+            <span class="avatar" aria-hidden="true">MH</span>
+            <span><strong>M. Halvorsen</strong> Design lead, Northwind Studio</span>
+          </figcaption>
+        </figure>
+        <p class="caption">Quote and pricing above are sample content for the components, not customer claims.</p>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       03 — Tokens playground
+       ============================================================ -->
+  <section class="section section--line" id="tokens">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">03 — Tokens</p>
+        <h2 class="headline">One variable flips the whole site.</h2>
+        <p class="lead">Pick an accent. Flip the lights. Every component on this page follows, because they all read the same tokens.</p>
+      </div>
+
+      <div class="stack stack--lg">
+        <div class="card card--pad-lg" data-reveal>
+          <div class="stack">
+            <div class="cluster">
+              <div class="stack stack--sm">
+                <span class="eyebrow">Accent</span>
+                <div class="swatches" role="group" aria-label="Accent palette">
+                  <button class="swatch" type="button" data-accent="iris" data-accent-btn="iris" aria-label="Iris accent" aria-pressed="true" style="width:34px;height:34px"></button>
+                  <button class="swatch" type="button" data-accent="ember" data-accent-btn="ember" aria-label="Ember accent" aria-pressed="false" style="width:34px;height:34px"></button>
+                  <button class="swatch" type="button" data-accent="citrus" data-accent-btn="citrus" aria-label="Citrus accent" aria-pressed="false" style="width:34px;height:34px"></button>
+                  <button class="swatch" type="button" data-accent="tide" data-accent-btn="tide" aria-label="Tide accent" aria-pressed="false" style="width:34px;height:34px"></button>
+                  <button class="swatch" type="button" data-accent="moss" data-accent-btn="moss" aria-label="Moss accent" aria-pressed="false" style="width:34px;height:34px"></button>
+                </div>
+              </div>
+              <div class="stack stack--sm">
+                <span class="eyebrow">Theme</span>
+                <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+                  <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                  <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <p class="caption">Both choices are saved under armature-accent and armature-theme. The nav swatches and this row stay in sync.</p>
+          </div>
+        </div>
+
+        <!-- Colour grid -->
+        <div class="stack">
+          <div class="stack stack--sm">
+            <h3 class="title">Colour</h3>
+            <p class="caption">Eight variables do most of the work. Each tile shows the token name and where it is used.</p>
+          </div>
+          <div class="cols-4" data-stagger>
+            <div class="card" data-reveal>
+              <div class="stack stack--sm">
+                <div style="height:4.5rem;border-radius:var(--radius-md);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--bg</p>
+                <p class="caption">Page background</p>
+              </div>
+            </div>
+            <div class="card" data-reveal>
+              <div class="stack stack--sm">
+                <div style="height:4.5rem;border-radius:var(--radius-md);background:var(--bg-elev);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--bg-elev</p>
+                <p class="caption">Cards and panels</p>
+              </div>
+            </div>
+            <div class="card" data-reveal>
+              <div class="stack stack--sm">
+                <div style="height:4.5rem;border-radius:var(--radius-md);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--surface-2</p>
+                <p class="caption">Inset fills and tracks</p>
+              </div>
+            </div>
+            <div class="card" data-reveal>
+              <div class="stack stack--sm">
+                <div style="height:4.5rem;border-radius:var(--radius-md);background:var(--ink);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--ink</p>
+                <p class="caption">Headlines and primary text</p>
+              </div>
+            </div>
+            <div class="card" data-reveal>
+              <div class="stack stack--sm">
+                <div style="height:4.5rem;border-radius:var(--radius-md);background:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--ink-2</p>
+                <p class="caption">Body copy</p>
+              </div>
+            </div>
+            <div class="card" data-reveal>
+              <div class="stack stack--sm">
+                <div style="height:4.5rem;border-radius:var(--radius-md);background:var(--ink-3);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--ink-3</p>
+                <p class="caption">Captions and labels</p>
+              </div>
+            </div>
+            <div class="card" data-reveal>
+              <div class="stack stack--sm">
+                <div style="height:4.5rem;border-radius:var(--radius-md);background:var(--line);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--line</p>
+                <p class="caption">Hairline borders</p>
+              </div>
+            </div>
+            <div class="card" data-reveal>
+              <div class="stack stack--sm">
+                <div style="height:4.5rem;border-radius:var(--radius-md);background:var(--accent);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--accent</p>
+                <p class="caption">The one accent</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Type ramp -->
+        <div class="stack">
+          <div class="stack stack--sm">
+            <h3 class="title">Type</h3>
+            <p class="caption">Inter Tight for structure, Instrument Serif for one italic word, JetBrains Mono for labels. The serif happens on its own for em inside display, headline, statement and quote text.</p>
+          </div>
+          <div class="card card--pad-lg" data-reveal>
+            <div class="stack stack--lg">
+              <div class="stack stack--sm">
+                <p class="caption"><span class="mono">--text-display</span> · 50 → 120 / 0.98</p>
+                <p class="display">Display <em>serif</em></p>
+              </div>
+              <hr class="rule">
+              <div class="stack stack--sm">
+                <p class="caption"><span class="mono">--text-4xl</span> · 36 → 52 / 1.04</p>
+                <p class="headline">Headline <em>52</em></p>
+              </div>
+              <hr class="rule">
+              <div class="stack stack--sm">
+                <p class="caption"><span class="mono">--text-2xl</span> · 26 / 1.22</p>
+                <p class="title">Title, twenty-six</p>
+              </div>
+              <hr class="rule">
+              <div class="stack stack--sm">
+                <p class="caption"><span class="mono">--text-xl</span> · 20 / 1.5</p>
+                <p class="lead">Lead, a sentence that sets the tone for everything under it.</p>
+              </div>
+              <hr class="rule">
+              <div class="stack stack--sm">
+                <p class="caption"><span class="mono">--text-base</span> · 15 / 1.55</p>
+                <p class="body">Body, the size every paragraph on this page reads at by default.</p>
+              </div>
+              <hr class="rule">
+              <div class="stack stack--sm">
+                <p class="caption"><span class="mono">--text-sm</span> · 13</p>
+                <p class="caption">Caption, for the line under the line.</p>
+              </div>
+              <hr class="rule">
+              <div class="stack stack--sm">
+                <p class="caption"><span class="mono">--text-xs</span> · 12 / 0.09em tracking</p>
+                <p class="eyebrow">Eyebrow, mono label</p>
+              </div>
+              <hr class="rule">
+              <div class="stack stack--sm">
+                <p class="caption"><span class="mono">--font-mono</span> · JetBrains Mono</p>
+                <p class="mono">40+ components · --accent: #5B66D6 · 0 dependencies</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radius & shadow -->
+        <div class="cols-2">
+          <div class="stage stage--column" data-reveal>
+            <p class="eyebrow">Radius</p>
+            <div class="cluster">
+              <div class="stack stack--sm">
+                <div style="width:4.5rem;height:3.5rem;border-radius:var(--radius-sm);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--radius-sm</p>
+              </div>
+              <div class="stack stack--sm">
+                <div style="width:4.5rem;height:3.5rem;border-radius:var(--radius-lg);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--radius-lg</p>
+              </div>
+              <div class="stack stack--sm">
+                <div style="width:4.5rem;height:3.5rem;border-radius:var(--radius-2xl);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--radius-2xl</p>
+              </div>
+              <div class="stack stack--sm">
+                <div style="width:4.5rem;height:3.5rem;border-radius:var(--radius-full);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></div>
+                <p class="mono">--radius-full</p>
+              </div>
+            </div>
+            <p class="caption">Cards default to --radius-lg. Buttons and pills take the full radius.</p>
+          </div>
+          <div class="stage stage--column" data-reveal>
+            <p class="eyebrow">Shadow</p>
+            <div class="cluster">
+              <div class="stack stack--sm">
+                <div style="width:6.5rem;height:3.5rem;border-radius:var(--radius-card);background:var(--bg);box-shadow:var(--shadow-sm)" aria-hidden="true"></div>
+                <p class="mono">--shadow-sm</p>
+              </div>
+              <div class="stack stack--sm">
+                <div style="width:6.5rem;height:3.5rem;border-radius:var(--radius-card);background:var(--bg);box-shadow:var(--shadow-md)" aria-hidden="true"></div>
+                <p class="mono">--shadow-md</p>
+              </div>
+              <div class="stack stack--sm">
+                <div style="width:6.5rem;height:3.5rem;border-radius:var(--radius-card);background:var(--bg);box-shadow:var(--shadow-lg)" aria-hidden="true"></div>
+                <p class="mono">--shadow-lg</p>
+              </div>
+            </div>
+            <p class="caption">Each step is one ring, one inset highlight and one wide soft shadow.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       04 — Patterns / informed by
+       ============================================================ -->
+  <section class="section section--line" id="patterns">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">04 — Informed by</p>
+        <h2 class="headline">Standing on better shoulders.</h2>
+        <p class="lead">Twelve sources, named. Each pattern in Armature traces to a site that already proved it.</p>
+      </div>
+      <div class="cols-3" data-stagger>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Dev tools</p>
+            <h3 class="card__title">Linear</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> hairline grids, inset highlights, mono labels, pill nav.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Payments</p>
+            <h3 class="card__title">Stripe</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> indigo on white, a soft mesh gradient, editorial link columns.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Email infra</p>
+            <h3 class="card__title">Resend</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> serif display with mono captions, and a 96-pixel hero.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Launcher</p>
+            <h3 class="card__title">Raycast</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> dark gradient accents and a spotlight that follows the pointer.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">AI lab</p>
+            <h3 class="card__title">Anthropic</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> warm paper, serif headings, generous line height.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Finance</p>
+            <h3 class="card__title">Ramp</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> an acid lime accent on white, with heavy numerics.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Fintech</p>
+            <h3 class="card__title">Wise</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> lime on forest green, thirty-pixel corners on cards.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Hosting</p>
+            <h3 class="card__title">Vercel</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> mono hairlines, pure black and white edges.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Workspace</p>
+            <h3 class="card__title">Notion</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> pill CTAs and soft neutral surfaces.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Site builder</p>
+            <h3 class="card__title">Framer</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> a bold black canvas with gradient type.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Studio</p>
+            <h3 class="card__title">basement.studio</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> orange on black, zero radius, ninety-eight-pixel display.</p>
+          </div>
+        </article>
+        <article class="card card--flat" data-reveal>
+          <div class="stack stack--sm">
+            <p class="eyebrow">Studio</p>
+            <h3 class="card__title">Unseen</h3>
+            <p class="card__text"><span class="mono accent-text">took:</span> blush paper with a high-contrast serif.</p>
+          </div>
+        </article>
+      </div>
+      <p class="caption" style="margin-top:var(--sp-6)">Sources and licences in <a class="accent-text" href="CREDITS.md">CREDITS.md</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band cta-band--invert" data-reveal>
+        <div class="bg-grid" aria-hidden="true"></div>
+        <p class="eyebrow">Start here</p>
+        <h2 class="headline">Copy four files, link one font line, <em>ship</em>.</h2>
+        <p class="lead cta-band__lead">The whole kit is MIT. The documentation has the head block and every class name.</p>
+        <div class="hero__actions" style="justify-content:center">
+          <button class="btn btn--primary btn--lg" type="button" data-copy="cp -r armature/src your-site/" data-label="Copy install command">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+            <span data-copy-label>Copy install command</span>
+          </button>
+          <a class="btn btn--secondary btn--lg" href="docs.html">Read the docs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__brand" href="index.html" aria-label="Armature, home">
+          <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M8 16.5 12 7.5l4 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="6.5" r="1.75" fill="var(--accent-hi)"/>
+          </svg>
+          Armature
+        </a>
+        <p class="footer__about">A design kit for sites that need to look expensive. Four CSS files, no build step. MIT licensed.</p>
+      </div>
+      <nav class="footer__col" aria-label="Kit">
+        <p class="footer__label">Kit</p>
+        <a href="kit.html#inside">Inside</a>
+        <a href="kit.html#components">Components</a>
+        <a href="kit.html#tokens">Tokens</a>
+        <a href="kit.html#patterns">Patterns</a>
+      </nav>
+      <nav class="footer__col" aria-label="Pages">
+        <p class="footer__label">Pages</p>
+        <a href="rebuilds.html">Rebuilds</a>
+        <a href="templates/index.html">Templates</a>
+        <a href="template.html">Landing page</a>
+        <a href="pack.html">Template pack</a>
+        <a href="docs.html">Docs</a>
+      </nav>
+      <nav class="footer__col" aria-label="Sources">
+        <p class="footer__label">Sources</p>
+        <a href="CREDITS.md">Credits</a>
+        <a href="DESIGN.md">Design system</a>
+        <a href="LICENSE">Licence · MIT</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Armature · built by <a class="accent-text" href="https://midnightdev.dev" rel="noopener">MidnightDev</a></span>
+      <span class="mono">Built with Armature, obviously.</span>
+    </div>
+  </div>
+  <div class="footer__wordmark" aria-hidden="true">ARMATURE</div>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+</body>
+</html>
