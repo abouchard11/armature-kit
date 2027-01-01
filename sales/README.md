@@ -26,7 +26,7 @@ Pilot run (2026-12-31) — `sales/leads.jsonl`:
 | tinybird-co | tinybird.co | dark · moss | https://whimsy-echo-j9rn.here.now/ |
 | bannerbear-com | bannerbear.com | light · moss | https://coral-jetty-79an.here.now/ |
 
-Previews are anonymous here.now URLs (24h). Outbox drafts live in `sales/outbox/`.
+Previews are here.now Sites, now **claimed into the here.now account** (API key in `~/.herenow/credentials`) — `expiresAt: null`, so they are permanent. New previews publish authenticated with that key, so they no longer expire either.
 
 ## Sending (on)
 
@@ -46,5 +46,5 @@ node sales/send.mjs --limit 20    # send unsent drafts that have a contact in sa
 ## Not wired yet
 
 - **Contact discovery** is manual (search the site for mailto / about page, add to `contacts.json`). Automate before scaling.
-- **Previews expire in ~24h** (anonymous here.now). Re-run `restyle.mjs` to refresh a preview before a second touch, or claim the URL.
+- **Previews** are permanent here.now Sites (claimed). Re-running `restyle.mjs` creates a new Site each time — point the draft at the newest URL.
 - **Reply handling** — replies land in alex@midnightdev.dev; nothing sorts them yet.
