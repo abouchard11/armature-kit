@@ -77,6 +77,13 @@ Rules: `.display` for the single hero headline of a page; `.headline` for sectio
 | Logos | `.logos` `__label __item` · `.marquee` | static cluster (≤8) or marquee (track duplicated) |
 | Split | `.split` `--flip --sticky` · `__content __media` | alternate sides; sticky media top = nav + 2rem |
 | Stats | `.stats` · `.stat__value __label` | tabular numerals, count-up via `data-count` |
+| Chart | `.chart` `__plot __axis` · `.bar` `__fill` `--muted` | CSS-only bar series; `--v` 0–1 per bar; `data-value` hover tooltip |
+| Meter | `.meter` `__head __label __value __track __fill` | quota / usage progress bar; `--v` 0–1 |
+| Delta | `.delta` `--up --down` | inline mono change chip for stats and table cells |
+| Compare | `.compare` `__side` `--after` `__label __value __note` | before/after proof panel; after side tints with the accent |
+| Commerce | `.product-card` `__media __badge __body __name __meta __price __actions` · `--sold` | storefront card, 4:5 media |
+| Controls | `.chips` `.chip` · `.qty` `[data-qty]` · `.drawer` `__scrim __panel __head __title __body __foot` · `.toast` | filter pills, stepper, slide-over bag, feedback pill |
+| Chat | `.chat` `.chat__msg` `--me` `.chat__meta` | conversation bubbles for mocks |
 | Quote | `.quote` `__text __author` · `.avatar` | 1.5–2.1rem media, never italic |
 | Pricing | `.pricing` `__head __toggle __opt __grid` · `.price-card` `--featured` · `.price` `__currency __amount __per` | featured card inverts surface; `.price__amount--text` for "Custom" |
 | FAQ | `.faq` `__item __q __icon __a` | native `<details>`, plus→minus icon |

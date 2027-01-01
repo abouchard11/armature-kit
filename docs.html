@@ -404,6 +404,16 @@
               <tr><td class="mono">.logos · .logos__item · .marquee · --slow --reverse</td><td>Static logo cluster or marqueed strip with edge fade and pause on hover.</td></tr>
               <tr><td class="mono">.split · --flip --sticky · .split__content __media</td><td>Two-column deep dive; alternate sides, sticky media on desktop.</td></tr>
               <tr><td class="mono">.stats · .stat__value __label</td><td>Tabular statistic band, with optional count-up.</td></tr>
+              <tr><td class="mono">.chart · .chart__plot __axis · .bar · .bar__fill · --muted</td><td>CSS-only bar series (7-day activity, scoreboards). Set <code>--v</code> 0–1 per bar; <code>data-value</code> adds a hover tooltip.</td></tr>
+              <tr><td class="mono">.meter · .meter__head __label __value __track __fill</td><td>Usage / quota meter. Set <code>--v</code> 0–1 on the fill.</td></tr>
+              <tr><td class="mono">.delta · --up --down</td><td>Inline mono change chip (↑ 18%) for stats and table cells.</td></tr>
+              <tr><td class="mono">.compare · .compare__side --after · __label __value __note</td><td>Before / after two-panel proof; the after side tints with the accent.</td></tr>
+              <tr><td class="mono">.product-card · __media __badge __body __name __meta __price __actions · --sold</td><td>Storefront card with 4:5 media, badge slot, price and actions.</td></tr>
+              <tr><td class="mono">.chips · .chip</td><td>Filter pills; <code>aria-pressed="true"</code> or <code>.is-active</code> fills with the primary button colour.</td></tr>
+              <tr><td class="mono">.qty · [data-qty]</td><td>Quantity stepper with <code>data-qty-dec</code> / <code>data-qty-inc</code> and an <code>&lt;output&gt;</code>.</td></tr>
+              <tr><td class="mono">.drawer · .drawer__scrim __panel __head __title __body __foot</td><td>Right-hand slide-over (bag, filters, detail) opened by <code>data-drawer-open="id"</code>; Esc and scrim close it.</td></tr>
+              <tr><td class="mono">.toast-region · .toast</td><td>Bottom-centre feedback pill; call <code>armature.toast("Added to bag")</code> or use <code>data-toast="…"</code>.</td></tr>
+              <tr><td class="mono">.chat · .chat__msg · --me · .chat__meta</td><td>Conversation bubbles for product mocks; the author's bubble tints with the accent.</td></tr>
               <tr><td class="mono">.quote · .quote__text __author · .avatar</td><td>Pull quote with attribution; never italic.</td></tr>
               <tr><td class="mono">.pricing · __toggle __opt __grid · .price-card --featured · .price__amount __per</td><td>Pricing table with billing toggle and an inverted featured card.</td></tr>
               <tr><td class="mono">.faq · .faq__item __q __icon __a</td><td>Native &lt;details&gt; accordion; the plus rotates into a minus.</td></tr>
@@ -458,6 +468,73 @@
     &lt;p class="card__meta mono"&gt;01 — surfaces&lt;/p&gt;
   &lt;/article&gt;
 &lt;/div&gt;</code></pre>
+        </div>
+
+        <h3 class="title">Scoreboard, meter, storefront</h3>
+        <div class="stack" data-reveal>
+          <div class="cols-2">
+            <div class="card">
+              <p class="card__meta mono">Checks per day — last 7</p>
+              <div class="chart" role="img" aria-label="Checks per day, last seven days: 18, 24, 21, 31, 27, 34, 39">
+                <div class="chart__plot">
+                  <div class="bar" style="--v:.45" data-value="18"><span class="bar__fill"></span></div>
+                  <div class="bar" style="--v:.60" data-value="24"><span class="bar__fill"></span></div>
+                  <div class="bar" style="--v:.52" data-value="21"><span class="bar__fill"></span></div>
+                  <div class="bar" style="--v:.78" data-value="31"><span class="bar__fill"></span></div>
+                  <div class="bar" style="--v:.68" data-value="27"><span class="bar__fill"></span></div>
+                  <div class="bar" style="--v:.85" data-value="34"><span class="bar__fill"></span></div>
+                  <div class="bar" style="--v:.98" data-value="39"><span class="bar__fill"></span></div>
+                </div>
+                <div class="chart__axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              </div>
+              <p class="card__text" style="margin-top:var(--sp-4)"><span class="delta delta--up">↑ 18%</span> vs last week</p>
+            </div>
+            <div class="stack">
+              <div class="card">
+                <div class="meter">
+                  <div class="meter__head"><span class="meter__label">Solves this month</span><span class="meter__value">1,240 / 2,000</span></div>
+                  <div class="meter__track" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Solves used"><span class="meter__fill" style="--v:.62"></span></div>
+                </div>
+              </div>
+              <div class="compare">
+                <div class="compare__side"><p class="compare__label">Before</p><p class="compare__value">41 min</p><p class="compare__note">Average manual check per order.</p></div>
+                <div class="compare__side compare__side--after"><p class="compare__label">After</p><p class="compare__value">2 min</p><p class="compare__note">Checked, logged and escalated automatically.</p></div>
+              </div>
+              <div class="chips" role="group" aria-label="Filter works">
+                <button class="chip" type="button" aria-pressed="true">All</button>
+                <button class="chip" type="button" aria-pressed="false">Sculpture</button>
+                <button class="chip" type="button" aria-pressed="false">Works on paper</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code">
+          <div class="code__bar">
+            <span class="mono">scoreboard.html</span>
+            <button class="icon-btn code__copy" type="button" data-copy="" data-copy-target="#scoreboard-code" aria-label="Copy scoreboard example">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            </button>
+          </div>
+          <pre id="scoreboard-code"><code>&lt;div class="chart" role="img" aria-label="Checks per day"&gt;
+  &lt;div class="chart__plot"&gt;
+    &lt;div class="bar" style="--v:.45" data-value="18"&gt;&lt;span class="bar__fill"&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="bar" style="--v:.98" data-value="39"&gt;&lt;span class="bar__fill"&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="chart__axis"&gt;&lt;span&gt;Mon&lt;/span&gt;…&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="meter"&gt;
+  &lt;div class="meter__head"&gt;&lt;span class="meter__label"&gt;Solves&lt;/span&gt;&lt;span class="meter__value"&gt;1,240 / 2,000&lt;/span&gt;&lt;/div&gt;
+  &lt;div class="meter__track"&gt;&lt;span class="meter__fill" style="--v:.62"&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="compare"&gt;
+  &lt;div class="compare__side"&gt;…&lt;/div&gt;
+  &lt;div class="compare__side compare__side--after"&gt;…&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;button class="btn" type="button" data-drawer-open="bag" data-toast="Added to bag"&gt;Add to bag&lt;/button&gt;</code></pre>
         </div>
 
         <h3 class="title">Hero with split</h3>
@@ -519,6 +596,9 @@
               <tr><td class="mono">data-scroll-progress</td><td>Writes the scroll percentage into <code>--progress</code> for <code>.scroll-progress</code>.</td></tr>
               <tr><td class="mono">data-year</td><td>Writes the current year into the element — for footers that outlive you.</td></tr>
               <tr><td class="mono">data-magnetic</td><td>Fine pointers, no reduced motion: drifts the element up to 5px toward the cursor and resets on leave.</td></tr>
+              <tr><td class="mono">data-drawer-open="id" · data-drawer-close</td><td>Opens the <code>.drawer</code> with that id; close buttons, the scrim and Escape close it and restore scroll.</td></tr>
+              <tr><td class="mono">data-qty · data-qty-dec · data-qty-inc</td><td>Steps the quantity between <code>data-min</code> and <code>data-max</code>, updates the output and fires a bubbling <code>change</code>.</td></tr>
+              <tr><td class="mono">data-toast="message"</td><td>Shows a toast with that text. Also available as <code>armature.toast(message)</code>.</td></tr>
             </tbody>
           </table>
         </div>
