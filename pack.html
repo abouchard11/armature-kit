@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Armature Template Pack — six sites, one weekend</title>
+  <title>Armature Template Pack — six HTML templates for client work</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="description" content="Six full page designs built on Armature — studio, waitlist, founder, local service, product page and essay. One token set, six art directions. One-time purchase.">
   <link rel="canonical" href="https://armature.midnightdev.dev/pack.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Armature Template Pack — six sites, one weekend">
+  <meta property="og:title" content="Armature Template Pack — six HTML templates for client work">
   <meta property="og:description" content="Six full page designs built on Armature. One token set, six art directions. $99, one-time.">
   <meta property="og:url" content="https://armature.midnightdev.dev/pack.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,14 @@
   <link rel="stylesheet" href="src/css/components.css">
   <link rel="stylesheet" href="src/css/effects.css">
   <script src="src/js/armature.js" defer></script>
+  <script src="availability.js" defer></script>
   <style>
+    #order-help { scroll-margin-top: calc(var(--nav-h) + 1.5rem); overflow-wrap: anywhere; }
+    #order-help:not(:target):not(.paused) { display: none; }
+    #order-help:target, #order-help.paused { display: grid; gap: var(--sp-3); }
+    .buy-panel .btn { white-space: normal; text-align: center; }
+    @media (max-width: 359px) { .nav__actions form { display: none !important; } }
+    @media (max-width: 390px) { .nav__actions form .btn { padding-inline: .65rem; font-size: .8rem; } }
     /* Page-level only: preview shot frames. All colour from tokens. */
     .shot { display: block; position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow-sm); aspect-ratio: 16 / 10; }
     .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform var(--dur-4) var(--ease-out); }
@@ -101,14 +108,15 @@
       <div class="hero__inner">
         <div class="hero__copy">
           <span class="badge badge--accent hero__badge"><span class="badge__dot badge__dot--pulse"></span>Template pack · v1.0</span>
-          <h1 class="display hero__title" data-split>Six sites. <em>One</em> weekend.</h1>
-          <p class="lead hero__lead">Six complete page designs built on the free Armature kit — studio, waitlist, founder, local service, product page and essay. One HTML file each: open it, swap the words, ship.</p>
+          <h1 class="display hero__title" style="font-size:clamp(2.25rem, 9.8vw, 5.5rem)" data-split>Six templates. <em>Unlimited</em> clients.</h1>
+          <p class="lead hero__lead">Pick a design, copy its project folder and open index.html. Each comes with its own CSS, JavaScript and launch checklist. Pay $99 once and reuse all six for unlimited client sites.</p>
           <div class="hero__actions">
             <form method="post" action="/api/checkout" style="display:contents"><button type="submit" class="btn btn--primary btn--lg" data-magnetic>Get the pack — $99
               <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button></form>
             <a class="btn btn--secondary btn--lg" href="templates/index.html">Preview all six</a>
           </div>
+          <p id="pause-note" class="caption" hidden>Checkout is paused. <a class="accent-text" href="#order-help">Request a link by email →</a></p>
           <p class="hero__meta"><span>One-time purchase</span><span>·</span><span>6 templates</span><span>·</span><span>token sheet</span><span>·</span><span>free updates</span></p>
         </div>
         <div class="hero__visual">
@@ -178,9 +186,9 @@
       <div class="bento">
         <article class="card bento__item bento__item--wide">
           <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></div>
-          <h3 class="card__title">Six full templates</h3>
-          <p class="card__text">Studio, waitlist, founder, local service, product page, essay. Each a single HTML file, real copy, working theme and accent switch, mobile-checked at 360 / 390 / 430.</p>
-          <p class="card__meta" style="margin-top:auto">templates/*.html</p>
+          <h3 class="card__title">Six standalone projects</h3>
+          <p class="card__text">Start from a studio, waitlist, founder, local service, product or essay page. Each folder includes a checklist that flags sample links and contact details by line number.</p>
+          <p class="card__meta" style="margin-top:auto">projects/*/index.html</p>
         </article>
         <article class="card bento__item bento__item--wide">
           <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div>
@@ -209,7 +217,7 @@
         <article class="card bento__item">
           <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></div>
           <h3 class="card__title">Free updates</h3>
-          <p class="card__text">New templates and fixes land in the same repo and on <a class="accent-text" href="templates/index.html">the live gallery</a>. Buy once, keep what comes next.</p>
+          <p class="card__text">Keep your private download link to get the latest v1.x ZIP. If you lose it, email alex@midnightdev.dev with your receipt.</p>
           <p class="card__meta" style="margin-top:auto">v1.0 today · v1.x included</p>
         </article>
       </div>
@@ -223,9 +231,9 @@
         <div>
           <p class="eyebrow">03 — Pricing</p>
           <h2 class="headline">One price. <em>Yours</em> forever.</h2>
-          <p class="lead">No seats, no subscription, no upsell. Pay once and the folder is yours — files, tokens, docs and updates.</p>
+          <p class="lead">Use the same six designs across as many client projects as you like. No recurring fee.</p>
           <ul class="check-list" style="margin-top:var(--sp-6)">
-            <li>6 complete template pages + the Armature kit</li>
+            <li>6 standalone project folders with launch checklists</li>
             <li>Token sheet (Tokens Studio JSON) for Figma</li>
             <li>Documentation page and the live showcase as reference</li>
             <li>Commercial licence — unlimited personal and client sites</li>
@@ -235,8 +243,15 @@
         <div class="card card--pad-lg" style="display:flex;flex-direction:column;gap:var(--sp-5)">
           <p class="price-card__name">Armature Template Pack</p>
           <p class="buy-panel__price"><strong>$99</strong><span>one-time · USD</span></p>
-          <p class="card__text">Checkout by Stripe. Instant access — the download page opens right after payment.</p>
+          <p data-delivery class="card__text">Pay once through Stripe. Your ZIP opens for download after payment. Connect your own forms, booking and checkout services before launch.</p>
           <form method="post" action="/api/checkout" style="display:contents"><button type="submit" class="btn btn--primary btn--lg btn--block">Buy the pack — $99</button></form>
+          <div role="status" tabindex="-1" id="order-help">
+            <strong>Checkout is temporarily paused.</strong>
+            <p class="card__text">No charge was made. Email Alex to request a purchase link when checkout returns. Already paid? Include your receipt so we can help with the download.</p>
+            <a class="btn btn--primary btn--block" href="mailto:alex@midnightdev.dev?subject=Armature%20pack%20availability&amp;body=Please%20let%20me%20know%20when%20the%20%2499%20Armature%20pack%20is%20available.">Email Alex about the pack</a>
+            <p class="caption">alex@midnightdev.dev · <a href="pack.html#pricing" class="accent-text" id="retry">Check again</a></p>
+            <a class="accent-text" href="armature-starter.zip" download>Download the free starter ↓</a>
+          </div>
           <a class="btn btn--ghost btn--block" href="templates/index.html">Preview all six first</a>
           <p class="caption" style="margin:0">30-day refund if it is not for you — reply to the receipt.</p>
         </div>
@@ -253,6 +268,10 @@
       </div>
       <div class="faq" data-accordion="single">
         <details class="faq__item">
+          <summary class="faq__q">Why pay if the source is public?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>You can inspect all six templates on GitHub. The $99 pack saves you the setup work. Each project has its own files, local paths and a launch checklist generated from that version of the page. You also get the original gallery, Figma tokens and v1.x updates. Try the <a class="accent-text" href="armature-starter.zip" download>free Meridian starter</a> first.</p></div>
+        </details>
+        <details class="faq__item">
           <summary class="faq__q">What exactly do I get?<span class="faq__icon" aria-hidden="true"></span></summary>
           <div class="faq__a"><p>A zip of the whole kit: six template pages, the four stylesheets and one script they run on, the token sheet for Figma, and the docs page. One HTML file per template — open it in a browser and it works.</p></div>
         </details>
@@ -262,7 +281,7 @@
         </details>
         <details class="faq__item">
           <summary class="faq__q">Do I need to know CSS?<span class="faq__icon" aria-hidden="true"></span></summary>
-          <div class="faq__a"><p>No. Swap the text and images and you have a site. If you do know CSS, everything is a token or a class — change one variable and the whole page follows.</p></div>
+          <div class="faq__a"><p>Basic HTML is enough to change the copy and links. Set the theme and accent on the opening html tag. You’ll need to connect any forms or store services separately.</p></div>
         </details>
         <details class="faq__item">
           <summary class="faq__q">Can I use it for client work?<span class="faq__icon" aria-hidden="true"></span></summary>
@@ -287,7 +306,7 @@
         <div class="bg-grid" aria-hidden="true"></div>
         <p class="eyebrow">Ship something</p>
         <h2 class="headline">Start from a floor that already looks <em>expensive</em>.</h2>
-        <p class="lead">Six templates, one token set, no dependencies. The only thing left is your words.</p>
+        <p class="lead">Try the free starter or choose all six client projects.</p>
         <div class="hero__actions" style="justify-content:center">
           <form method="post" action="/api/checkout" style="display:contents"><button type="submit" class="btn btn--primary btn--lg">Get the pack — $99</button></form>
           <a class="btn btn--secondary btn--lg" href="templates/index.html">Preview all six</a>

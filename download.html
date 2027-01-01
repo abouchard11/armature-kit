@@ -15,7 +15,7 @@
   <div class="stack">
     <a class="eyebrow" href="/">Armature / Templates</a>
     <h1 class="headline">Your template pack</h1>
-    <p class="lead">Six templates, the CSS kit, JavaScript, design tokens and documentation.</p>
+    <p class="lead">Six standalone projects, launch checklists, the original templates, Figma tokens and docs.</p>
     <form action="/api/download" method="post">
       <input type="hidden" name="session">
       <button class="btn btn--primary btn--lg" disabled>Download ZIP</button>
@@ -29,7 +29,7 @@
   if (session) {
     document.querySelector('[name=session]').value = session;
     document.querySelector('button').disabled = false;
-    document.querySelector('#status').textContent = 'Keep this link private. Unzip the folder and open templates/index.html to get started.';
+    document.querySelector('#status').textContent = 'Save this link privately for v1.x updates. Unzip the pack, open START-HERE.txt and choose a folder inside projects/.';
   }
 </script>
 </body>

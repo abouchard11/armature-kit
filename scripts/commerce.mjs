@@ -16,6 +16,16 @@ function deny(res,code,message) {
   res.end(message);
 }
 
+// Native HTML form submissions should return to an actionable recovery panel.
+// Preserve 503 for health checks and non-browser clients.
+function checkoutUnavailable(req,res,message) {
+  if (req.method === 'POST' && req.headers?.accept?.includes('text/html')) {
+    res.writeHead(303,{Location:'/pack.html#order-help'});
+    return res.end();
+  }
+  return deny(res,503,message);
+}
+
 export async function serve(action,req,res,config = configuration()) {
   res.setHeader('Cache-Control','private, no-store');
   res.setHeader('X-Robots-Tag','noindex, nofollow');
@@ -25,7 +35,7 @@ export async function serve(action,req,res,config = configuration()) {
     try {
       ready = !!config && statSync('private-pack/pack.zip').size > 0 && !!readFileSync('private-pack/revision.txt','utf8');
     } catch { /* Never start a charge without a release. */ }
-    if (!ready) return deny(res,503,'Purchases are temporarily paused. No charge was made. Please contact alex@midnightdev.dev for help.');
+    if (!ready) return checkoutUnavailable(req,res,'Purchases are temporarily paused. No charge was made. Please contact alex@midnightdev.dev for help.');
     if (req.method === 'GET') return deny(res,200,'Checkout configured. Start your purchase on the pack page.');
   }
   if (req.method !== 'POST') return deny(res,405,'POST required.');
@@ -58,6 +68,7 @@ export async function serve(action,req,res,config = configuration()) {
     res.setHeader('Content-Disposition','attachment; filename="armature-'+revision+'.zip"');
     res.end(zip);
   } catch {
-    deny(res,503, action==='checkout' ? 'Checkout could not start. Please try again later.' : unavailable);
+    if (action === 'checkout') return checkoutUnavailable(req,res,'Checkout could not start. Please try again later.');
+    deny(res,503,unavailable);
   }
 }
