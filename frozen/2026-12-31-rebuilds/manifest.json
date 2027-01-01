@@ -1,0 +1,101 @@
+{
+  "frozenAt": "2027-01-01T11:50:14",
+  "source": "~/projects/armature-kit/rebuilds/<slug> (mirror of sales/previews/<slug> as published to here.now 2026-12-31 19:23-19:26 CST)",
+  "sites": [
+    {
+      "name": "Plausible Analytics",
+      "domain": "plausible.io",
+      "previewUrl": "https://rosy-cottage-2z96.here.now/",
+      "orig": "https://plausible.io",
+      "theme": "light",
+      "accent": "iris",
+      "slug": "plausible-io",
+      "localMirror": "rebuilds/plausible-io/index.html",
+      "files": {
+        "favicon.svg": "44bf11f54007f27408a89ac5b434058e188881a976b7c97285ecf8f7569c8308",
+        "index.html": "3377a24ac162eb5bec9daf32a84c01fc91969cf000afc38fcd5d5a483ebdb1f1",
+        "src/css/base.css": "7deef31fc5a930bb87820de29142f6bd21eaaa4682d7ce4fb5ed92ecaed6da23",
+        "src/css/components.css": "e5557125578eaa5c2eefe65dcf80bb28c3a8c30a9b4bb82a9a330935d2066e62",
+        "src/css/effects.css": "934e4f7f761db45e00df09af9042bd728a165b5c3b5f2b0326d35d0a31ec213f",
+        "src/css/tokens.css": "dd2e0034fdd166c3ffb544dcdadd33d534df92185f62cc006be076ae85c2d260",
+        "src/js/armature.js": "84ea2ebbd947e4b9bc247cd5ba001ebf74a5d9be0d8b2fe8c09058295138577e"
+      }
+    },
+    {
+      "name": "SavvyCal",
+      "domain": "savvycal.com",
+      "previewUrl": "https://gilded-nectar-5g5j.here.now/",
+      "orig": "https://savvycal.com",
+      "theme": "light",
+      "accent": "ember",
+      "slug": "savvycal-com",
+      "localMirror": "rebuilds/savvycal-com/index.html",
+      "files": {
+        "favicon.svg": "44bf11f54007f27408a89ac5b434058e188881a976b7c97285ecf8f7569c8308",
+        "index.html": "b9a031519d27cdf7913b35b6742ec6a0e98b06b852383fbec54fd433a81d3bd6",
+        "src/css/base.css": "7deef31fc5a930bb87820de29142f6bd21eaaa4682d7ce4fb5ed92ecaed6da23",
+        "src/css/components.css": "e5557125578eaa5c2eefe65dcf80bb28c3a8c30a9b4bb82a9a330935d2066e62",
+        "src/css/effects.css": "934e4f7f761db45e00df09af9042bd728a165b5c3b5f2b0326d35d0a31ec213f",
+        "src/css/tokens.css": "dd2e0034fdd166c3ffb544dcdadd33d534df92185f62cc006be076ae85c2d260",
+        "src/js/armature.js": "84ea2ebbd947e4b9bc247cd5ba001ebf74a5d9be0d8b2fe8c09058295138577e"
+      }
+    },
+    {
+      "name": "Buttondown",
+      "domain": "buttondown.com",
+      "previewUrl": "https://marine-nirvana-k54w.here.now/",
+      "orig": "https://buttondown.com",
+      "theme": "light",
+      "accent": "tide",
+      "slug": "buttondown-com",
+      "localMirror": "rebuilds/buttondown-com/index.html",
+      "files": {
+        "favicon.svg": "44bf11f54007f27408a89ac5b434058e188881a976b7c97285ecf8f7569c8308",
+        "index.html": "54f5a7c6d75a8a3b2ffa28c2982aa7726a72d578f5f1fd87e24bd08001712792",
+        "src/css/base.css": "7deef31fc5a930bb87820de29142f6bd21eaaa4682d7ce4fb5ed92ecaed6da23",
+        "src/css/components.css": "e5557125578eaa5c2eefe65dcf80bb28c3a8c30a9b4bb82a9a330935d2066e62",
+        "src/css/effects.css": "934e4f7f761db45e00df09af9042bd728a165b5c3b5f2b0326d35d0a31ec213f",
+        "src/css/tokens.css": "dd2e0034fdd166c3ffb544dcdadd33d534df92185f62cc006be076ae85c2d260",
+        "src/js/armature.js": "84ea2ebbd947e4b9bc247cd5ba001ebf74a5d9be0d8b2fe8c09058295138577e"
+      }
+    },
+    {
+      "name": "Tinybird",
+      "domain": "tinybird.co",
+      "previewUrl": "https://whimsy-echo-j9rn.here.now/",
+      "orig": "https://tinybird.co",
+      "theme": "dark",
+      "accent": "moss",
+      "slug": "tinybird-co",
+      "localMirror": "rebuilds/tinybird-co/index.html",
+      "files": {
+        "favicon.svg": "44bf11f54007f27408a89ac5b434058e188881a976b7c97285ecf8f7569c8308",
+        "index.html": "2fa69e4408baefdaea6994c0ba3678863d14e7e1d4f015911be77bbb55280590",
+        "src/css/base.css": "7deef31fc5a930bb87820de29142f6bd21eaaa4682d7ce4fb5ed92ecaed6da23",
+        "src/css/components.css": "e5557125578eaa5c2eefe65dcf80bb28c3a8c30a9b4bb82a9a330935d2066e62",
+        "src/css/effects.css": "934e4f7f761db45e00df09af9042bd728a165b5c3b5f2b0326d35d0a31ec213f",
+        "src/css/tokens.css": "dd2e0034fdd166c3ffb544dcdadd33d534df92185f62cc006be076ae85c2d260",
+        "src/js/armature.js": "84ea2ebbd947e4b9bc247cd5ba001ebf74a5d9be0d8b2fe8c09058295138577e"
+      }
+    },
+    {
+      "name": "Bannerbear",
+      "domain": "bannerbear.com",
+      "previewUrl": "https://coral-jetty-79an.here.now/",
+      "orig": "https://bannerbear.com",
+      "theme": "light",
+      "accent": "moss",
+      "slug": "bannerbear-com",
+      "localMirror": "rebuilds/bannerbear-com/index.html",
+      "files": {
+        "favicon.svg": "44bf11f54007f27408a89ac5b434058e188881a976b7c97285ecf8f7569c8308",
+        "index.html": "de02a5e90db8b20411100d05d8343a8b06f30ce2cb35b6c06922b1f90d7382f0",
+        "src/css/base.css": "7deef31fc5a930bb87820de29142f6bd21eaaa4682d7ce4fb5ed92ecaed6da23",
+        "src/css/components.css": "e5557125578eaa5c2eefe65dcf80bb28c3a8c30a9b4bb82a9a330935d2066e62",
+        "src/css/effects.css": "934e4f7f761db45e00df09af9042bd728a165b5c3b5f2b0326d35d0a31ec213f",
+        "src/css/tokens.css": "dd2e0034fdd166c3ffb544dcdadd33d534df92185f62cc006be076ae85c2d260",
+        "src/js/armature.js": "84ea2ebbd947e4b9bc247cd5ba001ebf74a5d9be0d8b2fe8c09058295138577e"
+      }
+    }
+  ]
+}
