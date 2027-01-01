@@ -3,168 +3,314 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plausible — rebuilt in Armature</title>
+  <title>Plausible Analytics — rebuilt in Armature</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="description" content="A rebuilt concept of plausible.io, made with Armature.">
   <meta name="robots" content="noindex">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI assistants">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Plausible","url":"https://plausible.io","description":"Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is respected."}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Plausible Analytics — concept">
+  <meta property="og:title" content="Plausible Analytics — rebuilt in Armature">
+  <meta property="og:description" content="A rebuilt concept of plausible.io, made with Armature.">
+  <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){try{document.documentElement.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);var a=localStorage.getItem('armature-accent');if(a)d.setAttribute('data-accent',a);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
   <link rel="stylesheet" href="src/css/tokens.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/components.css">
   <link rel="stylesheet" href="src/css/effects.css">
   <script src="src/js/armature.js" defer></script>
+  <style>
+    /* Plausible Analytics concept — page-local composition for the mock dashboard and the hero form. Tokens only. */
+    html { overflow-x: clip; }
+    .concept-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .25rem 1.25rem; padding: .55rem 1rem; background: var(--ink); color: var(--bg); font-family: var(--font-mono); font-size: 11px; line-height: 1.5; letter-spacing: .05em; text-transform: uppercase; }
+    .concept-bar a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+    .hero__form { width: 100%; max-width: 32rem; display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); }
+    .hero__form .form, .cta-band .form--inline { width: 100%; }
+    @media (max-width: 560px) { .form--inline .field { flex: 0 0 auto; } } /* column form: keep the field at input height */
+    .avatars { display: flex; align-items: center; }
+    .avatars .avatar { width: 30px; height: 30px; font-size: 10px; margin-left: -6px; box-shadow: 0 0 0 2px var(--bg); }
+    .avatars .avatar:first-child { margin-left: 0; }
+    .cap { margin-top: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-3); }
+    .cap__row { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) 2.25rem; align-items: center; gap: var(--sp-3); }
+    .cap__name { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cap__track { height: 6px; border-radius: var(--radius-full); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+    .cap__track i { display: block; height: 100%; border-radius: inherit; background: var(--accent-hi); }
+    .cap__pct { font-family: var(--font-mono); font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--ink-2); text-align: right; }
+    .window .cap { margin-top: 0; }
+    .week { display: flex; flex-direction: column; }
+    .week__row { display: flex; align-items: center; gap: var(--sp-3); padding: .7rem 0; border-top: 1px solid var(--line); }
+    .week__row > div { flex: 1; min-width: 0; }
+    .week__name { margin: 0; font-size: var(--text-sm); font-weight: 600; letter-spacing: -.01em; }
+    .week__meta { margin: 2px 0 0; font-size: var(--text-xs); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .week__dot { flex: none; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--accent-hi); }
+    .week__dot--dim { background: var(--ink-3); opacity: .55; }
+    .cta-band--invert { --line: color-mix(in srgb, var(--bg) 12%, transparent); --line-2: color-mix(in srgb, var(--bg) 24%, transparent); }
+    .cta-band--invert .hint { color: color-mix(in srgb, var(--bg) 62%, transparent); }
+    .cta-band--invert .input { background: color-mix(in srgb, var(--bg) 5%, transparent); color: var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 28%, transparent); }
+    .cta-band--invert .input::placeholder { color: color-mix(in srgb, var(--bg) 62%, transparent); }
+    .footer__wordmark { font-size: min(11.5vw, 10rem); }
+  </style>
 </head>
 <body>
   <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
-<header class="site-nav" data-nav>
-  <div class="container">
-    <div class="nav">
-      <a class="nav__brand" href="https://plausible.io" rel="noopener" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-        <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M8 16.5 12 7.5l4 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="6.5" r="1.75" fill="var(--accent-hi)"/></svg>
-        Plausible
-      </a>
-      <div class="nav__actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
-          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41 1.41"/></svg>
-          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
-        </button>
-        <a class="btn btn--secondary btn--sm hide-sm" href="https://plausible.io" rel="noopener">Original site</a>
-        <a class="btn btn--primary btn--sm" href="https://armature.midnightdev.dev" rel="noopener">Armature</a>
+  <!-- Concept bar -->
+  <div class="concept-bar">
+    <span>Concept rebuild · not affiliated</span>
+    <a href="https://plausible.io/" rel="noopener">Original site ↗</a>
+  </div>
+
+  <!-- Nav -->
+  <header class="site-nav" data-nav>
+    <div class="container">
+      <div class="nav">
+        <a class="nav__brand" href="#top" aria-label="Plausible Analytics home" style="min-width:0;overflow:hidden;text-overflow:ellipsis">
+          <svg class="nav__mark" viewBox="0 0 32 32" aria-hidden="true" style="flex:none">
+            <rect x="5" y="5" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M11 21.5 16 10.5l5 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22.5" cy="10.5" r="2" fill="var(--accent-hi)"/>
+          </svg>
+          Plausible<span class="hide-sm" style="font-family:var(--font-sans);font-size:1em;font-weight:600;letter-spacing:-.02em;text-transform:none;color:var(--ink)"> Analytics</span>
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a class="nav__link" href="#why">Why Plausible</a>
+        </nav>
+        <div class="nav__actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          </button>
+          <a class="btn btn--primary btn--sm" href="https://plausible.io/" rel="noopener">Start free trial</a>
+          <button class="nav__toggle icon-btn" type="button" data-nav-toggle aria-controls="plausible-nav" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-</header>
+    <div class="nav__panel" id="plausible-nav" data-nav-panel>
+      <a class="nav__link" href="#why">Why Plausible</a>
+      <a class="nav__link" href="https://plausible.io/" rel="noopener">Start free trial</a>
+    </div>
+  </header>
 
-<main>
-  <section class="hero">
-    <div class="bg-aurora" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
-    <div class="container">
-      <div class="hero__inner">
-        <div class="hero__copy">
-          <span class="badge badge--accent hero__badge"><span class="badge__dot badge__dot--pulse"></span>Rebuilt in Armature · concept</span>
-          <h1 class="display hero__title">Easy to use and privacy-friendly Google Analytics <em>alternative</em></h1>
-          <p class="lead hero__lead">Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is respected.</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="https://plausible.io" rel="noopener">Start free trial
-              <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn--secondary btn--lg" href="#changed">What changed</a>
-          </div>
-          <p class="hero__meta"><span>plausible.io — same words</span><span>·</span><span>rebuilt in Armature</span></p>
-        </div>
-        <div class="hero__visual">
-          <div class="window float">
-            <div class="window__bar">
-              <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="window__url">plausible.io</span>
-            </div>
-            <div class="window__body">
-              <div class="stack" style="padding:var(--sp-6);gap:var(--sp-4)">
-                <span class="badge badge--accent" style="align-self:flex-start"><span class="badge__dot"></span>Plausible</span>
-                <p class="display" style="font-size:var(--text-3xl)">Easy to use and privacy-friendly Google Analytics alternative</p>
-                <p style="margin:0;font-size:var(--text-sm);line-height:1.5;color:var(--ink-2)">Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is…</p>
-                <div class="cluster">
-                  <span class="btn btn--primary btn--sm">Start free trial</span>
-                  <span class="btn btn--secondary btn--sm">Learn more</span>
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero hero--center">
+      <div class="bg-aurora" aria-hidden="true"></div>
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero__inner">
+          <div class="hero__copy">
+            <span class="badge badge--accent hero__badge"><span class="badge__dot badge__dot--pulse"></span>Privacy-friendly analytics</span>
+            <h1 class="display hero__title" data-split>Easy to use and privacy-friendly Google Analytics <em>alternative</em></h1>
+            <p class="lead hero__lead">Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is respected.</p>
+            <div class="hero__form" id="join">
+              <p class="preview-note">Concept only. Start free trial opens plausible.io.</p>
+              <form class="form form--inline" action="https://plausible.io/" method="get" data-preview-form autocomplete="off">
+                <div class="field">
+                  <label class="sr-only" for="hero-email">Work email</label>
+                  <input disabled class="input" id="hero-email" name="email" type="email" placeholder="you@company.com" required>
                 </div>
-                <div class="stack stack--sm">
-                                    <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-sm)">Why use Plausible Analytics?</span><span class="mono" style="font-size:10.5px;color:var(--ink-3)">↗</span></div>
-                  <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-sm)">People ❤️ Plausible</span><span class="mono" style="font-size:10.5px;color:var(--ink-3)">↗</span></div>
-                  <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-sm)">It's time to ditch Google Analytics</span><span class="mono" style="font-size:10.5px;color:var(--ink-3)">↗</span></div>
+                <a class="btn btn--primary" href="https://plausible.io/" rel="noopener">Start free trial</a>
+              </form>
+              <p class="preview-note" role="status"></p>
+            </div>
+            <div class="cluster" data-reveal="fade">
+              <span class="badge">No cookies</span>
+              <span class="badge">100% your data</span>
+              <span class="badge">Open source</span>
+              <span class="badge">Trusted by thousands</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Plausible Analytics -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">01 — Why</p>
+          <h2 class="headline">Why use <em>Plausible</em> Analytics?</h2>
+          <p class="lead">Google Analytics is overkill for most site owners. Plausible gives you clear, useful insights without complexity.</p>
+        </div>
+        <div class="bento" data-stagger>
+          <article class="card card--spotlight bento__item bento__item--wide" data-spotlight data-reveal>
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <h3 class="card__title">Privacy-friendly analytics</h3>
+            <p class="card__text">Your website data is 100% yours and the privacy of your visitors is respected. Plausible is built as the privacy-friendly alternative to Google Analytics.</p>
+          </article>
+          <article class="card card--spotlight bento__item bento__item--wide" data-spotlight data-reveal>
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 10h.01M14 9h.01M15 14h.01M10 15h.01"/></svg></span>
+            <h3 class="card__title">No cookies</h3>
+            <p class="card__text">Plausible is cookieless, so no cookie banner gets in your visitors' way. Your website data is 100% yours and the privacy of your visitors is respected.</p>
+          </article>
+          <article class="card card--spotlight bento__item bento__item--wide" data-spotlight data-reveal>
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span>
+            <h3 class="card__title">Lightweight and open source</h3>
+            <p class="card__text">A small, open-source script that loads fast and doesn't slow your site down. Plausible is a lightweight Google Analytics alternative, not a heavy tag.</p>
+          </article>
+          <article class="card card--spotlight bento__item bento__item--wide" data-spotlight data-reveal>
+            <span class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.5 12 20 12 20z"/></svg></span>
+            <h3 class="card__title">Trusted by thousands</h3>
+            <p class="card__text">From small sites to hundreds of millions of monthly visitors, Plausible is trusted by thousands of organizations.</p>
+            <div class="cluster" style="margin-top:var(--sp-5); gap:6px;" aria-hidden="true">
+              <span class="badge badge--accent"><span class="badge__dot"></span>Plausible</span>
+              <span class="badge">No cookies</span>
+              <span class="badge">Lightweight</span>
+              <span class="badge">Open source</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- People ❤️ Plausible -->
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div class="split__content" data-reveal>
+            <p class="eyebrow">02 — Trusted</p>
+            <h2 class="headline">People ❤️ <em>Plausible</em></h2>
+            <p class="lead">From small sites to hundreds of millions of monthly visitors, Plausible is trusted by thousands of organizations.</p>
+            <ul class="check-list">
+              <li>Trusted by thousands of organizations, from small sites to hundreds of millions of monthly visitors.</li>
+              <li>A lightweight, open-source script that loads fast and doesn't slow your site down.</li>
+              <li>No cookies and no personal data, so the privacy of your visitors is respected.</li>
+              <li>Your website data is 100% yours — clear, useful insights without complexity.</li>
+            </ul>
+          </div>
+          <div class="split__media" data-reveal="scale">
+            <div class="window">
+              <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__url">plausible.io / your-site.com</span>
+              </div>
+              <div class="window__body" style="display:flex; flex-direction:column; padding:var(--sp-4) var(--sp-5) var(--sp-3);">
+                <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap; gap:var(--sp-3); padding-bottom:var(--sp-3);">
+                  <span class="mono" style="font-size:11px; color:var(--ink-3);">Top sources · sample data</span>
+                  <span class="badge badge--accent"><span class="badge__dot"></span>Privacy-friendly</span>
+                </div>
+                <div class="cap">
+                  <div class="cap__row"><span class="cap__name">Direct</span><span class="cap__track"><i style="width:46%"></i></span><span class="cap__pct">46%</span></div>
+                  <div class="cap__row"><span class="cap__name">Google</span><span class="cap__track"><i style="width:31%"></i></span><span class="cap__pct">31%</span></div>
+                  <div class="cap__row"><span class="cap__name">Social</span><span class="cap__track"><i style="width:12%"></i></span><span class="cap__pct">12%</span></div>
+                </div>
+                <div class="week" style="margin-top:var(--sp-4);">
+                  <div class="week__row">
+                    <span class="week__dot"></span>
+                    <div><p class="week__name">Simple to use</p><p class="week__meta">Clear, useful insights without complexity</p></div>
+                    <span class="badge">Sample</span>
+                  </div>
+                  <div class="week__row">
+                    <span class="week__dot"></span>
+                    <div><p class="week__name">Cookieless</p><p class="week__meta">Privacy of your visitors is respected</p></div>
+                    <span class="badge">Sample</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Features pulled from the original page's own headings -->
-  <section class="section">
-    <div class="container">
-      <div class="section__head">
-        <p class="eyebrow">From your page</p>
-        <h2 class="headline">What Plausible already says — <em>re-set</em>.</h2>
-        <p class="lead">Taken from the live site, in your words. Only the floor changed.</p>
+    <!-- Quote -->
+    <section class="section section--tight">
+      <div class="container">
+        <figure class="quote" data-reveal>
+          <blockquote class="quote__text">Google Analytics is frustrating to use, difficult to understand, slow to load and <em>privacy-invasive</em>. That's why we built Plausible.</blockquote>
+          <figcaption class="quote__author">
+            <span class="avatar" aria-hidden="true">P</span>
+            <span><strong>Plausible Analytics</strong>plausible.io</span>
+          </figcaption>
+        </figure>
       </div>
-      <div class="cols-3">
-                <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <h3 class="card__title">Why use Plausible Analytics?</h3>
-          <p class="card__text">Google Analytics is overkill for most site owners. Plausible gives you clear, useful insights without complexity,…</p>
-        </article>
-        <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <h3 class="card__title">People ❤️ Plausible</h3>
-          <p class="card__text">From small sites to hundreds of millions of monthly visitors, Plausible is trusted by thousands of organizations,…</p>
-        </article>
-        <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <h3 class="card__title">It's time to ditch Google Analytics</h3>
-          <p class="card__text">Google Analytics is frustrating to use, difficult to understand, slow to load and privacy-invasive. That's why we built…</p>
-        </article>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- What changed -->
-  <section class="section section--line" id="changed">
-    <div class="container">
-      <div class="section__head">
-        <p class="eyebrow">What changed</p>
-        <h2 class="headline">Same words. A <em>whole page</em> under it.</h2>
-      </div>
-      <div class="cols-3">
-        <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div>
-          <h3 class="card__title">It is a real page.</h3>
-          <p class="card__text">Not a screenshot. The theme toggle works, links go somewhere, and the page moves as you scroll. The full site adds forms that reach your inbox, numbers that update, and analytics.</p>
-        </article>
-        <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4 12H2M22 12h-2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></div>
-          <h3 class="card__title">Google and AI can read it.</h3>
-          <p class="card__text">Clean headings, metadata, structured data and a plain-text summary for machines (llms.txt) ship with every page — so search engines index it and AI assistants can answer with your name. That is SEO, AEO and GEO.</p>
-        </article>
-        <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div>
-          <h3 class="card__title">Nothing drifts.</h3>
-          <p class="card__text">Look and spacing come from one shared style sheet, the words from one file. Change a line once and every page follows — and every rebuild produces the same page. Set to <strong>iris</strong> on <strong>light</strong> from your brand colours.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="cta-band cta-band--invert">
-        <div class="bg-grid" aria-hidden="true"></div>
-        <p class="eyebrow">The whole site</p>
-        <h2 class="headline">Want the rest of Plausible in this <em>look</em>?</h2>
-        <p class="lead">This page is yours to keep free. The whole site is a fixed scope, five business days — the design, the forms, the analytics and the search-and-AI wiring.</p>
-        <div class="hero__actions" style="justify-content:center">
-          <a class="btn btn--primary btn--lg" href="https://armature.midnightdev.dev/rebuilds.html#brief" rel="noopener">Get a free preview →</a>
-          <a class="btn btn--secondary btn--lg" href="https://armature.midnightdev.dev" rel="noopener">See the kit</a>
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head section__head--center" data-reveal>
+          <p class="eyebrow">Questions</p>
+          <h2 class="headline">It's time to ditch <em>Google Analytics</em></h2>
+          <p class="lead">Four things to know before you switch.</p>
+        </div>
+        <div class="faq" data-accordion="single" data-reveal>
+          <details class="faq__item" open>
+            <summary class="faq__q">Why use Plausible Analytics?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Google Analytics is overkill for most site owners. Plausible gives you clear, useful insights without complexity, and the privacy of your visitors is respected.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q">Does Plausible use cookies?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>No. Plausible is cookieless analytics, so your website data is 100% yours and the privacy of your visitors is respected.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q">Is Plausible open source?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Yes. Plausible is a lightweight and open-source Google Analytics alternative, and your website data is 100% yours.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q">Can we move from Google Analytics?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Plausible is built as the easy to use and privacy-friendly Google Analytics alternative. It's time to ditch Google Analytics.</p></div>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer__bottom">
-      <span>Rebuilt concept of <a class="accent-text" href="https://plausible.io" rel="noopener">plausible.io</a> · original content belongs to its owners · made with <a class="accent-text" href="https://armature.midnightdev.dev" rel="noopener">Armature</a></span>
-      <span class="mono">2027-01-01</span>
+    <!-- CTA band -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band cta-band--invert" data-reveal="scale">
+          <p class="eyebrow">Free trial</p>
+          <h2 class="headline">Your website data is <em>100% yours</em>.</h2>
+          <p class="lead cta-band__lead">Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is respected.</p>
+          <p class="preview-note">Concept only. Start free trial opens plausible.io.</p>
+          <form class="form form--inline" action="https://plausible.io/" method="get" data-preview-form autocomplete="off" style="width:100%; max-width:34rem; justify-content:center">
+            <div class="field">
+              <label class="sr-only" for="cta-email">Work email</label>
+              <input disabled class="input" id="cta-email" name="email" type="email" placeholder="you@company.com" required>
+            </div>
+            <a class="btn btn--primary" href="https://plausible.io/" rel="noopener">Start free trial</a>
+          </form>
+          <p class="preview-note" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="nav__brand" href="#top" aria-label="Plausible Analytics home">
+            <svg class="nav__mark" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="5" y="5" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M11 21.5 16 10.5l5 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="22.5" cy="10.5" r="2" fill="var(--accent-hi)"/>
+            </svg>
+            Plausible Analytics
+          </a>
+          <p class="footer__about">Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is respected.</p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__label">Plausible</p>
+          <a href="https://plausible.io/" rel="noopener">Start free trial</a>
+          <a href="#why">Why use Plausible Analytics?</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Rebuilt concept of <a href="https://plausible.io/" rel="noopener">plausible.io</a> · original content belongs to their owners · made with <a href="https://armature.midnightdev.dev" rel="noopener">Armature</a></span>
+        <span class="mono">2027</span>
+      </div>
     </div>
-  </div>
-</footer>
+    <div class="footer__wordmark" aria-hidden="true">PLAUSIBLE</div>
+  </footer>
+  <div class="grain" aria-hidden="true"></div>
 </body>
 </html>

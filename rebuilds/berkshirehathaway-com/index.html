@@ -3,78 +3,256 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Berkshire Hathaway Inc. — rebuilt in Armature</title>
+  <title>Berkshire Hathaway — rebuilt in Armature</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Berkshire Hathaway Inc. — 3555 Farnam Street, Omaha, NE 68131. Annual &amp; interim reports, shareholder letters, news releases and operating companies, rebuilt in Armature.">
+  <meta name="description" content="A rebuilt concept of berkshirehathaway.com, made with Armature.">
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://www.berkshirehathaway.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Berkshire Hathaway — rebuilt in Armature">
+  <meta property="og:description" content="A rebuilt concept of berkshirehathaway.com, made with Armature.">
+  <meta property="og:url" content="https://www.berkshirehathaway.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){try{document.documentElement.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);var a=localStorage.getItem('armature-accent');if(a)d.setAttribute('data-accent',a);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
   <link rel="stylesheet" href="src/css/tokens.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/components.css">
   <link rel="stylesheet" href="src/css/effects.css">
-  <style>@media (max-width: 600px) { .brand-suffix { display: none; } }</style>
   <script src="src/js/armature.js" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Berkshire Hathaway Inc.","address":{"@type":"PostalAddress","streetAddress":"3555 Farnam Street","addressLocality":"Omaha","addressRegion":"NE","postalCode":"68131","addressCountry":"US"},"url":"https://www.berkshirehathaway.com/","subOrganization":[{"@type":"Organization","name":"GEICO"},{"@type":"Organization","name":"BNSF"},{"@type":"Organization","name":"Berkshire Hathaway Energy"}]}</script>
-</head>
-<body>
-  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  <style>
+    /* Concept notice bar above the nav. */
+    .concept-bar { background: var(--surface-2); border-bottom: 1px solid var(--line); }
+    .concept-bar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--sp-1) var(--sp-4);
+      padding-block: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .concept-bar a { color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+    .concept-bar a:hover { color: var(--accent-text); }
 
+    /* Footer wordmark: hold the two-word name on one line. */
+    .footer__wordmark { font-size: clamp(2rem, 8.4vw, 8.5rem); }
+
+    /* Project cards: pin the role line to the bottom of each card. */
+    .proj { display: flex; flex-direction: column; gap: var(--sp-2); }
+    .proj .card__meta { margin-top: auto; padding-top: var(--sp-4); }
+
+    /* Essay rows: hairline list, quiet hover. */
+    .essays { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .essays li { border-bottom: 1px solid var(--line); }
+    .essay {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--sp-2) var(--sp-6);
+      align-items: baseline;
+      padding: var(--sp-5) var(--sp-2);
+      text-decoration: none;
+      color: inherit;
+      transition: background var(--dur-2) var(--ease-out);
+    }
+    a.essay:hover { background: var(--overlay); }
+    .essay__title {
+      font-size: clamp(1.0625rem, 1.7vw, 1.3125rem);
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--ink);
+      transition: color var(--dur-2) var(--ease-out);
+    }
+    a.essay:hover .essay__title { color: var(--accent-text); }
+    .essay__date {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--ink-3);
+      white-space: nowrap;
+      transition: color var(--dur-2) var(--ease-out);
+    }
+    a.essay:hover .essay__date { color: var(--ink-2); }
+    .essay__sum {
+      grid-column: 1 / -1;
+      color: var(--ink-2);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+    @media (max-width: 560px) {
+      .essay { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+
+<!-- ============================================================
+     Concept notice bar
+     ============================================================ -->
+<div class="concept-bar">
+  <div class="container concept-bar__inner">
+    <span>Concept rebuild · not affiliated</span>
+    <a href="https://www.berkshirehathaway.com/" rel="noopener">Original site ↗</a>
+  </div>
+</div>
+
+<!-- ============================================================
+     Nav
+     ============================================================ -->
 <header class="site-nav" data-nav>
   <div class="container">
     <div class="nav">
-      <a class="nav__brand" href="https://www.berkshirehathaway.com/" rel="noopener" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-        <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M9 7.5v9h3.4a2.3 2.3 0 0 0 0-4.5H9m3.4 0a2.3 2.3 0 0 0 0-4.5H9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Berkshire Hathaway<span class="brand-suffix"> Inc.</span>
+      <a class="nav__brand" href="#top" aria-label="Berkshire Hathaway, home">
+        <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.75"/>
+          <circle cx="12" cy="12" r="3" fill="var(--accent-hi)"/>
+        </svg>
+        Berkshire Hathaway
       </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="#links">Every link</a>
+        <a class="nav__link" href="#documents">Documents</a>
+        <a class="nav__link" href="#updates">Updates</a>
+      </nav>
       <div class="nav__actions">
         <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
-          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41 1.41"/></svg>
-          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
         </button>
-        <a class="btn btn--secondary btn--sm hide-sm" href="https://www.berkshirehathaway.com/" rel="noopener">Original site</a>
-        <a class="btn btn--primary btn--sm hide-sm" href="https://www.berkshirehathaway.com/reports.html" rel="noopener">Annual reports</a>
+        <a class="btn btn--primary btn--sm hide-sm" href="https://www.berkshirehathaway.com/reports.html" rel="noopener">Annual &amp; Interim Reports</a>
+        <button class="nav__toggle icon-btn" type="button" data-nav-toggle aria-controls="nav-panel" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       </div>
+    </div>
+  </div>
+  <div class="nav__panel" id="nav-panel" data-nav-panel>
+    <a class="nav__link" href="#links">Every link</a>
+    <a class="nav__link" href="#documents">Documents</a>
+    <a class="nav__link" href="#updates">Updates</a>
+    <div class="btn-group" style="margin-top:var(--sp-4)">
+      <a class="btn btn--primary btn--block" href="https://www.berkshirehathaway.com/reports.html" rel="noopener">Annual &amp; Interim Reports</a>
+      <a class="btn btn--ghost btn--block" href="https://www.berkshirehathaway.com/letters/letters.html" rel="noopener">Shareholder letters</a>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
+
+  <!-- ============================================================
+       Hero
+       ============================================================ -->
   <section class="hero">
     <div class="bg-grid" aria-hidden="true"></div>
     <div class="container">
-      <div class="hero__inner">
+      <div class="hero__inner" style="grid-template-columns:minmax(0,1fr); max-width:56rem;">
         <div class="hero__copy">
-          <span class="badge badge--accent hero__badge"><span class="badge__dot"></span>Official Home Page · Omaha, Nebraska</span>
-          <h1 class="display hero__title">Berkshire <em>Hathaway</em></h1>
+          <p class="eyebrow">Berkshire Hathaway Inc. — Official Home Page</p>
+          <h1 class="display hero__title" data-split>Berkshire <em>Hathaway</em></h1>
           <p class="lead hero__lead">3555 Farnam Street, Omaha, NE 68131 — annual reports, shareholder letters, news releases and every operating company, in one place.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="https://www.berkshirehathaway.com/reports.html" rel="noopener">Annual &amp; Interim Reports
-              <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            <a class="btn btn--primary btn--lg" href="https://www.berkshirehathaway.com/reports.html" rel="noopener">Annual &amp; Interim Reports<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn btn--secondary btn--lg" href="https://www.berkshirehathaway.com/letters/letters.html" rel="noopener">Shareholder letters</a>
           </div>
-          <p class="hero__meta"><span>berkshirehathaway.com</span><span>·</span><span>same words</span><span>·</span><span>rebuilt in Armature</span></p>
+          <p class="hero__meta"><span>Omaha, Nebraska</span><span>·</span><span>Official Home Page</span><span>·</span><span>Concept rebuild — not affiliated</span></p>
         </div>
-        <div class="hero__visual">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Stats
+       ============================================================ -->
+  <section class="section section--tight section--top">
+    <div class="container">
+      <div class="stats" data-stagger>
+        <div class="stat" data-reveal>
+          <p class="stat__value">1977</p>
+          <p class="stat__label">First letter in the shareholder archive</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__value" data-count="70">70</p>
+          <p class="stat__label">Operating companies in the original directory</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__value" data-count="16">16</p>
+          <p class="stat__label">Documents linked from the home page</p>
+        </div>
+        <div class="stat" data-reveal>
+          <p class="stat__value">24/7</p>
+          <p class="stat__label">GEICO quote line — “24 hours a day”, their words</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       01 — On the home page
+       ============================================================ -->
+  <section class="section" id="updates">
+    <div class="container">
+      <div class="split">
+        <div class="split__content">
+          <p class="eyebrow">01 — On the home page</p>
+          <h2 class="headline">What the page is <em>showing now</em>.</h2>
+          <p class="body">The original home page is one column of links. Each one carries its own date: Annual &amp; Interim Reports, the annual meeting information, the news releases, and the two shareholder letter archives.</p>
+          <p class="body">Nothing is renamed here. The titles, the dates and the address are Berkshire's own; the floor underneath is Armature.</p>
+          <p class="eyebrow" style="margin-top:var(--sp-2)">What the home page links to</p>
+          <ul class="check-list">
+            <li>Annual &amp; Interim Reports</li>
+            <li>Warren Buffett's and Greg Abel's letters to Berkshire Shareholders</li>
+            <li>Annual Meeting Information and News Releases from Berkshire Hathaway</li>
+            <li>Link to SEC Filings, Corporate Governance and Common Stock Information</li>
+            <li>Links to Berkshire Operating Companies and Sustainability</li>
+          </ul>
+        </div>
+        <div class="split__media" data-reveal>
           <div class="window float">
             <div class="window__bar">
               <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="window__url">berkshirehathaway.com / updates</span>
+              <span class="window__url">berkshirehathaway.com</span>
             </div>
-            <div class="window__body">
-              <div class="stack" style="padding:var(--sp-6);gap:var(--sp-4)">
-                <span class="badge badge--accent" style="align-self:flex-start"><span class="badge__dot badge__dot--pulse"></span>Updated this year</span>
-                <div class="stack stack--sm">
-                  <a href="https://www.berkshirehathaway.com/reports.html" rel="noopener" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-base)">Annual &amp; Interim Reports</span><span class="mono" style="font-size:10.5px;color:var(--ink-3);white-space:nowrap">Nov 7, 2026</span></a>
-                  <a href="https://www.berkshirehathaway.com/sharehold.html" rel="noopener" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-base)">Annual Meeting Information</span><span class="mono" style="font-size:10.5px;color:var(--ink-3);white-space:nowrap">Dec 4, 2026</span></a>
-                  <a href="https://www.berkshirehathaway.com/news/2026news.html" rel="noopener" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-base)">News Releases from Berkshire Hathaway</span><span class="mono" style="font-size:10.5px;color:var(--ink-3);white-space:nowrap">Dec 1, 2026</span></a>
-                  <a href="https://www.berkshirehathaway.com/letters/gealetters.html" rel="noopener" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-base)">Greg Abel's Letters to Berkshire Shareholders</span><span class="mono" style="font-size:10.5px;color:var(--ink-3);white-space:nowrap">Feb 28, 2026</span></a>
-                  <a href="https://www.berkshirehathaway.com/letters/letters.html" rel="noopener" style="text-decoration:none;color:inherit;display:flex;justify-content:space-between;gap:12px;align-items:baseline"><span style="font-weight:600;font-size:var(--text-base)">Warren Buffett's Letters to Berkshire Shareholders</span><span class="mono" style="font-size:10.5px;color:var(--ink-3);white-space:nowrap">Feb 22, 2025</span></a>
+            <div class="window__body" style="padding:var(--sp-6);">
+              <div class="stack">
+                <div class="cluster" style="justify-content:space-between;">
+                  <p class="eyebrow" style="margin:0;">At a glance</p>
+                  <span class="badge badge--accent"><span class="badge__dot badge__dot--pulse"></span>Official Home Page</span>
                 </div>
+                <div>
+                  <hr class="rule">
+                  <div class="cluster" style="justify-content:space-between; gap:var(--sp-4); padding-block:var(--sp-2);">
+                    <span class="mono caption">Company</span>
+                    <span class="mono dim">Berkshire Hathaway Inc.</span>
+                  </div>
+                  <hr class="rule">
+                  <div class="cluster" style="justify-content:space-between; gap:var(--sp-4); padding-block:var(--sp-2);">
+                    <span class="mono caption">Address</span>
+                    <span class="mono dim">Omaha, NE 68131</span>
+                  </div>
+                  <hr class="rule">
+                  <div class="cluster" style="justify-content:space-between; gap:var(--sp-4); padding-block:var(--sp-2);">
+                    <span class="mono caption">Documents linked</span>
+                    <span class="mono dim">Sixteen</span>
+                  </div>
+                  <hr class="rule">
+                  <div class="cluster" style="justify-content:space-between; gap:var(--sp-4); padding-block:var(--sp-2);">
+                    <span class="mono caption">Operating companies</span>
+                    <span class="mono dim">Seventy</span>
+                  </div>
+                  <hr class="rule">
+                  <div class="cluster" style="justify-content:space-between; gap:var(--sp-4); padding-block:var(--sp-2);">
+                    <span class="mono caption">First letter</span>
+                    <span class="mono dim">1977</span>
+                  </div>
+                  <hr class="rule">
+                </div>
+                <p class="caption">3555 Farnam Street, Omaha, NE 68131 — the Official Home Page.</p>
               </div>
             </div>
           </div>
@@ -83,182 +261,151 @@
     </div>
   </section>
 
-  <section class="section section--line">
-    <div class="container">
-      <div class="stats" data-stagger>
-        <div class="stat" data-reveal><p class="stat__value">1977</p><p class="stat__label">First letter in the shareholder archive</p></div>
-        <div class="stat" data-reveal><p class="stat__value" data-count="70">70</p><p class="stat__label">Operating companies in the original directory</p></div>
-        <div class="stat" data-reveal><p class="stat__value">24/7</p><p class="stat__label">GEICO quote line — “24 hours a day”, their words</p></div>
-        <div class="stat" data-reveal><p class="stat__value" data-count="16">16</p><p class="stat__label">Documents linked from the original home page</p></div>
-      </div>
-    </div>
-  </section>
-
+  <!-- ============================================================
+       02 — Documents
+       ============================================================ -->
   <section class="section section--line" id="documents">
     <div class="container">
-      <div class="section__head" data-reveal>
-        <p class="eyebrow">The documents</p>
-        <h2 class="headline">Every link on the old page, <em>one screen</em>.</h2>
-        <p class="lead">Sixteen documents in their own words, with the “Updated” dates their page shows. Nothing renamed, nothing invented.</p>
+      <div class="section__head">
+        <p class="eyebrow">02 — Documents</p>
+        <h2 class="headline">The documents people <em>come for</em>.</h2>
+        <p class="lead">Three of the sixteen documents linked from the home page: the reports, and the two shareholder letter archives.</p>
       </div>
-      <div class="cols-2" data-stagger>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/reports.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Annual &amp; Interim Reports</h3>
-            <p class="card__meta">Updated November 7, 2026</p>
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/sharehold.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Annual Meeting Information</h3>
-            <p class="card__meta">Updated December 4, 2026</p>
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/news/2026news.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">News Releases from Berkshire Hathaway</h3>
-            <p class="card__meta">Updated December 1, 2026</p>
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/letters/gealetters.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Greg Abel's Letters to Berkshire Shareholders</h3>
-            <p class="card__meta">Updated February 28, 2026</p>
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/letters/letters.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Warren Buffett's Letters to Berkshire Shareholders</h3>
-            <p class="card__meta">Updated February 22, 2025</p>
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/dec0126.pdf" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Announcement of the Passing of Warren Buffett, and a Tribute from Greg Abel</h3>
-            
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/message.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">A Message from Warren Buffett</h3>
-            <p class="card__meta">Archived</p>
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="http://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&match=&CIK=&filenum=&State=&Country=&SIC=&owner=exclude&Find=Find+Companies&action=getcompany" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Link to SEC Filings</h3>
-            
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/subs/sublinks.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Links to Berkshire Operating Companies</h3>
-            
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/bhenergy/bhenergypresentations.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Berkshire Hathaway Energy Investor Presentations</h3>
-            
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/govern/govern.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Corporate Governance</h3>
-            
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/SpecialLetters/WEBCTMLtr.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Berkshire's 50th Anniversary Letters from Warren Buffett &amp; Charlie Munger: Past, Present and Future</h3>
-            
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/brkshareholderinfo/brkshareholderinfo.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Common Stock Information</h3>
-            
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/wesco/WescoHome.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Charlie Munger's Letters to Wesco Shareholders</h3>
-            
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/sustainability/sustainabilityintro.html" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Sustainability</h3>
-            
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
-          <a class="card card--spotlight" data-spotlight href="https://www.berkshirehathaway.com/webfraud.pdf" rel="noopener" style="text-decoration:none;color:inherit">
-            <h3 class="card__title">Fraudulent Claims Regarding Warren Buffett's Endorsements of Investment Products and Political Candidates</h3>
-            
-            <p class="card__text" style="margin-top:auto;color:var(--accent-text);font-size:var(--text-sm)">Open ↗</p>
-          </a>
+      <div class="cols-3" data-stagger>
+        <article class="card card--spotlight proj" data-spotlight data-reveal>
+          <p class="eyebrow">Updated November 7, 2026</p>
+          <h3 class="card__title">Annual &amp; Interim Reports</h3>
+          <p class="card__text">The annual report and the interim reports, as the home page lists them.</p>
+          <p class="card__meta">reports.html</p>
+        </article>
+        <article class="card card--spotlight proj" data-spotlight data-reveal>
+          <p class="eyebrow">Updated February 22, 2025</p>
+          <h3 class="card__title">Warren Buffett's Letters to Berkshire Shareholders</h3>
+          <p class="card__text">The letters archive, beginning with 1977 and running to the most recent letter.</p>
+          <p class="card__meta">letters/letters.html</p>
+        </article>
+        <article class="card card--spotlight proj" data-spotlight data-reveal>
+          <p class="eyebrow">Updated February 28, 2026</p>
+          <h3 class="card__title">Greg Abel's Letters to Berkshire Shareholders</h3>
+          <p class="card__text">Greg Abel's letters, kept in their own archive alongside Warren Buffett's.</p>
+          <p class="card__meta">letters/gealetters.html</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section section--line" id="companies">
+  <!-- ============================================================
+       03 — Every link
+       ============================================================ -->
+  <section class="section" id="links">
     <div class="container">
-      <div class="section__head" data-reveal>
-        <p class="eyebrow">The companies</p>
-        <h2 class="headline">Seventy businesses, <em>one directory</em>.</h2>
-        <p class="lead">Selected from “Links to Berkshire Operating Companies”, as the original page lists them.</p>
+      <div class="section__head">
+        <p class="eyebrow">03 — Every link</p>
+        <h2 class="headline">The rest of the <em>home page</em>.</h2>
+        <p class="lead">Four more of the sixteen documents, with the “Updated” dates the home page shows.</p>
       </div>
-      <div class="chips" data-reveal>
-          <a class="chip" href="http://www.geico.com/" rel="noopener" style="text-decoration:none">GEICO Auto Insurance</a>
-          <a class="chip" href="http://www.bnsf.com/" rel="noopener" style="text-decoration:none">BNSF</a>
-          <a class="chip" href="http://www.berkshirehathawayenergyco.com/" rel="noopener" style="text-decoration:none">Berkshire Hathaway Energy Company</a>
-          <a class="chip" href="http://www.dairyqueen.com/" rel="noopener" style="text-decoration:none">International Dairy Queen, Inc.</a>
-          <a class="chip" href="https://www.duracell.com/en-us/" rel="noopener" style="text-decoration:none">Duracell</a>
-          <a class="chip" href="https://pilotflyingj.com/" rel="noopener" style="text-decoration:none">Pilot Travel Centers</a>
-          <a class="chip" href="http://www.netjets.com/" rel="noopener" style="text-decoration:none">NetJets</a>
-          <a class="chip" href="http://www.sees.com/" rel="noopener" style="text-decoration:none">See's Candies</a>
-          <a class="chip" href="http://www.brooksrunning.com/" rel="noopener" style="text-decoration:none">Brooks</a>
-          <a class="chip" href="http://www.benjaminmoore.com/" rel="noopener" style="text-decoration:none">Benjamin Moore &amp; Co.</a>
-          <a class="chip" href="http://www.claytonhomes.com/" rel="noopener" style="text-decoration:none">Clayton Homes</a>
-          <a class="chip" href="https://www.berkshirehathaway.com/fruit.html" rel="noopener" style="text-decoration:none">Fruit of the Loom Companies</a>
-          <a class="chip" href="http://www.helzberg.com/" rel="noopener" style="text-decoration:none">Helzberg Diamonds</a>
-          <a class="chip" href="http://www.marmon.com/" rel="noopener" style="text-decoration:none">Marmon Holdings, Inc.</a>
-          <a class="chip" href="http://www.mclaneco.com/" rel="noopener" style="text-decoration:none">McLane Company</a>
-          <a class="chip" href="http://www.precast.com/" rel="noopener" style="text-decoration:none">Precision Castparts Corp.</a>
-          <a class="chip" href="http://www.shawinc.com/" rel="noopener" style="text-decoration:none">Shaw Industries</a>
-          <a class="chip" href="http://www.brick.com/" rel="noopener" style="text-decoration:none">Acme Brick Company</a>
-          <a class="chip" href="http://www.borsheims.com/" rel="noopener" style="text-decoration:none">Borsheims Fine Jewelry</a>
-          <a class="chip" href="http://www.flightsafety.com/" rel="noopener" style="text-decoration:none">FlightSafety</a>
-          <a class="chip" href="http://www.forestriverinc.com/" rel="noopener" style="text-decoration:none">Forest River</a>
-          <a class="chip" href="https://www.wwafcosteel.com/" rel="noopener" style="text-decoration:none">W&amp;W/AFCO Steel</a>
-          <a class="chip" href="http://www.orientaltrading.com/" rel="noopener" style="text-decoration:none">Oriental Trading Company</a>
-          <a class="chip" href="http://www.jordans.com/" rel="noopener" style="text-decoration:none">Jordan's Furniture</a>
-      </div>
-      <p style="margin-top:var(--sp-5)"><a class="btn btn--secondary btn--sm" href="https://www.berkshirehathaway.com/subs/sublinks.html" rel="noopener">See all 70 companies ↗</a></p>
+      <ul class="essays" data-stagger>
+        <li data-reveal="fade">
+          <a class="essay" href="https://www.berkshirehathaway.com/sharehold.html" rel="noopener">
+            <span class="essay__title">Annual Meeting Information</span>
+            <span class="essay__date">Dec 4, 2026</span>
+            <span class="essay__sum">Meeting information for shareholders, as the home page lists it.</span>
+          </a>
+        </li>
+        <li data-reveal="fade">
+          <a class="essay" href="https://www.berkshirehathaway.com/news/2026news.html" rel="noopener">
+            <span class="essay__title">News Releases from Berkshire Hathaway</span>
+            <span class="essay__date">Dec 1, 2026</span>
+            <span class="essay__sum">The news releases archive, linked from the home page.</span>
+          </a>
+        </li>
+        <li data-reveal="fade">
+          <a class="essay" href="http://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&amp;match=&amp;CIK=&amp;filenum=&amp;State=&amp;Country=&amp;SIC=&amp;owner=exclude&amp;Find=Find+Companies&amp;action=getcompany" rel="noopener">
+            <span class="essay__title">Link to SEC Filings</span>
+            <span class="essay__date">sec.gov</span>
+            <span class="essay__sum">Berkshire Hathaway filings on the SEC's EDGAR system.</span>
+          </a>
+        </li>
+        <li data-reveal="fade">
+          <a class="essay" href="https://www.berkshirehathaway.com/subs/sublinks.html" rel="noopener">
+            <span class="essay__title">Links to Berkshire Operating Companies</span>
+            <span class="essay__date">Directory</span>
+            <span class="essay__sum">GEICO Auto Insurance · BNSF · Berkshire Hathaway Energy Company · International Dairy Queen, Inc. · Duracell · Pilot Travel Centers · NetJets · See's Candies · Brooks · Benjamin Moore &amp; Co. · Clayton Homes · Fruit of the Loom Companies · Helzberg Diamonds · Marmon Holdings, Inc. · McLane Company · Precision Castparts Corp. · Shaw Industries · Acme Brick Company · Borsheims Fine Jewelry · FlightSafety · Forest River · W&amp;W/AFCO Steel · Oriental Trading Company · Jordan's Furniture — and 46 more in the directory.</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <section class="section" id="geico">
+  <!-- ============================================================
+       Quote
+       ============================================================ -->
+  <section class="section section--tight">
     <div class="container">
-      <div class="cta-band cta-band--invert" data-reveal>
-        <div class="bg-grid" aria-hidden="true"></div>
+      <figure class="quote" data-reveal>
+        <blockquote class="quote__text">For a free car insurance rate quote that could <em>save you substantial money</em>.</blockquote>
+        <figcaption class="quote__author">
+          <span class="avatar" aria-hidden="true">GE</span>
+          <span><strong>GEICO</strong>WWW.GEICO.COM or call 1-888-395-6349, 24 hours a day</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA band
+       ============================================================ -->
+  <section class="section" id="reports">
+    <div class="container">
+      <div class="cta-band cta-band--invert" data-reveal="scale">
         <p class="eyebrow">From the home page</p>
-        <h2 class="headline">For a free car insurance rate quote that could <em>save you substantial money</em>.</h2>
-        <p class="lead cta-band__lead">WWW.GEICO.COM OR CALL 1-888-395-6349, 24 HOURS A DAY</p>
-        <div class="hero__actions" style="justify-content:center">
-          <a class="btn btn--primary btn--lg" href="http://www.geico.com/" rel="noopener">geico.com ↗</a>
+        <h2 class="headline">Start with the <em>annual report</em>.</h2>
+        <p class="lead cta-band__lead">Annual &amp; Interim Reports, updated November 7, 2026 — and the shareholder letters alongside it. Both live on berkshirehathaway.com.</p>
+        <div class="hero__actions" style="justify-content:center;">
+          <a class="btn btn--primary btn--lg" href="https://www.berkshirehathaway.com/reports.html" rel="noopener">Annual &amp; Interim Reports<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--secondary btn--lg" href="https://www.berkshirehathaway.com/letters/letters.html" rel="noopener">Shareholder letters</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--line">
-    <div class="container">
-      <div class="section__head" data-reveal>
-        <p class="eyebrow">Rebuilt in Armature</p>
-        <h2 class="headline">Same words. <em>New floor.</em></h2>
-        <p class="lead">A concept rebuild of berkshirehathaway.com — not affiliated. The original is one page of links; this one works on a phone, finds its own headings, and swaps theme and accent from one place.</p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="https://armature.midnightdev.dev/rebuilds.html#brief" rel="noopener">Get a free preview →</a>
-          <a class="btn btn--ghost" href="https://armature.midnightdev.dev" rel="noopener">See the kit</a>
-        </div>
+        <p class="mono caption" style="color:color-mix(in srgb, var(--bg) 62%, transparent);">3555 Farnam Street, Omaha, NE 68131</p>
       </div>
     </div>
   </section>
 </main>
 
+<!-- ============================================================
+     Footer
+     ============================================================ -->
 <footer class="site-footer">
   <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__brand" href="#top" aria-label="Berkshire Hathaway, home">
+          <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.75"/>
+            <circle cx="12" cy="12" r="3" fill="var(--accent-hi)"/>
+          </svg>
+          Berkshire Hathaway
+        </a>
+        <p class="footer__about">Berkshire Hathaway Inc. — Official Home Page. 3555 Farnam Street, Omaha, NE 68131. Annual reports, shareholder letters and every operating company, in one place.</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label">Explore</p>
+        <a href="#links">Every link</a>
+        <a href="#documents">Documents</a>
+        <a href="#updates">Updates</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__label">More</p>
+        <a href="https://www.berkshirehathaway.com/reports.html" rel="noopener">Annual &amp; Interim Reports</a>
+        <a href="https://www.berkshirehathaway.com/letters/letters.html" rel="noopener">Shareholder letters</a>
+      </div>
+    </div>
     <div class="footer__bottom">
-      <span>Rebuilt concept of <a class="accent-text" href="https://www.berkshirehathaway.com/" rel="noopener">berkshirehathaway.com</a> · original content belongs to its owners · made with <a class="accent-text" href="https://armature.midnightdev.dev" rel="noopener">Armature</a></span>
-      <span class="mono">Concept · 2027</span>
+      <span>Rebuilt concept of <a href="https://www.berkshirehathaway.com/" rel="noopener">berkshirehathaway.com</a> · original content belongs to their owners · made with <a href="https://armature.midnightdev.dev" rel="noopener">Armature</a></span>
+      <span class="mono">© <span data-year>2027</span> · concept rebuild</span>
     </div>
   </div>
+  <div class="footer__wordmark" aria-hidden="true">BERKSHIRE HATHAWAY</div>
 </footer>
+<div class="grain" aria-hidden="true"></div>
 </body>
 </html>

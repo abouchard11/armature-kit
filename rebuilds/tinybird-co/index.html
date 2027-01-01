@@ -8,163 +8,432 @@
   <meta name="description" content="A rebuilt concept of tinybird.co, made with Armature.">
   <meta name="robots" content="noindex">
   <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for AI assistants">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tinybird — rebuilt in Armature">
+  <meta property="og:description" content="A rebuilt concept of tinybird.co, made with Armature.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Tinybird","url":"https://tinybird.co","description":"The data infrastructure and tooling to ship enterprise grade analytical features faster and at a fraction of the cost"}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <script>(function(){try{document.documentElement.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);var a=localStorage.getItem('armature-accent');if(a)d.setAttribute('data-accent',a);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
   <link rel="stylesheet" href="src/css/tokens.css">
   <link rel="stylesheet" href="src/css/base.css">
   <link rel="stylesheet" href="src/css/components.css">
   <link rel="stylesheet" href="src/css/effects.css">
   <script src="src/js/armature.js" defer></script>
+  <style>
+    /* Tinybird — product gallery and inline illustration (page-scoped) */
+    .tb-bar { background: var(--surface-2); border-bottom: 1px solid var(--line); color: var(--ink-2); font: 500 11px/1.4 var(--font-mono); letter-spacing: .04em; }
+    .tb-bar .container { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); min-height: 34px; padding-block: .4rem; }
+    .tb-bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tb-bar a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+    .vsl-gallery { display: flex; flex-direction: column; gap: var(--sp-3); }
+    .vsl-frame {
+      position: relative; display: grid; place-items: center; overflow: hidden;
+      aspect-ratio: 4 / 5; padding: clamp(1.25rem, 4vw, 2.5rem);
+      border-radius: var(--radius-2xl);
+      background: radial-gradient(95% 70% at 50% 8%, var(--accent-soft), transparent 62%), var(--surface-2);
+      box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm);
+    }
+    .vsl-frame svg { display: block; width: 100%; max-width: 21rem; height: auto; }
+    .vsl-tag { position: absolute; top: var(--sp-4); left: var(--sp-4); }
+    .vsl-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); }
+    .vsl-thumb {
+      position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, var(--bg-elev), var(--surface-2));
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .vsl-thumb::before, .vsl-thumb::after { content: ""; position: absolute; }
+    .vsl-thumb--a::before { inset: 26% 20%; border-radius: 4px; opacity: .78;
+      background: linear-gradient(180deg, var(--ink) 0 20%, transparent 20% 40%, var(--ink) 40% 60%, transparent 60% 80%, var(--ink) 80% 100%); }
+    .vsl-thumb--b::before { inset: 24%; border-radius: var(--radius-full); background: var(--accent); opacity: .4; }
+    .vsl-thumb--b::after { inset: 38%; border-radius: var(--radius-full); background: var(--bg-elev); box-shadow: inset 0 0 0 1px var(--line-2); }
+    .vsl-thumb--c::before { inset: 30% 22% 26%; border-radius: 4px; opacity: .8;
+      background: repeating-linear-gradient(90deg, var(--ink) 0 12%, transparent 12% 24%); }
+    .vsl-thumb::after { inset: 0; background: radial-gradient(74% 58% at 50% 12%, var(--accent-soft), transparent 72%); }
+    .vsl-swatch {
+      position: relative; height: 104px; overflow: hidden; margin-bottom: var(--sp-5);
+      border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--bg-elev), var(--surface-2));
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .vsl-swatch::before { content: ""; position: absolute; inset: 0; background: radial-gradient(85% 85% at 50% 105%, var(--accent-soft), transparent 70%); }
+    .vsl-swatch::after { content: ""; position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); opacity: .82; }
+    .vsl-swatch--a::after { width: 62%; height: 50%; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--ink) 0 11%, transparent 11% 22%); }
+    .vsl-swatch--b::after { width: 64%; height: 48%; border-radius: 4px; background: linear-gradient(180deg, var(--ink) 0 18%, transparent 18% 41%, var(--ink) 41% 59%, transparent 59% 82%, var(--ink) 82% 100%); }
+    .vsl-swatch--c::after { width: 44px; height: 44px; border-radius: var(--radius-full); background: var(--accent); opacity: .45; box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 18%, transparent), 0 0 0 16px color-mix(in srgb, var(--accent) 8%, transparent); }
+    .cols-3 > article.card { display: flex; flex-direction: column; }
+    .cols-3 > article.card .card__text { flex: 1; }
+    .cols-3 > .quote .quote__author { align-items: flex-start; }
+    .cols-3 > .quote .quote__author strong { display: block; margin-right: 0; }
+    .cta-band--invert .input { background: color-mix(in srgb, var(--bg) 5%, transparent); color: var(--bg); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 24%, transparent); }
+    .cta-band--invert .input::placeholder { color: color-mix(in srgb, var(--bg) 52%, transparent); }
+    .vsl-signup { width: 100%; justify-content: center; }
+    @media (max-width: 560px) { .vsl-signup .field { flex: 0 0 auto; } }
+  </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
-<header class="site-nav" data-nav>
-  <div class="container">
-    <div class="nav">
-      <a class="nav__brand" href="https://tinybird.co" rel="noopener" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-        <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M8 16.5 12 7.5l4 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="6.5" r="1.75" fill="var(--accent-hi)"/></svg>
-        Tinybird
-      </a>
-      <div class="nav__actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
-          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41 1.41"/></svg>
-          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
-        </button>
-        <a class="btn btn--secondary btn--sm hide-sm" href="https://tinybird.co" rel="noopener">Original site</a>
-        <a class="btn btn--primary btn--sm" href="https://armature.midnightdev.dev" rel="noopener">Armature</a>
-      </div>
+  <div class="tb-bar">
+    <div class="container">
+      <span>Concept rebuild · not affiliated</span>
+      <a href="https://tinybird.co/" rel="noopener">Original site ↗</a>
     </div>
   </div>
-</header>
 
-<main>
-  <section class="hero">
-    <div class="bg-aurora" aria-hidden="true"></div>
-    <div class="bg-grid" aria-hidden="true"></div>
+  <!-- Nav -->
+  <header class="site-nav" data-nav>
     <div class="container">
-      <div class="hero__inner">
-        <div class="hero__copy">
-          <span class="badge badge--accent hero__badge"><span class="badge__dot badge__dot--pulse"></span>Rebuilt in Armature · concept</span>
-          <h1 class="display hero__title">Ship fast over a Managed <em>ClickHouse</em>®</h1>
-          <p class="lead hero__lead">The data infrastructure and tooling to ship enterprise grade analytical features faster and at a fraction of the cost</p>
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="https://tinybird.co" rel="noopener">Try for free
-              <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn--secondary btn--lg" href="#changed">What changed</a>
-          </div>
-          <p class="hero__meta"><span>tinybird.co — same words</span><span>·</span><span>rebuilt in Armature</span></p>
+      <div class="nav">
+        <a class="nav__brand" href="#top" aria-label="Tinybird, back to top">
+          <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" style="flex:none">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M8 16.5 12 7.5l4 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="6.5" r="1.75" fill="var(--accent-hi)"/>
+          </svg>
+          Tinybird
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+          <a class="nav__link" href="#story">How it works</a>
+          <a class="nav__link" href="#details">Specifications</a>
+          <a class="nav__link" href="#shop">Use cases</a>
+        </nav>
+        <div class="nav__actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+            <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+          </button>
+          <a class="btn btn--primary btn--sm hide-sm" href="https://tinybird.co/" rel="noopener">Try for free</a>
+          <button class="nav__toggle icon-btn" type="button" data-nav-toggle aria-controls="nav-panel" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
         </div>
-        <div class="hero__visual">
-          <div class="window float">
-            <div class="window__bar">
-              <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="window__url">tinybird.co</span>
+      </div>
+    </div>
+    <div class="nav__panel" id="nav-panel" data-nav-panel>
+      <a class="nav__link" href="#story">How it works</a>
+      <a class="nav__link" href="#details">Specifications</a>
+      <a class="nav__link" href="#shop">Use cases</a>
+      <a class="nav__link" href="#faq">FAQ</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Product hero -->
+    <section class="section section--top" id="top">
+      <div class="container">
+        <div class="split">
+          <div class="split__media">
+            <div class="vsl-gallery">
+              <div class="vsl-frame">
+                <span class="badge badge--accent vsl-tag"><span class="badge__dot"></span>Managed ClickHouse®</span>
+                <svg viewBox="0 0 320 400" role="img" aria-label="A query result panel: rows of data above a bar chart">
+                  <ellipse cx="160" cy="356" rx="104" ry="12" fill="var(--ink)" opacity=".08"/>
+                  <ellipse cx="160" cy="196" rx="128" ry="150" fill="var(--accent-soft)"/>
+                  <rect x="44" y="52" width="232" height="300" rx="24" fill="var(--ink)"/>
+                  <rect x="44" y="52" width="232" height="300" rx="24" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity=".38"/>
+                  <circle cx="74" cy="82" r="5" fill="var(--bg-elev)" opacity=".35"/>
+                  <circle cx="92" cy="82" r="5" fill="var(--bg-elev)" opacity=".22"/>
+                  <circle cx="110" cy="82" r="5" fill="var(--bg-elev)" opacity=".14"/>
+                  <rect x="74" y="108" width="126" height="10" rx="5" fill="var(--accent)" opacity=".9"/>
+                  <rect x="74" y="140" width="176" height="8" rx="4" fill="var(--bg-elev)" opacity=".24"/>
+                  <rect x="74" y="162" width="140" height="8" rx="4" fill="var(--bg-elev)" opacity=".19"/>
+                  <rect x="74" y="184" width="160" height="8" rx="4" fill="var(--bg-elev)" opacity=".15"/>
+                  <rect x="74" y="206" width="112" height="8" rx="4" fill="var(--bg-elev)" opacity=".12"/>
+                  <g fill="var(--accent)">
+                    <rect x="74" y="258" width="18" height="28" rx="4" opacity=".35"/>
+                    <rect x="101" y="242" width="18" height="44" rx="4" opacity=".5"/>
+                    <rect x="128" y="230" width="18" height="56" rx="4" opacity=".7"/>
+                    <rect x="155" y="246" width="18" height="40" rx="4" opacity=".5"/>
+                    <rect x="182" y="220" width="18" height="66" rx="4" opacity=".9"/>
+                    <rect x="209" y="234" width="18" height="52" rx="4" opacity=".6"/>
+                  </g>
+                  <rect x="74" y="300" width="176" height="1.5" fill="var(--bg-elev)" opacity=".2"/>
+                  <rect x="74" y="314" width="90" height="8" rx="4" fill="var(--bg-elev)" opacity=".19"/>
+                  <rect x="74" y="332" width="56" height="8" rx="4" fill="var(--accent)" opacity=".55"/>
+                </svg>
+              </div>
+              <div class="vsl-thumbs" aria-hidden="true">
+                <div class="vsl-thumb vsl-thumb--a"></div>
+                <div class="vsl-thumb vsl-thumb--b"></div>
+                <div class="vsl-thumb vsl-thumb--c"></div>
+              </div>
+              <p class="caption" style="margin:0;">Managed ClickHouse, serverless scale and developer tooling — in Tinybird's own words.</p>
             </div>
-            <div class="window__body">
-              <div class="stack" style="padding:var(--sp-6);gap:var(--sp-4)">
-                <span class="badge badge--accent" style="align-self:flex-start"><span class="badge__dot"></span>Tinybird</span>
-                <p class="display" style="font-size:var(--text-3xl)">Ship fast over a Managed ClickHouse®</p>
-                <p style="margin:0;font-size:var(--text-sm);line-height:1.5;color:var(--ink-2)">The data infrastructure and tooling to ship enterprise grade analytical features faster and at a fraction of the cost</p>
-                <div class="cluster">
-                  <span class="btn btn--primary btn--sm">Try for free</span>
-                  <span class="btn btn--secondary btn--sm">Learn more</span>
+          </div>
+
+          <div class="split__content">
+            <p class="eyebrow">Managed ClickHouse® · data infrastructure</p>
+            <h1 class="display" style="font-size:clamp(2.5rem, 5.4vw, 4.25rem);">Ship fast over a Managed ClickHouse®</h1>
+            <div class="cluster" style="gap:var(--sp-4);">
+              <p class="mono" style="margin:0; color:var(--ink-3); font-size:var(--text-xs);">Managed ClickHouse® · serverless scale</p>
+            </div>
+            <p class="lead">The data infrastructure and tooling to ship enterprise grade analytical features faster and at a fraction of the cost</p>
+            <div class="btn-group">
+              <a class="btn btn--primary btn--lg" href="https://tinybird.co/" rel="noopener">Try for free<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--secondary btn--lg" href="#story">How it works</a>
+            </div>
+            <p class="hint">Concept rebuild. The button goes to tinybird.co.</p>
+            <ul class="check-list">
+              <li>Managed ClickHouse</li>
+              <li>Serverless scale</li>
+              <li>Developer tooling</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 — Story -->
+    <section class="section section--line" id="story" style="scroll-margin-top:calc(var(--nav-h) + 1rem);">
+      <div class="container">
+        <div class="split">
+          <div class="split__content" data-reveal>
+            <p class="eyebrow">01 — How it works</p>
+            <h2 class="headline">Here's how you work with <em>Tinybird</em>.</h2>
+            <p class="body">Build, ingest, query, monitor and iterate all in one flow.</p>
+            <p class="body">Tinybird gives you managed ClickHouse, serverless scale, and developer tooling so you can build real-time data products…</p>
+            <ul class="check-list">
+              <li>Managed ClickHouse</li>
+              <li>Serverless scale</li>
+              <li>Developer tooling</li>
+            </ul>
+          </div>
+          <div class="split__media" data-reveal="scale">
+            <div class="window">
+              <div class="window__bar">
+                <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="window__url">tinybird.co / workspace</span>
+              </div>
+              <div class="window__body" style="padding:var(--sp-5); display:flex; flex-direction:column; gap:var(--sp-6);">
+                <div style="display:flex; flex-direction:column; gap:var(--sp-4);">
+                  <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap;">
+                    <span class="mono" style="font-size:11px; color:var(--ink-3);">Workspace — Tinybird</span>
+                    <span class="badge badge--accent"><span class="badge__dot"></span>Managed ClickHouse®</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap;">
+                      <span class="mono" style="font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2);">Ingest</span>
+                      <span class="mono" style="font-size:11px; color:var(--ink-3);">one flow</span>
+                    </div>
+                    <div style="height:6px; border-radius:var(--radius-full); background:var(--surface-2); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden;"><span style="display:block; width:32%; height:100%; background:var(--accent);"></span></div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap;">
+                      <span class="mono" style="font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2);">Query</span>
+                      <span class="mono" style="font-size:11px; color:var(--ink-3);">low latency</span>
+                    </div>
+                    <div style="height:6px; border-radius:var(--radius-full); background:var(--surface-2); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden;"><span style="display:block; width:74%; height:100%; background:var(--accent);"></span></div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:6px;">
+                    <div class="cluster" style="justify-content:space-between; flex-wrap:nowrap;">
+                      <span class="mono" style="font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2);">Monitor</span>
+                      <span class="mono" style="font-size:11px; color:var(--ink-3);">one flow</span>
+                    </div>
+                    <div style="height:6px; border-radius:var(--radius-full); background:var(--surface-2); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden;"><span style="display:block; width:100%; height:100%; background:var(--ink-2);"></span></div>
+                  </div>
                 </div>
-                <div class="stack stack--sm">
-                                    <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-sm)">Here's how you work with Tinybird</span><span class="mono" style="font-size:10.5px;color:var(--ink-3)">↗</span></div>
-                  <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-sm)">Low-latency queries over large amounts of…</span><span class="mono" style="font-size:10.5px;color:var(--ink-3)">↗</span></div>
-                  <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-sm)">ClickHouse performance + Vercel-level…</span><span class="mono" style="font-size:10.5px;color:var(--ink-3)">↗</span></div>
-                </div>
+                <figure class="quote">
+                  <blockquote class="quote__text" style="font-size:clamp(1.15rem, 1.9vw, 1.4rem);">Web events, telemetry, transactions, logs. What will you build it with?</blockquote>
+                  <figcaption class="quote__author">
+                    <span class="avatar" aria-hidden="true">TB</span>
+                    <span><strong>Tinybird</strong>tinybird.co</span>
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Features pulled from the original page's own headings -->
-  <section class="section">
-    <div class="container">
-      <div class="section__head">
-        <p class="eyebrow">From your page</p>
-        <h2 class="headline">What Tinybird already says — <em>re-set</em>.</h2>
-        <p class="lead">Taken from the live site, in your words. Only the floor changed.</p>
+    <!-- 02 — Details -->
+    <section class="section section--line" id="details" style="scroll-margin-top:calc(var(--nav-h) + 1rem);">
+      <div class="container container--narrow">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">02 — Specifications</p>
+          <h2 class="headline">Specifications.</h2>
+          <p class="lead">Managed ClickHouse, serverless scale, developer tooling, low-latency queries — Tinybird's own points, in a table.</p>
+        </div>
+        <div class="table-wrap" data-reveal>
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">Attribute</th>
+                <th scope="col">Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Data layer</td><td>Managed ClickHouse®</td></tr>
+              <tr><td>Scale</td><td>Serverless scale</td></tr>
+              <tr><td>Tooling</td><td>Developer tooling</td></tr>
+              <tr><td>Queries</td><td>Low-latency queries over large amounts of data</td></tr>
+              <tr><td>Workflow</td><td>Build, ingest, query, monitor and iterate all in one flow</td></tr>
+              <tr><td>Data</td><td>Web events, telemetry, transactions, logs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="callout" style="margin-top:var(--sp-6);">Concept rebuild — the words are Tinybird's, the layout is Armature's. Try for free at tinybird.co.</p>
       </div>
-      <div class="cols-3">
-                <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <h3 class="card__title">Here's how you work with Tinybird</h3>
-          <p class="card__text">Build, ingest, query, monitor and iterate all in one flow.</p>
-        </article>
-        <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <h3 class="card__title">Low-latency queries over large amounts of…</h3>
-          <p class="card__text">Web events, telemetry, transactions, logs. What will you build it with it?</p>
-        </article>
-        <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-          <h3 class="card__title">ClickHouse performance + Vercel-level…</h3>
-          <p class="card__text">Tinybird gives you managed ClickHouse, serverless scale, and developer tooling so you can build real-time data products…</p>
-        </article>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- What changed -->
-  <section class="section section--line" id="changed">
-    <div class="container">
-      <div class="section__head">
-        <p class="eyebrow">What changed</p>
-        <h2 class="headline">Same words. A <em>whole page</em> under it.</h2>
-      </div>
-      <div class="cols-3">
-        <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div>
-          <h3 class="card__title">It is a real page.</h3>
-          <p class="card__text">Not a screenshot. The theme toggle works, links go somewhere, and the page moves as you scroll. The full site adds forms that reach your inbox, numbers that update, and analytics.</p>
-        </article>
-        <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4 12H2M22 12h-2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></div>
-          <h3 class="card__title">Google and AI can read it.</h3>
-          <p class="card__text">Clean headings, metadata, structured data and a plain-text summary for machines (llms.txt) ship with every page — so search engines index it and AI assistants can answer with your name. That is SEO, AEO and GEO.</p>
-        </article>
-        <article class="card card--spotlight" data-spotlight>
-          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div>
-          <h3 class="card__title">Nothing drifts.</h3>
-          <p class="card__text">Look and spacing come from one shared style sheet, the words from one file. Change a line once and every page follows — and every rebuild produces the same page. Set to <strong>moss</strong> on <strong>dark</strong> from your brand colours.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="cta-band cta-band--invert">
-        <div class="bg-grid" aria-hidden="true"></div>
-        <p class="eyebrow">The whole site</p>
-        <h2 class="headline">Want the rest of Tinybird in this <em>look</em>?</h2>
-        <p class="lead">This page is yours to keep free. The whole site is a fixed scope, five business days — the design, the forms, the analytics and the search-and-AI wiring.</p>
-        <div class="hero__actions" style="justify-content:center">
-          <a class="btn btn--primary btn--lg" href="https://armature.midnightdev.dev/rebuilds.html#brief" rel="noopener">Get a free preview →</a>
-          <a class="btn btn--secondary btn--lg" href="https://armature.midnightdev.dev" rel="noopener">See the kit</a>
+    <!-- 03 — From the page -->
+    <section class="section section--line" id="reviews" style="scroll-margin-top:calc(var(--nav-h) + 1rem);">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">03 — From the page</p>
+          <h2 class="headline">What the page <em>says</em>.</h2>
+          <p class="lead">Three cards, taken from tinybird.co as written. Nothing added.</p>
+        </div>
+        <div class="cols-3" data-reveal data-stagger>
+          <figure class="card quote" data-reveal>
+            <blockquote class="quote__text" style="font-size:clamp(1.05rem, 1.4vw, 1.25rem);">Build, ingest, query, monitor and iterate all in one flow.</blockquote>
+            <figcaption class="quote__author">
+              <span class="avatar" aria-hidden="true">01</span>
+              <span><strong>Here's how you work with Tinybird</strong>tinybird.co</span>
+            </figcaption>
+          </figure>
+          <figure class="card quote" data-reveal>
+            <blockquote class="quote__text" style="font-size:clamp(1.05rem, 1.4vw, 1.25rem);">Web events, telemetry, transactions, logs. What will you build it with?</blockquote>
+            <figcaption class="quote__author">
+              <span class="avatar" aria-hidden="true">02</span>
+              <span><strong>Low-latency queries over large amounts of…</strong>tinybird.co</span>
+            </figcaption>
+          </figure>
+          <figure class="card quote" data-reveal>
+            <blockquote class="quote__text" style="font-size:clamp(1.05rem, 1.4vw, 1.25rem);">Tinybird gives you managed ClickHouse, serverless scale, and developer tooling so you can build real-time data products…</blockquote>
+            <figcaption class="quote__author">
+              <span class="avatar" aria-hidden="true">03</span>
+              <span><strong>ClickHouse performance + Vercel-level…</strong>tinybird.co</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer__bottom">
-      <span>Rebuilt concept of <a class="accent-text" href="https://tinybird.co" rel="noopener">tinybird.co</a> · original content belongs to its owners · made with <a class="accent-text" href="https://armature.midnightdev.dev" rel="noopener">Armature</a></span>
-      <span class="mono">2027-01-01</span>
+    <!-- FAQ -->
+    <section class="section section--line" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="headline">Questions, answered.</h2>
+          <p class="lead">Three things worth knowing before you try it.</p>
+        </div>
+        <div class="faq" data-accordion="single" data-reveal>
+          <details class="faq__item" open>
+            <summary class="faq__q">What is Tinybird?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>The data infrastructure and tooling to ship enterprise grade analytical features faster and at a fraction of the cost.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q">How do you work with Tinybird?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>Build, ingest, query, monitor and iterate all in one flow — managed ClickHouse, serverless scale, and developer tooling so you can build real-time data products…</p></div>
+          </details>
+          <details class="faq__item">
+            <summary class="faq__q">What does it run on?<span class="faq__icon" aria-hidden="true"></span></summary>
+            <div class="faq__a"><p>ClickHouse performance with Vercel-level scale: managed ClickHouse at the core, serverless scale and developer tooling around it.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use cases -->
+    <section class="section section--line" id="shop">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <p class="eyebrow">Use cases</p>
+          <h2 class="headline">Web events, telemetry, transactions, <em>logs</em>.</h2>
+          <p class="lead">What will you build it with?</p>
+        </div>
+        <div class="cols-3" data-reveal data-stagger>
+          <article class="card card--spotlight" data-spotlight data-reveal>
+            <div class="vsl-swatch vsl-swatch--a" aria-hidden="true"></div>
+            <h3 class="card__title">Web events</h3>
+            <p class="card__text">Low-latency queries over large amounts of…</p>
+            <div class="cluster" style="justify-content:space-between; gap:var(--sp-3); margin-top:var(--sp-5);">
+              <span class="mono" style="font-size:var(--text-sm); color:var(--ink-3);">tinybird.co</span>
+              <a class="btn btn--ghost btn--sm" href="https://tinybird.co/" rel="noopener">Try for free</a>
+            </div>
+          </article>
+          <article class="card card--spotlight" data-spotlight data-reveal>
+            <div class="vsl-swatch vsl-swatch--b" aria-hidden="true"></div>
+            <h3 class="card__title">Telemetry</h3>
+            <p class="card__text">Build, ingest, query, monitor and iterate all in one flow.</p>
+            <div class="cluster" style="justify-content:space-between; gap:var(--sp-3); margin-top:var(--sp-5);">
+              <span class="mono" style="font-size:var(--text-sm); color:var(--ink-3);">tinybird.co</span>
+              <a class="btn btn--ghost btn--sm" href="https://tinybird.co/" rel="noopener">Try for free</a>
+            </div>
+          </article>
+          <article class="card card--spotlight" data-spotlight data-reveal>
+            <div class="vsl-swatch vsl-swatch--c" aria-hidden="true"></div>
+            <h3 class="card__title">Transactions</h3>
+            <p class="card__text">ClickHouse performance + Vercel-level…</p>
+            <div class="cluster" style="justify-content:space-between; gap:var(--sp-3); margin-top:var(--sp-5);">
+              <span class="mono" style="font-size:var(--text-sm); color:var(--ink-3);">tinybird.co</span>
+              <a class="btn btn--ghost btn--sm" href="https://tinybird.co/" rel="noopener">Try for free</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA band -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-band cta-band--invert" data-reveal="scale">
+          <p class="eyebrow">The platform</p>
+          <h2 class="headline">Ship fast over a Managed <em>ClickHouse</em>®</h2>
+          <p class="lead cta-band__lead">The data infrastructure and tooling to ship enterprise grade analytical features faster and at a fraction of the cost.</p>
+          <p class="preview-note">Demo form only. Nothing is sent or saved.</p>
+          <form class="form form--inline vsl-signup" method="dialog" data-preview-form autocomplete="off">
+            <div class="field">
+              <label class="sr-only" for="tb-newsletter-email">Email address</label>
+              <input disabled class="input" id="tb-newsletter-email" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+            <button disabled class="btn btn--primary" type="submit">Try for free</button>
+          </form>
+          <p class="preview-note" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="nav__brand" href="#top" aria-label="Tinybird, back to top">
+            <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true" style="flex:none">
+              <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M8 16.5 12 7.5l4 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="17.5" cy="6.5" r="1.75" fill="var(--accent-hi)"/>
+            </svg>
+            Tinybird
+          </a>
+          <p class="footer__about">The data infrastructure and tooling to ship enterprise grade analytical features faster and at a fraction of the cost.</p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__label">Platform</p>
+          <a href="https://tinybird.co/" rel="noopener">Try for free</a>
+          <a href="#shop">Use cases</a>
+          <a href="#details">Specifications</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__label">This page</p>
+          <a href="#story">How it works</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://tinybird.co/" rel="noopener">Original site ↗</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>Rebuilt concept of <a class="accent-text" href="https://tinybird.co/" rel="noopener">tinybird.co</a> · original content belongs to their owners · made with <a class="accent-text" href="https://armature.midnightdev.dev" rel="noopener">Armature</a></span>
+        <span class="mono"><span data-year>2027</span></span>
+      </div>
     </div>
-  </div>
-</footer>
+    <div class="footer__wordmark" aria-hidden="true" style="font-size:clamp(3rem, 15vw, 13rem);">TINYBIRD</div>
+  </footer>
+  <div class="grain" aria-hidden="true"></div>
 </body>
 </html>
