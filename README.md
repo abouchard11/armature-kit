@@ -9,7 +9,7 @@ armature/
 ├── kit.html            the full kit live: every component, token, theme and pattern on one page
 ├── template.html       "Meridian" — a full SaaS landing built only with the kit
 ├── docs.html           the documentation, styled with the kit
-├── pack.html           the Template Pack sales page ($99 — Stripe payment link)
+├── pack.html           the Template Pack sales page ($99 — Stripe Checkout)
 ├── templates/          the six pack templates + gallery (templates/index.html)
 │   ├── index.html        gallery of all six
 │   ├── studio.html       Fieldhouse — studio portfolio (dark · ember)
@@ -39,7 +39,13 @@ armature/
 
 The six templates in `templates/` are a $99 one-time pack — sales page at `pack.html`, gallery at `templates/index.html`, checkout by Stripe. Each template is a single HTML file linking the same four stylesheets; build them with `node tokens/build-tokens.mjs` for the token sheet. Licence: use on unlimited personal and client sites; do not resell the pack itself.
 
-## Run it
+## Release downloads
+
+Run `npm ci` and `npm run build` for the storefront, then serve `dist/` locally to test the free download. The free starter includes Meridian, the core, notices and a launch checklist. Each paid release also includes six independent projects, their line-by-line review lists and the original source gallery. Build output under `private-pack/` belongs only in the checkout and download functions. Deploy the static site from `dist/` only.
+
+The brief generator prepares a local email draft. Count received emails separately from prepared drafts. A successful GET to /api/checkout checks configuration and archive presence only. With checkout paused, buyers can request an email or download the starter. Verify a Stripe test purchase and the hosted download on a preview before promoting paid traffic.
+
+## Run the static source
 
 ```bash
 # from this folder
@@ -89,4 +95,4 @@ Then build pages from `base.css` utilities (`.container`, `.section`, `.display`
 
 ## Licence
 
-MIT. Patterns were informed by the sites credited in `CREDITS.md`; all code here is original.
+The core kit is MIT-licensed. See the template pack terms above for the paid bundle. Patterns were informed by the sites credited in `CREDITS.md`; all code here is original.
