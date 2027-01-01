@@ -5,7 +5,7 @@
 ```
 armature/
 ├── index.html          the homepage — what it is, the five rebuilds, why it is different, the offers
-├── rebuilds.html       "Rebuilt in Armature" — five real homepages, before/after, live links
+├── rebuilds.html       "Rebuilt in Armature" — five real homepages, proof-frame showcase, live links
 ├── kit.html            the full kit live: every component, token, theme and pattern on one page
 ├── template.html       "Meridian" — a full SaaS landing built only with the kit
 ├── docs.html           the documentation, styled with the kit
@@ -18,7 +18,8 @@ armature/
 │   ├── local.html        Kingsway Roofing — local service landing (light · moss)
 │   ├── product.html      VESSEL — product detail page (light · ember)
 │   └── essay.html        Fieldnotes — long-form essay (light · iris)
-├── assets/rebuilds/    before/after screenshots of the five rebuilds
+├── assets/rebuilds/    rebuild screenshots and original-site insets for the five rebuilds
+├── frozen/             immutable snapshots of the rebuilds as published (2026-12-31-rebuilds)
 ├── rebuilds/           local mirrors of the five rebuild preview pages
 ├── tokens/             armature.tokens.json — Tokens Studio sheet built from tokens.css
 ├── src/

@@ -91,6 +91,7 @@ Rules: `.display` for the single hero headline of a page; `.headline` for sectio
 | Forms | `.form` `--inline` · `.field` `.field-row` `.label` `.input` `.hint` | pill inputs, accent focus ring + 4px soft halo |
 | CTA band | `.cta-band` `--invert` `__lead` | rounded 28px band; invert = ink surface |
 | Window | `.window` `__bar __dots __url __body` | CSS browser frame for product mocks |
+| Proof frame | `.proof-frame` `__after __before` · `.proof-caption` | showcase shot: the rebuild large, the original site as a small corner inset |
 | Stage | `.stage` `--column --plain` | demo surface in gallery/docs |
 | Code & tables | `.code` `__bar __copy` · `.table` `.table-wrap` · `.callout` | mono, hairline, copy button |
 | Docs | `.docs` `__nav __content __section` | 15rem sticky sidebar + 48rem content |
