@@ -74,7 +74,7 @@
           <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41 1.41"/></svg>
           <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
         </button>
-        <a class="btn btn--primary btn--sm" href="https://buy.stripe.com/28E8wPeeS8lLdH82oo08g0F" rel="noopener">Buy — $99</a>
+        <form method="post" action="/api/checkout" style="display:contents"><button type="submit" class="btn btn--primary btn--sm">Buy — $99</button></form>
         <button class="nav__toggle icon-btn" type="button" data-nav-toggle aria-controls="nav-panel" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       </div>
     </div>
@@ -85,7 +85,7 @@
     <a class="nav__link" href="kit.html">Kit</a>
     <a class="nav__link" href="docs.html">Docs</a>
     <div class="btn-group" style="margin-top:var(--sp-4)">
-      <a class="btn btn--primary btn--block" href="https://buy.stripe.com/28E8wPeeS8lLdH82oo08g0F" rel="noopener">Buy the pack — $99</a>
+      <form method="post" action="/api/checkout" style="display:contents"><button type="submit" class="btn btn--primary btn--block">Buy the pack — $99</button></form>
       <a class="btn btn--ghost btn--block" href="templates/index.html">Preview all six</a>
     </div>
   </div>
@@ -104,9 +104,9 @@
           <h1 class="display hero__title" data-split>Six sites. <em>One</em> weekend.</h1>
           <p class="lead hero__lead">Six complete page designs built on the free Armature kit — studio, waitlist, founder, local service, product page and essay. One HTML file each: open it, swap the words, ship.</p>
           <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="https://buy.stripe.com/28E8wPeeS8lLdH82oo08g0F" rel="noopener" data-magnetic>Get the pack — $99
+            <form method="post" action="/api/checkout" style="display:contents"><button type="submit" class="btn btn--primary btn--lg" data-magnetic>Get the pack — $99
               <svg class="icon icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
+            </button></form>
             <a class="btn btn--secondary btn--lg" href="templates/index.html">Preview all six</a>
           </div>
           <p class="hero__meta"><span>One-time purchase</span><span>·</span><span>6 templates</span><span>·</span><span>token sheet</span><span>·</span><span>free updates</span></p>
@@ -236,7 +236,7 @@
           <p class="price-card__name">Armature Template Pack</p>
           <p class="buy-panel__price"><strong>$99</strong><span>one-time · USD</span></p>
           <p class="card__text">Checkout by Stripe. Instant access — the download page opens right after payment.</p>
-          <a class="btn btn--primary btn--lg btn--block" href="https://buy.stripe.com/28E8wPeeS8lLdH82oo08g0F" rel="noopener">Buy the pack — $99</a>
+          <form method="post" action="/api/checkout" style="display:contents"><button type="submit" class="btn btn--primary btn--lg btn--block">Buy the pack — $99</button></form>
           <a class="btn btn--ghost btn--block" href="templates/index.html">Preview all six first</a>
           <p class="caption" style="margin:0">30-day refund if it is not for you — reply to the receipt.</p>
         </div>
@@ -289,7 +289,7 @@
         <h2 class="headline">Start from a floor that already looks <em>expensive</em>.</h2>
         <p class="lead">Six templates, one token set, no dependencies. The only thing left is your words.</p>
         <div class="hero__actions" style="justify-content:center">
-          <a class="btn btn--primary btn--lg" href="https://buy.stripe.com/28E8wPeeS8lLdH82oo08g0F" rel="noopener">Get the pack — $99</a>
+          <form method="post" action="/api/checkout" style="display:contents"><button type="submit" class="btn btn--primary btn--lg">Get the pack — $99</button></form>
           <a class="btn btn--secondary btn--lg" href="templates/index.html">Preview all six</a>
         </div>
       </div>
