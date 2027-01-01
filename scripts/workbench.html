@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="iris">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'unsafe-inline'; form-action 'none'">
+<title>Armature • Client workspace</title>
+<link rel="stylesheet" href="src/css/tokens.css">
+<style>
+*{box-sizing:border-box}body{max-width:1120px;margin:auto;padding:4vw;background:#f6f5f1;color:#202226;font:16px/1.5 system-ui}
+h1{font:normal clamp(36px,6vw,72px)/1 Georgia;margin:.5em 0}h2{font-size:20px;margin-top:0}
+main,.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+section,header{background:white;border:1px solid #dddcd6;padding:clamp(16px,3vw,32px);border-radius:18px;min-width:0;overflow-wrap:anywhere}
+header{background:var(--bg,#fff);color:var(--ink,#222);margin-bottom:18px;border-top:6px solid var(--accent)}
+strong{display:block;font:normal 36px/1.15 Georgia;margin-top:16px}
+label{display:block;margin-bottom:14px;font-weight:600}
+input,select,textarea,button{display:block;width:100%;font:400 16px system-ui;color:inherit;padding:11px;border:1px solid #ccc;border-radius:8px;background:white;margin-top:5px;min-width:0}
+button{background:#272938;color:white;cursor:pointer;border:none;font-weight:600}button:hover{background:#42479a}
+small{display:block;margin:12px 0;color:#51535b}ul{padding-left:20px}li{margin-bottom:6px}
+@media(max-width:720px){main{grid-template-columns:100%}}
+</style>
+<body>
+<b>ARMATURE　 /　 CLIENT WORKSPACE</b>
+<h1>Prepare a client site</h1>
+<header id="sample"><b id="wordmark"></b><strong id="heading"></strong></header>
+<main>
+<section>
+<h2>01　Customize the original</h2>
+<form id="editor">
+<label>Brand<input id="brand" required maxlength="70"></label>
+<label>Headline<textarea id="hero" required rows="2"></textarea></label>
+<div class="row">
+<label>Default theme<select id="theme"><option>light</option><option>dark</option></select></label>
+<label>Accent<select id="accent"><option>iris</option><option>ember</option><option>moss</option><option>tide</option><option>citrus</option></select></label>
+</div>
+<label>Page title<input id="title" required></label>
+<label>Search description<textarea id="summary" rows="4" required></textarea></label>
+<small>Brand changes update navigation and footer marks. Review body copy and social metadata separately. Saved browser preferences can override theme defaults.</small>
+<button>Download index.html</button>
+</form>
+<small>Work on a copy. Put the download beside src/ and open it to preview. This editor always starts from the shipped design. Reloading discards changes. Keep this workspace private.</small>
+</section>
+<section>
+<h2>02　Review launch risks</h2>
+<label>Recheck a trusted edited HTML file<input type="file" accept=".html" id="upload"></label>
+<small>Local review only. Editing the fields returns the report to your draft.</small>
+<b role="status" id="status"></b>
+<ul id="issues"></ul>
+<p id="advice"></p>
+<hr>
+<h2>03　Client handoff</h2>
+<label>Project owner<input id="owner" placeholder="Name and contact"></label>
+<label>Delivery notes<textarea id="notes" rows="3" placeholder="Staging URL, responsibilities and due dates"></textarea></label>
+<button type="button" id="report">Download handoff.txt</button>
+<small>Includes the current review, outstanding work and sign-off steps. Check links, claims and delivery manually before publishing.</small>
+</section>
+</main>
+<script>
+'use strict';
+const original = /*SOURCE*/;
+const $ = id => document.getElementById(id);
+const parse = html => new DOMParser().parseFromString(html,'text/html');
+const base = parse(original.html);
+const brand = base.querySelector('.nav__brand').textContent.trim();
+const headline = base.querySelector('h1').textContent.trim();
+$('advice').textContent = original.notes;
+$('brand').value = brand;
+$('hero').value = headline;
+$('title').value = base.title;
+$('summary').value = base.querySelector('meta[name="description"]').content;
+for (const key of ['theme','accent']) $(key).value = base.documentElement.dataset[key];
+
+let draft, handoff;
+function review(doc, source) {
+  const flags = new Set();
+  if (!doc.title.trim() || doc.title === base.title) flags.add('Replace the missing or original title.');
+  const description = doc.querySelector('meta[name="description"]')?.content.trim();
+  if (!description || description === base.querySelector('meta[name="description"]').content.trim()) flags.add('Write a unique search description.');
+  if (!doc.querySelector('h1')?.textContent.trim() || doc.querySelector('h1').textContent.trim() === headline) flags.add('Review the missing or original headline.');
+  if (!doc.querySelector('link[rel="canonical"]')?.getAttribute('href')) flags.add('Add the canonical URL once the domain is set.');
+  if (doc.body.textContent.includes(brand)) flags.add('Review remaining references to '+brand+'.');
+  const forms = doc.querySelectorAll('form[data-preview-form],form[method="dialog"]');
+  if (forms.length) flags.add('Connect and test demo forms ('+forms.length+').');
+  if (doc.querySelector('[data-cart-add],[data-cart-open]')) flags.add('Replace the demo cart and test payment and refund.');
+  for (const link of doc.querySelectorAll('a')) {
+    const url = (link.getAttribute('href') || '').trim();
+    if (!url || url === '#' || (url.startsWith('#') && !doc.getElementById(url.slice(1))))
+      flags.add('Missing destination for '+(link.textContent.trim() || link.getAttribute('aria-label') || url || 'unnamed link'));
+    if (/^(mailto:|tel:)|\.example\b/i.test(url)) flags.add('Verify contact or sample address '+url);
+  }
+  const title = source+' · '+flags.size+' review items';
+  $('status').textContent = title;
+  $('issues').replaceChildren(...Array.from(flags, text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
+  handoff = [doc.title, title, ...Array.from(flags, item => '[ ] '+item),
+    '', 'Manual sign-off', original.notes,
+    '[ ] Confirm copy, images, permissions and social previews.',
+    '[ ] Test phone and desktop navigation, keyboard use and every conversion path.',
+    '[ ] Confirm hosting ownership and delivery of leads or orders.',
+    'Approved by __________________  Date __________'];
+}
+let generation = 0;
+function render() {
+  generation++;
+  $('upload').value = '';
+  draft = parse(original.html);
+  const name = $('brand').value.trim();
+  for (const mark of draft.querySelectorAll('.nav__brand')) {
+    if (name !== brand) {
+      const icon = mark.querySelector('svg');
+      mark.replaceChildren(...(icon ? [icon,' '] : []),name);
+      mark.setAttribute('aria-label',name+' home');
+    }
+  }
+  const text = $('hero').value.trim();
+  if (text !== headline) draft.querySelector('h1').textContent = text;
+  $('wordmark').textContent = name;
+  $('heading').textContent = text;
+  for (const key of ['accent','theme'])
+    $('sample').dataset[key] = draft.documentElement.dataset[key] = $(key).value;
+  draft.title = $('title').value.trim();
+  draft.querySelector('meta[name="description"]').content = $('summary').value.trim();
+  for (const key of ['title','description']) {
+    const value = key === 'title' ? draft.title : $('summary').value.trim();
+    for (const tag of draft.querySelectorAll('meta[property="og:'+key+'"],meta[name="twitter:'+key+'"]')) tag.content = value;
+  }
+  review(draft,'Editor draft');
+}
+function download(name, content, type) {
+  const link = document.createElement('a');
+  link.download = name;
+  link.href = URL.createObjectURL(new Blob([content],{type}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),30000);
+}
+$('editor').oninput = render;
+$('editor').onsubmit = event => {
+  event.preventDefault();
+  render();
+  download('index.html','<!doctype html>\n'+draft.documentElement.outerHTML,'text/html;charset=utf-8');
+};
+$('upload').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return render();
+  const version = ++generation;
+  $('report').disabled = true;
+  try {
+    const html = await file.text();
+    if (version === generation) review(parse(html),file.name);
+  } catch {
+    if (version === generation) { render(); alert('File unreadable. Showing the editor draft.'); }
+  } finally { $('report').disabled = false; }
+};
+$('report').onclick = () => download('handoff.txt',
+  ['Client handoff', 'Owner: '+$('owner').value, $('notes').value,'',...handoff].join('\n'),'text/plain;charset=utf-8');
+render();
+</script>
+</body></html>
