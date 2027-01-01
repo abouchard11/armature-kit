@@ -43,8 +43,11 @@ node sales/send.mjs --limit 20    # send unsent drafts that have a contact in sa
 - **Scheduled**: Hermes cron `ff5e64e0db0a` — "Armature sales sender", every day 9:30am America/Chicago, runs `~/.hermes/profiles/ou-test/scripts/armature_sender.sh` (silent when nothing to send).
 - Pilot sent 2026-12-31: plausible.io → hello@plausible.io · savvycal.com → support@savvycal.com · buttondown.com → justin@buttondown.email · tinybird.co → support@tinybird.co. Bannerbear had no public email — contact form only, still unsent.
 
+## Contact discovery
+
+`node sales/discover.mjs --missing` fills empty `contacts.json` entries automatically: it reads `sales/leads.jsonl`, fetches the homepage plus `/contact`, `/about`, `/support`, `/help` (Firecrawl Local first, cloud fallback) and picks the best public email, recording its source page. Use `--dry-run` to preview, or pass slugs/URLs for specific targets.
+
 ## Not wired yet
 
-- **Contact discovery** is manual (search the site for mailto / about page, add to `contacts.json`). Automate before scaling.
 - **Previews** are permanent here.now Sites (claimed). Re-running `restyle.mjs` creates a new Site each time — point the draft at the newest URL.
 - **Reply handling** — replies land in alex@midnightdev.dev; nothing sorts them yet.
