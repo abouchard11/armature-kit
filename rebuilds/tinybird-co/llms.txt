@@ -1,0 +1,20 @@
+# Tinybird — rebuilt in Armature (concept)
+
+> A rebuilt concept of https://tinybird.co made with Armature. Not affiliated with Tinybird.
+
+## Headline
+Ship fast over a Managed ClickHouse®
+
+## Lead
+The data infrastructure and tooling to ship enterprise grade analytical features faster and at a fraction of the cost
+
+## Sections
+- Here's how you work with Tinybird
+- Low-latency queries over large amounts of…
+- ClickHouse performance + Vercel-level…
+
+## Original site
+https://tinybird.co
+
+## The rebuild
+See the live preview and the rest of the Armature rebuilds: https://armature.midnightdev.dev/rebuilds.html

@@ -1,0 +1,29 @@
+# Armature
+
+> A zero-dependency design kit — four CSS files and one small script that make a site look expensive — plus done-for-you homepage rebuilds by MidnightDev.
+
+## Pages
+- Homepage: https://armature.midnightdev.dev/
+- Rebuilt in Armature — six real homepages rebuilt and live: https://armature.midnightdev.dev/rebuilds.html
+- Kit — every component live on one page: https://armature.midnightdev.dev/kit.html
+- Docs: https://armature.midnightdev.dev/docs.html
+- Template pack ($99): https://armature.midnightdev.dev/pack.html
+- Free starter ZIP: https://armature.midnightdev.dev/armature-starter.zip
+
+## What a rebuild includes
+- The design: typography, spacing and colour from one token set (light + dark, five accents).
+- Working parts: forms, analytics, checkout, count-up statistics.
+- Search and AI: clean metadata, structured data, llms.txt — SEO, AEO and GEO.
+- No drift: deterministic pages built from a fixed content file; rebuilds produce the same page.
+
+## Rebuilds (concepts, not affiliated)
+- Berkshire Hathaway: https://bold-falcon-5kzt.here.now/
+- Plausible Analytics: https://rosy-cottage-2z96.here.now/
+- SavvyCal: https://gilded-nectar-5g5j.here.now/
+- Buttondown: https://marine-nirvana-k54w.here.now/
+- Tinybird: https://whimsy-echo-j9rn.here.now/
+- Bannerbear: https://coral-jetty-79an.here.now/
+
+## Contact
+- Free homepage preview: https://armature.midnightdev.dev/rebuilds.html#brief
+- Email: alex@midnightdev.dev

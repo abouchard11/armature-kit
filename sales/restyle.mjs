@@ -143,14 +143,16 @@ function build(url, x) {
   cpSync(join(ROOT, 'favicon.svg'), join(dir, 'favicon.svg'));
   const tpl = readFileSync(join(SALES, 'preview.template.html'), 'utf8');
   const cardHtml = x.cards.map((c) => `        <article class="card card--spotlight" data-spotlight>\n          <div class="card__icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>\n          <h3 class="card__title">${esc(c.title)}</h3>\n          <p class="card__text">${esc(c.text)}</p>\n        </article>`).join('\n');
+  const mockRows = x.cards.map((c) => `                  <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-weight:600;font-size:var(--text-sm)">${esc(c.title)}</span><span class="mono" style="font-size:10.5px;color:var(--ink-3)">↗</span></div>`).join('\n');
   const vars = {
     THEME: x.theme, ACCENT: x.accent, NAME: esc(x.name), DOMAIN: esc(x.domain), ORIGINAL_URL: esc(url),
-    H1_HTML: x.h1html, H1_SHORT: x.h1short, LEAD: esc(x.lead), CTA_LABEL: esc(x.cta),
-    FEATURE_CARDS: cardHtml, DATE: new Date().toLocaleDateString('en-CA'),
+    H1_HTML: x.h1html, H1_SHORT: x.h1short, LEAD: esc(x.lead), LEAD_SHORT: esc(cut(x.lead, 150)), CTA_LABEL: esc(x.cta),
+    FEATURE_CARDS: cardHtml, MOCK_ROWS: mockRows, DATE: new Date().toLocaleDateString('en-CA'),
   };
   let html = tpl;
   for (const [k, v] of Object.entries(vars)) html = html.replaceAll(`{{${k}}}`, v);
   writeFileSync(join(dir, 'index.html'), html);
+  writeFileSync(join(dir, 'llms.txt'), `# ${x.name} — rebuilt in Armature (concept)\n\n> A rebuilt concept of ${url} made with Armature. Not affiliated with ${x.name}.\n\n## Headline\n${x.h1}\n\n## Lead\n${x.lead}\n\n## Sections\n${x.cards.map((c) => `- ${c.title}`).join('\n')}\n\n## Original site\n${url}\n\n## The rebuild\nSee the live preview and the rest of the Armature rebuilds: https://armature.midnightdev.dev/rebuilds.html\n`);
   return { slug, dir };
 }
 

@@ -8,6 +8,7 @@
     "dev": "python3 -m http.server 4173",
     "start": "python3 -m http.server 4173",
     "build": "node scripts/build.mjs && npm test",
+    "dashboard": "node scripts/dashboard.mjs",
     "test": "node --test scripts/checkout.test.mjs"
   },
   "keywords": [

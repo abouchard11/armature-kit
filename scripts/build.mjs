@@ -5,12 +5,12 @@ import { createHash } from 'node:crypto';
 import { zipSync, unzipSync, strToU8 } from 'fflate';
 import assert from 'node:assert/strict';
 
-const pages = readdirSync('.').filter(n => n.endsWith('.html'));
+const pages = readdirSync('.').filter(n => n.endsWith('.html') && n !== 'dashboard.html');
 const storefront = ['brief.js','availability.js','preview.js'];
 const shared = [...storefront,'src','templates','assets','LICENSE','CREDITS.md','DESIGN.md','favicon.svg'];
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist');
-for (const f of [...pages,...shared,'robots.txt','sitemap.xml','rebuilds']) {
+for (const f of [...pages,...shared,'robots.txt','sitemap.xml','llms.txt','rebuilds']) {
   cpSync(f,'dist/'+f,{recursive:true});
 }
 const files = {};

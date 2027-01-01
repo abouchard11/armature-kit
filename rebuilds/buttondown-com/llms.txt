@@ -1,0 +1,20 @@
+# Buttondown — rebuilt in Armature (concept)
+
+> A rebuilt concept of https://buttondown.com made with Armature. Not affiliated with Buttondown.
+
+## Headline
+Why is running a newsletter so hard?
+
+## Lead
+Buttondown is the last email platform you'll migrate to. We're focused on your success, not on bleeding you dry.
+
+## Sections
+- Buttondown is the last email platform you'll…
+- The last email platform you'll migrate to.
+- And we're here to help.
+
+## Original site
+https://buttondown.com
+
+## The rebuild
+See the live preview and the rest of the Armature rebuilds: https://armature.midnightdev.dev/rebuilds.html

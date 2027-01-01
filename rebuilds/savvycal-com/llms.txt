@@ -1,0 +1,20 @@
+# SavvyCal — rebuilt in Armature (concept)
+
+> A rebuilt concept of https://savvycal.com made with Armature. Not affiliated with SavvyCal.
+
+## Headline
+The fresh way to find a time to meet.
+
+## Lead
+SavvyCal is a scheduling tool for sharing booking links. Invitees can overlay their own calendar on your link to find a time, and you control buffers, limits, and preferred times.
+
+## Sections
+- Leave a lasting impression
+- Defend your focus time
+- Get paid, and skip the busy work
+
+## Original site
+https://savvycal.com
+
+## The rebuild
+See the live preview and the rest of the Armature rebuilds: https://armature.midnightdev.dev/rebuilds.html

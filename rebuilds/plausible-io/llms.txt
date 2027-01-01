@@ -1,0 +1,20 @@
+# Plausible — rebuilt in Armature (concept)
+
+> A rebuilt concept of https://plausible.io made with Armature. Not affiliated with Plausible.
+
+## Headline
+Easy to use and privacy-friendly Google Analytics alternative
+
+## Lead
+Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is respected.
+
+## Sections
+- Why use Plausible Analytics?
+- People ❤️ Plausible
+- It's time to ditch Google Analytics
+
+## Original site
+https://plausible.io
+
+## The rebuild
+See the live preview and the rest of the Armature rebuilds: https://armature.midnightdev.dev/rebuilds.html

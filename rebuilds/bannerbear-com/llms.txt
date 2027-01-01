@@ -1,0 +1,20 @@
+# Bannerbear — rebuilt in Armature (concept)
+
+> A rebuilt concept of https://www.bannerbear.com made with Armature. Not affiliated with Bannerbear.
+
+## Headline
+Automate & Scale Your Marketing
+
+## Lead
+Auto-generate template-based social media videos, ecommerce banners and more with the Bannerbear API, AI agents and no-code integrations.
+
+## Sections
+- Generate Images & PDFs
+- Generate On-Brand Video
+- Template Based Automation
+
+## Original site
+https://www.bannerbear.com
+
+## The rebuild
+See the live preview and the rest of the Armature rebuilds: https://armature.midnightdev.dev/rebuilds.html
