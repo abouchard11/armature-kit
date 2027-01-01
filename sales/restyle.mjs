@@ -161,7 +161,7 @@ function publish(dir) {
 }
 
 function email(url, x, previewUrl) {
-  return `To: <founder / team at ${x.domain}>\nSubject: Rebuilt your homepage in Armature — thought you would want to see it\n\nHi ${x.name} team,\n\nI took your homepage (${url}) and rebuilt it with Armature, our zero-dependency design kit — your words, your headings, same content: ${previewUrl || '(preview pending)'}\n\nIt took about an hour. The whole site is a weekend. The kit is free at armature.midnightdev.dev; if you would rather someone did it, reply and I will send a quote.\n\n— Alex Bouchard, MidnightDev\n`;
+  return `To: <founder / team at ${x.domain}>\nSubject: Rebuilt your homepage in Armature — thought you would want to see it\n\nHi ${x.name} team,\n\nI rebuilt your homepage (${url}) with Armature, our zero-dependency design kit — same words, same headings, new design: ${previewUrl || '(preview pending)'}\n\nFree to keep. If you want the whole site done, reply and I'll send a quote.\n\n— Alex Bouchard, MidnightDev\n`;
 }
 
 const slug = slugFor(url);

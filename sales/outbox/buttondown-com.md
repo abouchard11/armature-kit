@@ -1,10 +1,10 @@
-To: <founder / team at buttondown.com>
+To: justin@buttondown.email
 Subject: Rebuilt your homepage in Armature — thought you would want to see it
 
 Hi Buttondown team,
 
-I took your homepage (https://buttondown.com) and rebuilt it with Armature, our zero-dependency design kit — your words, your headings, same content: https://marine-nirvana-k54w.here.now/
+I rebuilt your homepage (https://buttondown.com) with Armature, our zero-dependency design kit — same words, same headings, new design: https://marine-nirvana-k54w.here.now/
 
-It took about an hour. The whole site is a weekend. The kit is free at armature.midnightdev.dev; if you would rather someone did it, reply and I will send a quote.
+Free to keep. If you want the whole site done, reply and I'll send a quote.
 
 — Alex Bouchard, MidnightDev

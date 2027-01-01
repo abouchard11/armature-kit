@@ -28,8 +28,23 @@ Pilot run (2026-12-31) — `sales/leads.jsonl`:
 
 Previews are anonymous here.now URLs (24h). Outbox drafts live in `sales/outbox/`.
 
-## Not wired yet (the sending half)
+## Sending (on)
 
-- **Sending**: drafts are files; the send step (Gmail API from alex@midnightdev.dev, or the asidebot-outreach sender) is a small follow-up. Cap 20/day, one sender.
-- **Previews expire in 24h** — good for "see it now"; for a second touch re-publish (`--no-publish` off) or claim the URL.
-- **Contact discovery** (finding the founder's email) is manual for now — add before scaling.
+`sales/send.mjs` sends the outbox through Gmail (`alex@midnightdev.dev`, token `~/.hermes/google_token.json`, scope `gmail.send`):
+
+```bash
+node sales/send.mjs --dry-run     # show who would get what
+node sales/send.mjs --limit 20    # send unsent drafts that have a contact in sales/contacts.json
+```
+
+- Recipients come from **`sales/contacts.json`** (slug → address + source). No contact = skipped.
+- Each send appends to **`sales/sent.jsonl`** (messageId, threadId); sent slugs are never sent twice. Daily cap 20.
+- Sent drafts get the resolved `To:` stamped into `sales/outbox/<slug>.md`.
+- **Scheduled**: Hermes cron `ff5e64e0db0a` — "Armature sales sender", every day 9:30am America/Chicago, runs `~/.hermes/profiles/ou-test/scripts/armature_sender.sh` (silent when nothing to send).
+- Pilot sent 2026-12-31: plausible.io → hello@plausible.io · savvycal.com → support@savvycal.com · buttondown.com → justin@buttondown.email · tinybird.co → support@tinybird.co. Bannerbear had no public email — contact form only, still unsent.
+
+## Not wired yet
+
+- **Contact discovery** is manual (search the site for mailto / about page, add to `contacts.json`). Automate before scaling.
+- **Previews expire in ~24h** (anonymous here.now). Re-run `restyle.mjs` to refresh a preview before a second touch, or claim the URL.
+- **Reply handling** — replies land in alex@midnightdev.dev; nothing sorts them yet.

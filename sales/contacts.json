@@ -1,0 +1,7 @@
+{
+  "plausible-io": { "to": "hello@plausible.io", "name": "Plausible Analytics", "source": "https://plausible.io/contact" },
+  "savvycal-com": { "to": "support@savvycal.com", "name": "SavvyCal", "source": "https://savvycal.com/about" },
+  "buttondown-com": { "to": "justin@buttondown.email", "name": "Buttondown", "source": "https://buttondown.com/", "note": "founder address listed on site" },
+  "tinybird-co": { "to": "support@tinybird.co", "name": "Tinybird", "source": "https://tinybird.co/" },
+  "bannerbear-com": { "to": null, "name": "Bannerbear", "note": "contact form only — no public email found" }
+}
