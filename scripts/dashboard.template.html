@@ -130,8 +130,8 @@
     <div class="container">
       <div class="section__head" data-reveal>
         <p class="eyebrow">03 — Meridian hookup</p>
-        <h2 class="headline" id="meridian-title">Meridian is a product, <em>not yet a layer</em>.</h2>
-        <p class="lead">Meridian (<span class="mono">meridian.midnightdev.dev</span>) is a working product-analytics demo with one real backend (the waitlist). “Hooked up” below means the site loads Meridian's event engine or sends it events; the template column marks sites built from the Meridian landing template.</p>
+        <h2 class="headline" id="meridian-title">Meridian is <em>wired into every site</em>.</h2>
+        <p class="lead">Meridian (<span class="mono">meridian.midnightdev.dev</span>) now carries the portfolio's analytics: one script tag (<span class="mono">meridian.js</span>) on each core site, one ingest endpoint (<span class="mono">/api/events</span>), one Google Sheet. The template column still marks sites built from the Meridian landing template.</p>
       </div>
       <div class="dash-split" style="margin-bottom:1.2rem">
         <div class="dash-callout" id="dash-meridian-status"></div>
@@ -268,11 +268,11 @@ window.__ARM_DATA__ = {{DATA}};
   function renderMeridian() {
     var m = D.meridian;
     $('dash-meridian-status').innerHTML =
-      '<h3>What Meridian is today</h3>' +
+      '<h3>' + esc(m.leftTitle || 'What Meridian is today') + '</h3>' +
       '<p>' + esc(m.what) + '</p>' +
       '<ul class="dash-list">' + m.facts.map(function (f) { return '<li><span>' + f + '</span></li>'; }).join('') + '</ul>';
     $('dash-meridian-gap').innerHTML =
-      '<h3>The gap</h3>' +
+      '<h3>' + esc(m.rightTitle || 'The gap') + '</h3>' +
       '<p>' + esc(m.gap) + '</p>' +
       '<ul class="dash-list">' + m.next.map(function (f) { return '<li><span>' + f + '</span></li>'; }).join('') + '</ul>';
     $('dash-meridian-table').querySelector('tbody').innerHTML = D.sites.map(function (s) {

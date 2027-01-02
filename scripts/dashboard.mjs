@@ -161,20 +161,43 @@ const pad2 = (n) => String(n).padStart(2, '0');
 const iso = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())} ${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
 const tz = (Intl.DateTimeFormat('en-US', { timeZoneName: 'short' }).formatToParts(now).find((p) => p.type === 'timeZoneName') || {}).value || '';
 
-const [pArmature, pMeridian, pEvilTwin, pAsideBot, pMaison, checkout, waitlist, evilHealth] = await Promise.all([
-  probe('https://armature.midnightdev.dev'),
-  probe('https://meridian.midnightdev.dev'),
-  probe('https://eviltwin.midnightdev.dev'),
-  probe('https://asidebot.com'),
-  probe('https://maison-diane-art.vercel.app'),
+const [pArmature, pMeridian, pEvilTwin, pAsideBot, pMaison, checkout, waitlist, evilHealth, eventsResp] = await Promise.all([
+  probe('https://armature.midnightdev.dev', { read: true }),
+  probe('https://meridian.midnightdev.dev', { read: true }),
+  probe('https://eviltwin.midnightdev.dev', { read: true }),
+  probe('https://asidebot.com', { read: true }),
+  probe('https://maison-diane-art.vercel.app', { read: true }),
   probe('https://armature.midnightdev.dev/api/checkout', { read: true }),
   probe('https://meridian.midnightdev.dev/api/waitlist', { read: true }),
   probe('https://eviltwin.midnightdev.dev/v1/health', { read: true }),
+  probe('https://meridian.midnightdev.dev/api/events', { read: true }),
 ]);
 
 const waitlistCount = (() => { try { return JSON.parse(waitlist.text).count; } catch { return null; } })();
 const health = (() => { try { return JSON.parse(evilHealth.text); } catch { return null; } })();
+const eventsSummary = (() => { try { const j = JSON.parse(eventsResp.text); return j && j.ok ? j : null; } catch { return null; } })();
 const checkoutPaused = checkout.status === 503;
+
+const hasSnippet = (p, slug) => {
+  const t = p.text || '';
+  return /<script[^>]+meridian\.js[^>]*>/.test(t) && t.includes(`data-site="${slug}"`);
+};
+const evFor = (slug) => (eventsSummary && eventsSummary.sites && eventsSummary.sites[slug]) || null;
+const evText = (slug) => {
+  const e = evFor(slug);
+  if (!e) return 'no events logged yet';
+  return `${e.total} event${e.total === 1 ? '' : 's'} · ${e.pageviews} pageview${e.pageviews === 1 ? '' : 's'} · ${e.last7} in 7d`;
+};
+function meridianStatus(p, slug, opts = {}) {
+  const hooked = hasSnippet(p, slug);
+  return {
+    hooked,
+    label: hooked ? (opts.source ? 'Source · hooked' : 'Hooked') : 'Not hooked',
+    note: hooked ? `${opts.note || `Loads meridian.js (data-site="${slug}")`} — ${evText(slug)}.` : 'No Meridian script in the live HTML.',
+    template: opts.template || 'No',
+    evidence: hooked ? `Live HTML loads meridian.js (data-site="${slug}").` : 'No Meridian script in live HTML.',
+  };
+}
 
 const liveLabel = (p) => p.ok ? `${p.status}` : (p.status ? `${p.status}` : 'offline');
 
@@ -188,24 +211,26 @@ const sites = [
     url: 'https://armature.midnightdev.dev', repo: '~/projects/armature-kit', vercel: 'armature-kit', theme: 'light · iris',
     live: { ok: pArmature.ok, label: liveLabel(pArmature) },
     armature: 'Kit source — src/css (4 files) + src/js/armature.js. No build step.',
-    meridian: { hooked: false, label: 'Not hooked', note: 'No Meridian script on any page (checked live HTML).', template: 'Ships Meridian — template.html + free starter ZIP', evidence: 'Live HTML has no Meridian script or event call.', },
+    meridian: meridianStatus(pArmature, 'armature', { note: 'Loads meridian.js on all 7 storefront pages', template: 'Ships Meridian — template.html + free starter ZIP' }),
     backend: [
       { name: 'Stripe Checkout', detail: '/api/checkout → $99 Template Pack (metadata product armature-pack-v1)', status: checkoutPaused ? `paused · ${checkout.status}` : `ok · ${checkout.status}` },
       { name: 'Download', detail: '/api/download — verifies a paid Stripe session, serves private-pack/pack.zip + release.json', status: 'live' },
       { name: 'Sales files', detail: 'sales/leads.jsonl, contacts.json, sent.jsonl, outbox/, previews/' },
       { name: 'Sender', detail: 'Gmail (alex@midnightdev.dev) via daily Hermes cron; previews on here.now' },
+      { name: 'Analytics', detail: 'Meridian snippet on storefront pages (data-site="armature")' },
     ],
   },
   {
-    id: 'meridian', name: 'Meridian', role: 'Product-analytics demo brand built on Armature.',
+    id: 'meridian', name: 'Meridian', role: 'Product analytics — the SDK + ingest wearing an Armature demo brand.',
     url: 'https://meridian.midnightdev.dev', repo: '~/projects/meridian', vercel: 'meridian', theme: 'light · iris',
     live: { ok: pMeridian.ok, label: liveLabel(pMeridian) },
     armature: 'Full wrap — src/ vendored from the kit; landing + app.html + meridian-demo.js.',
-    meridian: { hooked: true, label: 'Its own engine', note: 'Runs src/js/meridian-demo.js in the browser — seeded 90-day sample stream, no network.', template: 'Is Meridian (source of the template)', evidence: 'Page loads meridian-demo.js; sample data is client-side, not an ingest API.' },
+    meridian: meridianStatus(pMeridian, 'meridian', { source: true, note: 'Runs meridian.js beside its own meridian-demo.js sample engine', template: 'Is Meridian (source of the template)' }),
     backend: [
+      { name: 'Events API', detail: '/api/events — POST appends to Google Sheet tab "Events"; GET returns the rollup', status: eventsSummary ? `${eventsSummary.total || 0} events` : 'down' },
       { name: 'Waitlist API', detail: '/api/waitlist → Google Sheet tab "Waitlist" (timestamp, email, position, source) + Gmail confirmation & owner notification' },
       { name: 'Live queue', detail: `GET /api/waitlist → ${waitlistCount == null ? 'unavailable' : waitlistCount.toLocaleString('en-US')} (base 1,344 + sheet rows)` },
-      { name: 'Demo engine', detail: 'Browser-only sample stream; no database, no event store' },
+      { name: 'Demo engine', detail: 'Ask demo: browser-only sample stream; real pageviews go through /api/events' },
     ],
   },
   {
@@ -213,12 +238,13 @@ const sites = [
     url: 'https://eviltwin.midnightdev.dev', repo: '~/projects/evil-twin (+ deploy/)', vercel: 'evil-twin', theme: 'verticals dark · tide; main hand-built',
     live: { ok: pEvilTwin.ok, label: liveLabel(pEvilTwin) },
     armature: 'Partial wrap — report scoreboard, account page and 3 verticals use the kit (report/armature); main index.html stays hand-built.',
-    meridian: { hooked: false, label: 'Not hooked', note: 'No Meridian script on any page.', template: 'Three vertical pages built from the Meridian template (dental, freight, county)', evidence: 'vertical-*.html derived from Meridian template; no Meridian analytics.' },
+    meridian: meridianStatus(pEvilTwin, 'evil-twin', { note: 'Loads meridian.js on the main site + account, market, partners and 3 verticals', template: 'Three vertical pages built from the Meridian template (dental, freight, county)' }),
     backend: [
       { name: 'Neon Postgres', detail: 'Licences, activations, partners, referrals', status: health ? `db ${health.db ? 'ok' : 'off'}` : 'unknown' },
       { name: 'Stripe', detail: 'Subscriptions ($19 / $99 / $190), webhook, Connect payouts', status: health ? `stripe ${health.stripe ? 'ok' : 'off'}` : 'unknown' },
       { name: 'OpenAI Vision', detail: '/v1/chat/completions hosted Vision', status: health ? `vision ${health.vision ? 'ok' : 'off'}` : 'unknown' },
       { name: 'Local runs', detail: 'CLI run transcripts in ~/.local/state/eviltwin/runs → eviltwin report' },
+      { name: 'Analytics', detail: 'Meridian snippet on all public pages (data-site="evil-twin")' },
     ],
   },
   {
@@ -226,13 +252,14 @@ const sites = [
     url: 'https://asidebot.com', repo: '~/projects/asidebot', vercel: 'asidebot', theme: 'AsideBot DESIGN.md + Armature frame (bridge.css)',
     live: { ok: pAsideBot.ok, label: liveLabel(pAsideBot) },
     armature: 'Embedded — app/armature in Tailwind v4 layers; palette, fonts and shape stay AsideBot’s.',
-    meridian: { hooked: false, label: 'Not hooked', note: 'Uses Vercel Analytics + custom events instead (SiteAnalytics).', template: 'No', evidence: 'layout.tsx renders <SiteAnalytics /> (Vercel Analytics); no Meridian script.' },
+    meridian: meridianStatus(pAsideBot, 'asidebot', { note: 'Loads meridian.js in the Next root layout; Vercel Analytics still runs in parallel', template: 'No' }),
     backend: [
       { name: 'Neon Postgres', detail: 'Member/group state, ask usage, applications' },
       { name: 'Telegram', detail: 'Bot + /api/telegram-webhook; chat endpoint behind Vercel BotID' },
       { name: 'Stripe', detail: '/api/stripe-webhook' },
       { name: 'Vercel Analytics', detail: 'SiteAnalytics — custom events (group_demo_*, src_* attribution) + beforeSend scrubbing' },
       { name: 'Crons', detail: 'retention, review, uncovered (15m), shadow-summary (hourly), health-check (15m)' },
+      { name: 'Analytics', detail: 'Meridian snippet in app/layout.tsx (data-site="asidebot")' },
     ],
   },
   {
@@ -240,10 +267,11 @@ const sites = [
     url: 'https://maison-diane-art.vercel.app', repo: '~/projects/african-art-director/site', vercel: 'maison-diane', theme: 'light · ember',
     live: { ok: pMaison.ok, label: liveLabel(pMaison) },
     armature: 'Full wrap — single index.html rebuilt on the kit; site/src vendored.',
-    meridian: { hooked: false, label: 'Not hooked', note: 'No Meridian script; no analytics of any kind.', template: 'No', evidence: 'Live HTML has no analytics or Meridian tags.' },
+    meridian: meridianStatus(pMaison, 'maison-diane', { note: 'Loads meridian.js on the storefront', template: 'No' }),
     backend: [
       { name: 'None', detail: 'Static HTML + items.json; bag and product switching run client-side' },
       { name: 'Contact', detail: 'mailto mdiane62@yahoo.com; checkout is a toast (no payment backend)' },
+      { name: 'Analytics', detail: 'Meridian snippet on site/index.html (data-site="maison-diane")' },
     ],
   },
 ];
@@ -259,9 +287,9 @@ const backends = [
   },
   {
     site: 'Meridian',
-    store: 'Vercel function /api/waitlist → Google Sheet + Gmail',
-    holds: `Waitlist rows (timestamp, email, position, source) in tab "Waitlist"; confirmation email + owner notification from alex@midnightdev.dev; GET returns queue count (base 1,344 + rows${waitlistCount == null ? '' : ` = ${waitlistCount.toLocaleString('en-US')}`}).`,
-    open: `<a href="${vlink('meridian')}" target="_blank" rel="noopener">Vercel · meridian ↗</a> · env <code>WAITLIST_SHEET_ID</code> · Gmail alex@midnightdev.dev`,
+    store: 'Vercel functions /api/events + /api/waitlist → Google Sheet + Gmail',
+    holds: `Events tab rows (timestamp, site, event, path, referrer, props) from every hooked site — GET /api/events rolls them up (${eventsSummary && typeof eventsSummary.total === 'number' ? eventsSummary.total + ' events so far' : 'summary unavailable'}). Waitlist rows in tab "Waitlist" + confirmation email & owner notification; GET /api/waitlist returns queue count (base 1,344 + rows${waitlistCount == null ? '' : ` = ${waitlistCount.toLocaleString('en-US')}`}).`,
+    open: `<a href="https://meridian.midnightdev.dev/api/events" target="_blank" rel="noopener">/api/events ↗</a> · <a href="${vlink('meridian')}" target="_blank" rel="noopener">Vercel · meridian ↗</a> · env <code>WAITLIST_SHEET_ID</code>`,
   },
   {
     site: 'Evil Twin',
@@ -287,30 +315,41 @@ const hookedOther = sites.filter((s) => s.meridian.hooked && s.id !== 'meridian'
 const liveCount = sites.filter((s) => s.live.ok).length;
 const withBackend = 4;
 const sameBuild = drift.rows.every((r) => r.ref === drift.consumerRef);
+const eventSites = (eventsSummary && eventsSummary.sites) || {};
+const evTotal = eventsSummary && typeof eventsSummary.total === 'number' ? eventsSummary.total : 0;
+const evPageviews = Object.values(eventSites).reduce((a, s) => a + (s.pageviews || 0), 0);
+const evLast7 = Object.values(eventSites).reduce((a, s) => a + (s.last7 || 0), 0);
+const hookedNames = sites.filter((s) => s.meridian.hooked && s.id !== 'meridian').map((s) => s.id === 'maison' ? 'maison-diane' : s.id === 'eviltwin' ? 'evil-twin' : s.id);
 
 const data = {
   generatedAt: iso,
   tz,
   stats: [
     { value: `${liveCount} / ${sites.length}`, label: 'core sites answering 200', meta: 'live probe at build' },
-    { value: `${hookedOther} / ${sites.length - 1}`, label: 'other sites with Meridian hooked up', meta: 'Meridian runs only on its own demo' },
+    { value: `${hookedOther} / ${sites.length - 1}`, label: 'other sites with Meridian hooked up', meta: hookedOther === sites.length - 1 ? 'snippet live on all four' : 'check live HTML' },
+    { value: `${evTotal.toLocaleString('en-US')}`, label: 'Meridian events captured', meta: `${evPageviews} pageviews · ${evLast7} in last 7 days` },
     { value: `${withBackend} / ${sites.length}`, label: 'core sites with a real backend', meta: 'Armature · Meridian · Evil Twin · AsideBot' },
     { value: `${drift.rows.length} / ${drift.rows.length}`, label: 'consumers on one kit build', meta: `${sameBuild ? 'all @ ' + drift.consumerRef : 'mixed'} · kit HEAD ${drift.head}` },
   ],
   sites,
   meridian: {
-    what: `Meridian is a standalone product-analytics brand (${sites[1].url}) built on Armature. Its “Ask Meridian” answers and charts are a browser demo over a seeded 90-day sample stream; its only real backend is the waitlist.`,
+    what: `Meridian (${sites[1].url}) is the portfolio's product analytics, built on Armature. The landing's Ask box is still a browser demo over a seeded 90-day sample; the live layer is the SDK: meridian.js → /api/events → Google Sheet.`,
     facts: [
-      `Demo engine: <code>src/js/meridian-demo.js</code> — deterministic sample events + rule-based answers, no network, no keys.`,
-      `Real backend: <code>POST /api/waitlist</code> → Google Sheet tab <code>Waitlist</code> + Gmail confirmation and owner notification.`,
-      `Live queue: <strong>${waitlistCount == null ? '—' : waitlistCount.toLocaleString('en-US')}</strong> (base 1,344 + sheet rows) via <code>GET /api/waitlist</code>.`,
-      `Hooked up to other sites: <strong>none</strong> — ${hookedOther} of the other ${sites.length - 1} core sites load a Meridian script or post events to it.`,
+      `SDK: <code>meridian.js</code> — one script tag; sends <code>page_view</code> on load and SPA route changes, plus explicit <code>window.meridian.track(name, props)</code>. No cookies.`,
+      `Ingest: <code>POST /api/events</code> → Google Sheet tab <code>Events</code> (timestamp, site, event, path, referrer, props); CORS open, batches ≤ 20.`,
+      `Hooked: <strong>${hookedOther} of ${sites.length - 1}</strong> other core sites load the snippet${hookedNames.length ? ` (${hookedNames.join(', ')})` : ''}, plus Meridian itself.`,
+      `Live rollup: <strong>${evTotal}</strong> events · ${evPageviews} pageviews · ${evLast7} in the last 7 days, via <code>GET /api/events</code>.`,
+      `Waitlist queue: <strong>${waitlistCount == null ? '—' : waitlistCount.toLocaleString('en-US')}</strong> (base 1,344 + sheet rows) via <code>GET /api/waitlist</code>.`,
     ],
-    gap: 'Meridian has no embed snippet or event-ingest endpoint yet: the landing promises “one line of SDK”, but the shipped code is the demo engine plus the waitlist. So analytics is not yet “in one spot” — it is per-site or absent.',
+    leftTitle: 'What Meridian is today',
+    rightTitle: 'Live network',
+    gap: 'Every hooked site posts pageviews into one Google Sheet tab (Events); GET /api/events returns the per-site rollup. Aggregate-only, no cookies, no database — the sheet is the store.',
     next: [
-      `AsideBot is the only site with live analytics (Vercel Analytics); Armature, Meridian, Evil Twin and Maison Diane have none.`,
-      `If Meridian should be the portfolio analytics layer: ship <code>meridian.js</code> + <code>/api/events</code>, then add the snippet to each site.`,
-      `If Meridian stays a product: keep its dashboard separate and pick one analytics tool for the five sites (Vercel Analytics is already wired on AsideBot).`,
+      ...(Object.keys(eventSites).length
+        ? Object.entries(eventSites).sort((a, b) => b[1].total - a[1].total).slice(0, 6).map(([slug, s]) => `Events so far — <strong>${slug}</strong>: ${s.total} total · ${s.pageviews} pageviews · top page <code>${s.topPage || '/'}</code> · last ${s.last ? s.last.slice(0, 16).replace('T', ' ') + 'Z' : '—'}.`)
+        : ['No events logged yet — open any hooked site in a browser and the first page_view lands immediately.']),
+      `AsideBot still sends its own Vercel Analytics events; Meridian runs alongside it, not instead of it.`,
+      `Templates, the Meridian starter and the rebuild previews are static and not instrumented yet — only the five core sites carry the snippet.`,
     ],
   },
   backends,
@@ -329,4 +368,4 @@ const out = tpl
   .replace('{{KIT_JS}}', () => kitJs)
   .replace('{{DATA}}', () => escapeData(data));
 writeFileSync(path.join(ROOT, 'dashboard.html'), out);
-console.log(`dashboard.html written — ${out.length} bytes · ${iso} · live ${liveCount}/${sites.length} · Meridian hooked elsewhere ${hookedOther}/${sites.length - 1} · waitlist ${waitlistCount ?? 'n/a'} · checkout ${checkout.status}`);
+console.log(`dashboard.html written — ${out.length} bytes · ${iso} · live ${liveCount}/${sites.length} · Meridian hooked elsewhere ${hookedOther}/${sites.length - 1} · events ${evTotal} · waitlist ${waitlistCount ?? 'n/a'} · checkout ${checkout.status}`);
