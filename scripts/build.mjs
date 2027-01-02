@@ -10,7 +10,7 @@ const storefront = ['brief.js','availability.js','preview.js'];
 const shared = [...storefront,'src','templates','assets','LICENSE','CREDITS.md','DESIGN.md','favicon.svg'];
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist');
-for (const f of [...pages,...shared,'robots.txt','sitemap.xml','llms.txt','llms-full.txt','index.md','rebuilds.md','pack.md','rebuilds']) {
+for (const f of [...pages,...shared,'robots.txt','sitemap.xml','llms.txt','llms-full.txt','index.md','rebuilds.md','pack.md','rebuilds','3707f46318f9febdd9cecf30c562ee5a.txt']) {
   cpSync(f,'dist/'+f,{recursive:true});
 }
 const files = {};
