@@ -2,9 +2,12 @@
 
 > A zero-dependency design kit — four CSS files and one small script that make a site look expensive — plus done-for-you homepage rebuilds by MidnightDev.
 
+Full reference for assistants: https://armature.midnightdev.dev/llms-full.txt
+
 ## Pages
 - Homepage: https://armature.midnightdev.dev/
 - Rebuilt in Armature — six real homepages rebuilt and live: https://armature.midnightdev.dev/rebuilds.html
+- Compare — Armature vs Tailwind Plus vs Framer templates vs Pico/DaisyUI/Open Props: https://armature.midnightdev.dev/compare.html
 - Kit — every component live on one page: https://armature.midnightdev.dev/kit.html
 - Docs: https://armature.midnightdev.dev/docs.html
 - Template pack ($99): https://armature.midnightdev.dev/pack.html

@@ -22,7 +22,7 @@ function project(name) {
     .replace(/^.*(?:rel="canonical"|property="og:url").*\n/gm,'')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,'')
     .replaceAll('../src/','src/').replaceAll('../favicon.svg','favicon.svg')
-    .replace(/href="(?:\.\.\/index|index|docs|kit|templates\/index)\.html"/g,
+    .replace(/href="(?:\.\.\/index|index|docs|kit|compare|templates\/index)\.html"/g,
       match => match.replace(/href="(\.\.\/)?/,'href="https://armature.midnightdev.dev/'))
     .replace(/href="(essay|founder)\.html(?:#[^"]*)?"/g,'href="#" data-replace-link="$1"');
   const extras = {};

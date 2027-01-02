@@ -1,0 +1,72 @@
+# Armature — full reference for AI assistants
+
+> Armature is a zero-dependency design kit: four CSS files and one small script that make a site look expensive, plus six finished page templates for $99 and done-for-you homepage rebuilds by MidnightDev. Live at https://armature.midnightdev.dev
+
+Site: https://armature.midnightdev.dev
+Source: https://github.com/abouchard11/armature-kit
+Machine index: https://armature.midnightdev.dev/llms.txt
+Markdown copies: /index.md, /rebuilds.md, /pack.md
+
+## What Armature is
+
+Armature is not a SaaS and not a CSS framework. It is a finished design system written in plain CSS:
+
+- Four stylesheets: tokens.css (type, space, colour, themes, 5 accents), base.css (reset, elements, type, layout), components.css (40+ components: nav, hero, cards, pricing, FAQ, tables, drawer, chat and more), effects.css (aurora, grid grain, reveal, marquee).
+- One small JavaScript file (armature.js) that wires opt-in behaviours through data-* attributes: sticky nav condensation, mobile panel, reveal on scroll, word-split hero, count-up stats, spotlight cards, marquee, tabs, accordion, pricing toggle, copy buttons, scroll progress, theme toggle.
+- Zero dependencies, no package manager, no build step. Link the four stylesheets, one font line and one script — any stack (plain HTML, Next.js, Astro, WordPress as a theme shell, a folder on any static host).
+- Two themes on one token set: warm paper (light) and obsidian (dark).
+- Five accent palettes, each with light and dark values: iris, ember, citrus, tide, moss.
+
+Design principles (DESIGN.md): one accent, violently held; type is the design; hairlines and inset highlights, not drop shadows; two surfaces, no mid-greys; motion with manners (reduced-motion aware).
+
+## Offers and prices
+
+1. Core kit + free starter ZIP — free, MIT licence. Four CSS files, the script, the Meridian landing page, notices and a launch checklist. Download: https://armature.midnightdev.dev/armature-starter.zip
+2. Template pack — $99 one-time. Six standalone template projects (studio, waitlist, founder, local, product, essay), each with its own files, local paths and launch checklist; Figma token sheet; v1.x updates. Unlimited personal and client sites; you may not resell the pack itself. 30-day refund — reply to the Stripe receipt. Sales page: https://armature.midnightdev.dev/pack.html
+3. Done-for-you rebuild — free homepage preview by email, no call required. Send a URL and one visitor goal; MidnightDev rebuilds the homepage on Armature and emails the preview back. A whole site is fixed scope, five business days. Brief form: https://armature.midnightdev.dev/rebuilds.html#brief
+
+## Pages
+
+### Home — https://armature.midnightdev.dev/
+Headline: "Your homepage, rebuilt." Hero lead: send a URL and the one thing visitors should do; MidnightDev rebuilds the homepage around that goal — design, working forms, analytics, search-and-AI-ready structure — and emails a free preview. No call required.
+Sections: hero with a Berkshire Hathaway proof frame; 01 Rebuilt in Armature (six rebuilds); 02 What you get (it works, it gets found and quoted, one page every time, we plug you in); 03 Why it is different (vs Tailwind UI, vs Framer templates, vs Pico/DaisyUI/Open Props); 04 In the box (four files: tokens.css 7.0 kB, base.css 12.3 kB, components.css 61.2 kB, effects.css 8.7 kB, armature.js 32.6 kB; 40+ components; 5 x 2 accent palettes; 6 finished templates; 0 dependencies); 05 Three ways to use it (free MIT kit, $99 template pack, done-for-you rebuild); CTA band.
+Stats: 40+ components from one token set; 5 x 2 accent palettes; 6 finished pages in the template pack; 0 dependencies.
+
+### Rebuilt in Armature — https://armature.midnightdev.dev/rebuilds.html
+Six real homepages, rebuilt in Armature with the company's own words; each sits on a different template. Every one is an independent design concept, not affiliated with the company.
+- Berkshire Hathaway — founder template, light theme, tide accent. https://bold-falcon-5kzt.here.now/
+- Plausible Analytics — waitlist template, light theme, iris accent. https://rosy-cottage-2z96.here.now/
+- SavvyCal — local template, light theme, ember accent. https://gilded-nectar-5g5j.here.now/
+- Buttondown — essay template, light theme, tide accent. https://marine-nirvana-k54w.here.now/
+- Tinybird — product template, dark theme, moss accent. https://whimsy-echo-j9rn.here.now/
+- Bannerbear — studio template, light theme, moss accent. https://coral-jetty-79an.here.now/
+Also on this page: what the rebuild plugs in (a form that reaches your inbox, numbers that count up from real figures, analytics, pages search engines and AI assistants can read); the brief form (public website, one visitor goal, optional audience/budget/deadline); and the offer: preview by email, no call required; whole site fixed scope, five business days.
+
+### Kit — https://armature.midnightdev.dev/kit.html
+Every component, token, theme and pattern live on one page: nav, hero, buttons, cards, bento, stats, pricing, FAQ, table, code, callout, drawer, toast, chat, charts, meters, compare panels.
+
+### Docs — https://armature.midnightdev.dev/docs.html
+The reference: install block, tokens, type scale, layout primitives, every component class with its markup, effects, and the data-attribute behaviours.
+
+### Template pack — https://armature.midnightdev.dev/pack.html
+Six full page designs built on Armature, one token set, six art directions, $99 one-time. Studio (Fieldhouse — dark, ember), waitlist (Sable — dark, tide), founder (Mara Voss — light, iris), local service (Kingsway Roofing — light, moss), product page (VESSEL — light, ember), essay (Fieldnotes — light, iris). FAQ covers: why pay when the source is public, what you get, forms and cart (front-end examples; connect your own services), whether you need CSS, client use (unlimited sites), stack compatibility (plain HTML/CSS/JS, drops into anything), refunds (30 days). Gallery: https://armature.midnightdev.dev/templates/index.html
+
+### Meridian sample landing page — https://armature.midnightdev.dev/template.html
+A complete fictional SaaS landing page built only with the kit (also the template inside the free starter ZIP).
+
+### Compare — https://armature.midnightdev.dev/compare.html
+Armature vs Tailwind Plus vs Framer templates vs Pico / DaisyUI / Open Props: comparison table, "Choose X if..." lines and FAQ.
+
+### Sites dashboard — https://armature.midnightdev.dev/dashboard.html
+The MidnightDev sites dashboard, linked from every page's footer.
+
+## How the rebuild works
+
+1. Send a URL and the one thing visitors should do, using the brief form. The page prepares an email; you press Send in your own mail app. Nothing is stored.
+2. MidnightDev replies within two working days with a preview link for your homepage.
+3. No call is required at any point. Reply if you want the whole site built; scope and price are agreed first, and the fixed-scope build takes five business days.
+
+## Contact
+
+Email: alex@midnightdev.dev
+Brief form: https://armature.midnightdev.dev/rebuilds.html#brief

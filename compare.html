@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="iris">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Armature compared — vs Tailwind Plus, Framer templates, Pico, DaisyUI and Open Props</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="An honest comparison: Armature against Tailwind Plus, a Framer template, and Pico, DaisyUI and Open Props — table, who each one is for, and FAQ.">
+  <link rel="canonical" href="https://armature.midnightdev.dev/compare.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Armature compared — Tailwind Plus, Framer templates, Pico, DaisyUI, Open Props">
+  <meta property="og:description" content="An honest comparison: what each kit gives you, what it costs, when it needs a build step, and who each one is for.">
+  <meta property="og:url" content="https://armature.midnightdev.dev/compare.html">
+  <meta property="og:image" content="https://armature.midnightdev.dev/assets/rebuilds/berkshire-preview-desktop.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="text/markdown" href="llms-full.txt">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>(function(){try{var d=document.documentElement,t=localStorage.getItem('armature-theme');if(t)d.setAttribute('data-theme',t);var a=localStorage.getItem('armature-accent');if(a)d.setAttribute('data-accent',a);d.classList.add('js')}catch(e){document.documentElement.classList.add('js')}})();</script>
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="src/css/effects.css">
+  <script src="src/js/armature.js" defer></script>
+  <style>
+    /* Page-level only. All colour from tokens. */
+    .cmp { min-width: 56rem; }
+    .cmp th, .cmp td { padding-right: 1.25em; }
+    .cmp td:first-child, .cmp th:first-child { width: 15%; min-width: 9rem; font-weight: 600; }
+    .cmp__arm { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+    .cmp thead th.cmp__arm { color: var(--ink); }
+    .cmp thead th { white-space: nowrap; }
+    .cmp__note { font-size: var(--text-xs); color: var(--ink-3); }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav" data-nav>
+  <div class="container">
+    <div class="nav">
+      <a class="nav__brand" href="index.html" aria-label="Armature, home">
+        <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M8 16.5 12 7.5l4 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="17.5" cy="6.5" r="1.75" fill="var(--accent-hi)"/>
+        </svg>
+        Armature
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a class="nav__link" href="rebuilds.html">Rebuilds</a>
+        <a class="nav__link" href="templates/index.html">Templates</a>
+        <a class="nav__link" href="kit.html">Kit</a>
+        <a class="nav__link" href="docs.html">Docs</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" aria-pressed="false">
+          <svg class="icon icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+        </button>
+        <a class="btn btn--secondary btn--sm hide-sm" href="pack.html#pricing">View the pack — $99</a>
+        <button class="nav__toggle icon-btn" type="button" data-nav-toggle aria-controls="nav-panel" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  <div class="nav__panel" id="nav-panel" data-nav-panel>
+    <a class="nav__link" href="rebuilds.html">Rebuilds</a>
+    <a class="nav__link" href="templates/index.html">Templates</a>
+    <a class="nav__link" href="kit.html">Kit</a>
+    <a class="nav__link" href="docs.html">Docs</a>
+    <a class="nav__link" href="compare.html" aria-current="page">Compare</a>
+    <div class="btn-group" style="margin-top:var(--sp-4)">
+      <a class="btn btn--primary btn--block" href="pack.html#pricing">View the pack — $99</a>
+      <a class="btn btn--ghost btn--block" href="armature-starter.zip" download>Free starter ZIP</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <span class="badge badge--accent hero__badge"><span class="badge__dot"></span>Compare · updated 1 January 2027</span>
+          <h1 class="display hero__title">Armature, <em>compared</em>.</h1>
+          <p class="lead hero__lead">Armature vs Tailwind Plus vs a Framer template vs Pico, DaisyUI and Open Props. What each one gives you, what it costs, and — plainly — who each one is for.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="armature-starter.zip" download>Free starter ZIP ↓</a>
+            <a class="btn btn--ghost btn--lg" href="#table">See the table</a>
+          </div>
+          <p class="proof-strip"><span>Core kit MIT · free.</span> <a href="pack.html#pricing">Six templates, $99 once →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 — The table -->
+  <section class="section section--line" id="table">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">01 — Side by side</p>
+        <h2 class="headline">One question per row. <em>The honest answers.</em></h2>
+        <p class="lead">We are not affiliated with Tailwind Labs, Framer, or the authors of Pico, DaisyUI and Open Props. Where one of them is the better pick, we say so below.</p>
+      </div>
+
+      <div class="table-wrap" role="region" aria-labelledby="table-title" tabindex="0" data-reveal>
+        <table class="table cmp">
+          <caption class="sr-only">Armature compared with Tailwind Plus, a Framer template, and Pico, DaisyUI and Open Props</caption>
+          <thead>
+            <tr>
+              <th id="table-title" scope="col">Question</th>
+              <th class="cmp__arm" scope="col">Armature</th>
+              <th scope="col">Tailwind Plus</th>
+              <th scope="col">Framer template</th>
+              <th scope="col">Pico · DaisyUI · Open Props</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>What it is</td>
+              <td class="cmp__arm">A finished design system in four CSS files and one small script, plus six page templates.</td>
+              <td>A component library from the Tailwind CSS team: UI blocks, page templates and the Catalyst React kit.</td>
+              <td>A designed page you edit by hand in Framer's editor and publish from Framer.</td>
+              <td>Free building blocks: Pico is classless CSS defaults, DaisyUI is Tailwind component classes, Open Props is design tokens only.</td>
+            </tr>
+            <tr>
+              <td>Price</td>
+              <td class="cmp__arm">Core kit free (MIT). Six-template pack $99 once. Done-for-you rebuild: free preview.</td>
+              <td>$299 one-time Personal licence at list. Closed to new customers since 9&nbsp;September&nbsp;2026; existing buyers keep access.</td>
+              <td>Per-template purchase, plus a monthly Framer site plan to publish on your own domain.</td>
+              <td>Free, MIT-licensed.</td>
+            </tr>
+            <tr>
+              <td>Build step</td>
+              <td class="cmp__arm">None. Link four stylesheets, one font line and one script.</td>
+              <td>Tailwind CSS, compiled.</td>
+              <td>None — it is a hosted editor.</td>
+              <td>Pico and Open Props: none. DaisyUI: Tailwind build.</td>
+            </tr>
+            <tr>
+              <td>Where the page lives</td>
+              <td class="cmp__arm">Your repo — plain HTML, CSS and one JS file you can open, diff and grep.</td>
+              <td>Your repo, written as Tailwind utility classes.</td>
+              <td>In Framer's editor and hosting.</td>
+              <td>Your repo.</td>
+            </tr>
+            <tr>
+              <td>Who makes the design decisions</td>
+              <td class="cmp__arm">Armature does, once: type scale (display 120, body 15), hairline rings instead of shadows, one accent rule, five accents × light and dark.</td>
+              <td>Neutral utilities — you compose the look.</td>
+              <td>The template's designer.</td>
+              <td>Neutral defaults — you compose the look.</td>
+            </tr>
+            <tr>
+              <td>Finished pages included</td>
+              <td class="cmp__arm">Six — studio, waitlist, founder, local, product and essay — each with its own art direction, proved on six live rebuilds.</td>
+              <td>Yes: marketing blocks, site templates and app templates.</td>
+              <td>The template is the one page.</td>
+              <td>None. Parts and tokens only.</td>
+            </tr>
+            <tr>
+              <td>Works in any stack</td>
+              <td class="cmp__arm">Yes — plain HTML, static hosts, Next.js, Astro, or WordPress as a theme shell.</td>
+              <td>Inside Tailwind CSS projects (HTML, React, Vue).</td>
+              <td>Only in Framer.</td>
+              <td>Pico: any. DaisyUI: Tailwind projects. Open Props: any.</td>
+            </tr>
+            <tr>
+              <td>Search and AI ready</td>
+              <td class="cmp__arm">Shipped on this site: clean metadata, structured data, llms.txt, llms-full.txt and markdown copies of the top pages.</td>
+              <td>You add it.</td>
+              <td>SEO fields per template.</td>
+              <td>You add it.</td>
+            </tr>
+            <tr>
+              <td>Try it before paying</td>
+              <td class="cmp__arm">Free starter ZIP (Meridian landing page + the whole kit). 30-day refund on the pack, reply to the Stripe receipt.</td>
+              <td>No longer sold to new buyers.</td>
+              <td>Preview the template in the marketplace.</td>
+              <td>Free to download.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp__note" style="margin-top:var(--sp-4)">Prices and availability are the vendors' own and change. Tailwind Plus list price and the 9 September 2026 sign-up closure are from Tailwind Labs' published pages and announcement; check them before buying. Armature facts describe this site as built on 1 January 2027.</p>
+    </div>
+  </section>
+
+  <!-- 02 — Choose X if -->
+  <section class="section" id="choose">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">02 — Pick by the job</p>
+        <h2 class="headline">Choose the one that <em>fits the job</em>.</h2>
+        <p class="lead">Four honest recommendations, including the three where Armature is not the answer.</p>
+      </div>
+      <div class="cols-2" data-stagger>
+        <article class="card" data-reveal>
+          <p class="eyebrow">Choose Armature if…</p>
+          <h3 class="card__title">You want a finished look, not parts.</h3>
+          <p class="card__text">You want the type scale, spacing, hairline rings and one accent rule already decided — six finished pages, plain CSS you can read every line of, no build step and a one-time price.</p>
+          <p class="caption" style="margin-top:var(--sp-4)"><a class="accent-text" href="armature-starter.zip" download>Start with the free starter ZIP →</a></p>
+        </article>
+        <article class="card" data-reveal>
+          <p class="eyebrow">Choose Tailwind Plus if…</p>
+          <h3 class="card__title">You already own it, or live in Tailwind.</h3>
+          <p class="card__text">Your team writes Tailwind utility classes every day and you need React or Vue app UI (Catalyst) as well as marketing blocks. Note it closed to new customers on 9 September 2026, so a new licence means an existing holder's seat or a different kit.</p>
+        </article>
+        <article class="card" data-reveal>
+          <p class="eyebrow">Choose a Framer template if…</p>
+          <h3 class="card__title">You want to edit visually.</h3>
+          <p class="card__text">You would rather drag, click and publish than touch HTML — and you accept the monthly site plan and that the page lives in Framer's editor rather than in your repo.</p>
+        </article>
+        <article class="card" data-reveal>
+          <p class="eyebrow">Choose Pico, DaisyUI or Open Props if…</p>
+          <h3 class="card__title">You want a free base and your own taste.</h3>
+          <p class="card__text">Pico for semantic documents and forms, DaisyUI inside a Tailwind project, Open Props as tokens for a system you are designing yourself — free, and happy to make the composition decisions on your own.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — Why it is different (reused from the home page) -->
+  <section class="section section--line" id="different">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">03 — Why it is different</p>
+        <h2 class="headline">You have seen component kits. This is a <em>finished look</em>.</h2>
+        <p class="lead">Most kits hand you parts and wish you luck. Armature makes the design decisions once, in plain CSS, and proves them on real homepages.</p>
+      </div>
+      <div class="cols-3" data-stagger>
+        <article class="card" data-reveal>
+          <p class="eyebrow">vs Tailwind UI</p>
+          <h3 class="card__title">40 parts, already composed.</h3>
+          <p class="card__text">Tailwind UI gives you hundreds of recipes inside a build step. Armature gives you a type scale, a hairline system, one accent rule and six finished pages — plain CSS you drop into any stack.</p>
+        </article>
+        <article class="card" data-reveal>
+          <p class="eyebrow">vs Framer templates</p>
+          <h3 class="card__title">HTML you own, not a page you rent.</h3>
+          <p class="card__text">No editor, no subscription, no lock-in. Four stylesheets to open, diff and grep; tokens to search and replace; deploy the folder anywhere.</p>
+        </article>
+        <article class="card" data-reveal>
+          <p class="eyebrow">vs Pico · DaisyUI · Open Props</p>
+          <h3 class="card__title">A point of view, not primitives.</h3>
+          <p class="card__text">Neutral defaults leave every decision to you. Armature makes them: display at 120, body at 15, rings instead of shadows, motion that stops when the viewer asks.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — FAQ -->
+  <section class="section section--line" id="faq">
+    <div class="container container--narrow">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">04 — Questions</p>
+        <h2 class="headline">Before you <em>choose</em>.</h2>
+      </div>
+      <div class="faq" data-accordion="single">
+        <details class="faq__item">
+          <summary class="faq__q">Is Armature really free?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>The core kit is MIT-licensed — four CSS files and one small script, free forever, with a free starter ZIP that includes the Meridian landing page. The $99 template pack is optional: six standalone template projects with their own files, launch checklists, Figma tokens and v1.x updates. Reply to your Stripe receipt within 30 days for a refund.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">Do I need npm, Tailwind or a build step?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>No. Link the four stylesheets, the one font line and the one script, then write plain HTML. It drops into a static folder, Next.js, Astro, or WordPress as a theme shell — anywhere a stylesheet works.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">How is this different from Tailwind UI / Tailwind Plus?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Tailwind Plus gives you hundreds of recipes to compose inside a Tailwind build step. Armature gives you 40+ components already composed into a type scale, a hairline system, one accent rule and six finished pages — plain CSS, no build step, one-time price. Tailwind Plus is the better pick if you already own it and your team writes Tailwind every day.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">Why would I pick this over a Framer template?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>You get HTML you own rather than a page you rent: four stylesheets to open, diff and grep, tokens to search and replace, and the folder deploys anywhere. A Framer template is the better pick if you want to edit visually and never touch HTML.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">What about Pico, DaisyUI and Open Props?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>They are good, free, and a different job: Pico gives neutral defaults for plain HTML, DaisyUI gives component classes inside Tailwind, and Open Props gives design tokens with no components. Each leaves the page-level decisions to you. Armature makes them: display at 120, body at 15, rings instead of shadows, motion that stops when the viewer asks — and proves them on six real homepages.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">What is the cheapest way to try it?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Download the <a class="accent-text" href="armature-starter.zip" download>free starter ZIP</a> and open it in a browser. Or <a class="accent-text" href="rebuilds.html#brief">send us your URL</a> and we email you a free homepage preview — no call required.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">Can you build the page for me instead?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>Yes. Send your URL and one visitor goal; we rebuild your homepage on Armature and email the preview back, free. If you want the whole site built, we agree on scope and price first — fixed scope, five business days.</p></div>
+        </details>
+        <details class="faq__item">
+          <summary class="faq__q">Are the competitor prices on this page current?<span class="faq__icon" aria-hidden="true"></span></summary>
+          <div class="faq__a"><p>They were checked on 1 January 2027 from each vendor's own pages and announcement (Tailwind Labs closed Tailwind Plus to new customers on 9 September 2026). They are the vendors' to change — check before you buy.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-band cta-band--invert" data-reveal>
+        <div class="bg-grid" aria-hidden="true"></div>
+        <p class="eyebrow">Start here</p>
+        <h2 class="headline">Try the free kit. <em>Then decide.</em></h2>
+        <p class="lead cta-band__lead">The whole design system is four files. Download it, open the starter page, and compare for yourself.</p>
+        <div class="hero__actions" style="justify-content:center">
+          <a class="btn btn--primary btn--lg" href="armature-starter.zip" download>Free starter ZIP ↓</a>
+          <a class="btn btn--secondary btn--lg" href="rebuilds.html#brief">Get a free preview</a>
+        </div>
+        <p class="proof-strip" style="justify-content:center"><span>Free preview by email · no call required.</span></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="nav__brand" href="index.html" aria-label="Armature, home">
+          <svg class="nav__mark" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M8 16.5 12 7.5l4 9" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="17.5" cy="6.5" r="1.75" fill="var(--accent-hi)"/>
+          </svg>
+          Armature
+        </a>
+        <p class="footer__about">A design kit for sites that need to look expensive. Four CSS files, no build step — core kit MIT-licensed, template pack $99.</p>
+      </div>
+      <nav class="footer__col" aria-label="Kit">
+        <p class="footer__label">Kit</p>
+        <a href="kit.html#inside">Inside</a>
+        <a href="kit.html#components">Components</a>
+        <a href="kit.html#tokens">Tokens</a>
+        <a href="kit.html#patterns">Patterns</a>
+      </nav>
+      <nav class="footer__col" aria-label="Pages">
+        <p class="footer__label">Pages</p>
+        <a href="rebuilds.html">Rebuilds</a>
+        <a href="templates/index.html">Templates</a>
+        <a href="compare.html">Compare</a>
+        <a href="template.html">Landing page</a>
+        <a href="pack.html">Template pack</a>
+        <a href="docs.html">Docs</a>
+        <a href="dashboard.html">Sites dashboard</a>
+      </nav>
+      <nav class="footer__col" aria-label="Sources">
+        <p class="footer__label">Sources</p>
+        <a href="https://github.com/abouchard11/armature-kit" target="_blank" rel="noopener">GitHub</a>
+        <a href="CREDITS.md">Credits</a>
+        <a href="DESIGN.md">Design system</a>
+        <a href="LICENSE">Licence · MIT</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Armature · built by <a class="accent-text" href="https://midnightdev.dev" rel="noopener">MidnightDev</a></span>
+      <span class="mono">Built with Armature, obviously.</span>
+    </div>
+  </div>
+  <div class="footer__wordmark" aria-hidden="true">ARMATURE</div>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+</body>
+</html>

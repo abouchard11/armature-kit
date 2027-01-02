@@ -1,4 +1,20 @@
+# Armature — armature.midnightdev.dev
+# Machine index: https://armature.midnightdev.dev/llms.txt
+# Full reference: https://armature.midnightdev.dev/llms-full.txt
+
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://armature.midnightdev.dev/sitemap.xml
