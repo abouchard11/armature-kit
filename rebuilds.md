@@ -55,7 +55,7 @@ Tell us the page and pick one goal. We send you a redesign to review by email. N
 2. Most important visitor action: Request a quote · Book a call · Buy a product · Start a trial · Join a list · Other
 3. Optional: audience, budget or deadline
 
-What happens next: the brief prepares an email in your own mail app; you press Send. We reply within two working days with a preview link. No call is required — reply if you want the whole site. Want the full site built? We agree on scope and price first. The fixed-scope build takes five business days.
+What happens next: the brief prepares an email in your own mail app; you press Send. We reply within two working days with a preview link. No call is required — reply if you want the whole site. Want the full site built? Pricing is custom — we agree the scope and a fixed quote first, then build it in five business days.
 
 Brief form: https://armature.midnightdev.dev/rebuilds.html#brief
 Direct email: alex@midnightdev.dev (subject: Homepage preview)

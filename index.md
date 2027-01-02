@@ -61,7 +61,7 @@ Four files. No framework, no package manager, no config.
 
 - **Free · MIT — four CSS files.** The whole design system: 40+ components, five accents, light and dark. No account, no build step, no licence fee. https://armature.midnightdev.dev/armature-starter.zip
 - **$99 once — six client starters.** Six standalone project folders, each with its own launch checklist. Reuse for unlimited client sites. Includes Figma tokens and v1.x updates. https://armature.midnightdev.dev/pack.html#pricing
-- **Done for you — we rebuild your site.** Send a URL. We rebuild your homepage on Armature and send the preview back — free. Whole sites run fixed scope, five business days. https://armature.midnightdev.dev/rebuilds.html#brief
+- **Done for you — we rebuild your site.** Send a URL. We rebuild your homepage on Armature and send the preview back — free. A whole site is custom-priced: we agree the scope and a fixed quote first, then build in five business days. https://armature.midnightdev.dev/rebuilds.html#brief
 
 ## Pages
 

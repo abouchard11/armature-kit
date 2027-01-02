@@ -23,7 +23,7 @@ Design principles (DESIGN.md): one accent, violently held; type is the design; h
 
 1. Core kit + free starter ZIP — free, MIT licence. Four CSS files, the script, the Meridian landing page, notices and a launch checklist. Download: https://armature.midnightdev.dev/armature-starter.zip
 2. Template pack — $99 one-time. Six standalone template projects (studio, waitlist, founder, local, product, essay), each with its own files, local paths and launch checklist; Figma token sheet; v1.x updates. Unlimited personal and client sites; you may not resell the pack itself. 30-day refund — reply to the Stripe receipt. Sales page: https://armature.midnightdev.dev/pack.html
-3. Done-for-you rebuild — free homepage preview by email, no call required. Send a URL and one visitor goal; MidnightDev rebuilds the homepage on Armature and emails the preview back. A whole site is fixed scope, five business days. Brief form: https://armature.midnightdev.dev/rebuilds.html#brief
+3. Done-for-you rebuild — free homepage preview by email, no call required. Send a URL and one visitor goal; MidnightDev rebuilds the homepage on Armature and emails the preview back. A whole site is custom-priced: we agree the scope and a fixed quote first, then build in five business days. Brief form: https://armature.midnightdev.dev/rebuilds.html#brief
 
 ## Pages
 
@@ -64,7 +64,7 @@ The MidnightDev sites dashboard, linked from every page's footer.
 
 1. Send a URL and the one thing visitors should do, using the brief form. The page prepares an email; you press Send in your own mail app. Nothing is stored.
 2. MidnightDev replies within two working days with a preview link for your homepage.
-3. No call is required at any point. Reply if you want the whole site built; scope and price are agreed first, and the fixed-scope build takes five business days.
+3. No call is required at any point. Reply if you want the whole site built; the price is custom — scope and a fixed quote are agreed first, and the build takes five business days.
 
 ## Contact
 

@@ -33,7 +33,7 @@ If a line does not do (1) or (2), it is not worth building.
 
 ## The three offers, ranked
 
-1. **The done-for-you "Armature site"** — fixed scope, 5 business days. Sits on MidnightDev's existing services. Highest ticket, uses the kit as the demo. Sales engineer + inbound qualifier feed it.
+1. **The done-for-you "Armature site"** — custom price (scope and a fixed quote agreed after the free preview), fixed scope, 5 business days. Sits on MidnightDev's existing services. Highest ticket, uses the kit as the demo. Sales engineer + inbound qualifier feed it.
 2. **Template pack** — $79–$149 one-off: 5–6 landing/page templates built on the kit + the token sheet. Fully autonomous: growth writer posts demos, support answers, Stripe link collects. Tailwind Plus / Framer-template economics.
 3. **Free kit as lead magnet** — stars, clones, "Built with Armature" backlinks → midnightdev.dev. Growth writer owns it; measure repo traffic and referral signups.
 
